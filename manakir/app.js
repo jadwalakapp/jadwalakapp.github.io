@@ -56,7 +56,7 @@ function compose(w, h) {
 }
 let bd; function backdrop(g, w, h) { if (V.x <= 0 && V.y <= 0 && V.x + photo.width * V.s >= w && V.y + photo.height * V.s >= h) return; if (bd?.of != photo) { bd = canvas(20, 26); bd.of = photo; const q = bd.getContext('2d'); q.imageSmoothingQuality = 'high'; const z = canvas(120, 156); z.getContext('2d').drawImage(photo, 0, 0, 120, 156); q.drawImage(z, 0, 0, 20, 26) } g.imageSmoothingEnabled = true; g.drawImage(bd, 1, 1, 18, 24, 0, 0, w, h); g.fillStyle = '#120a0a70'; g.fillRect(0, 0, w, h) }
 function paint() {
-  if (!photo) return; const r = cv.getBoundingClientRect(), p = Math.min(2.5, devicePixelRatio || 1); if (!r.width) return; const w = Math.round(r.width * p), h = Math.round(r.height * p); if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h; V.free = false; need = 1 } V.p = p;
+  if (!photo || LIVE.on) return; const r = cv.getBoundingClientRect(), p = Math.min(2.5, devicePixelRatio || 1); if (!r.width) return; const w = Math.round(r.width * p), h = Math.round(r.height * p); if (cv.width != w || cv.height != h) { cv.width = w; cv.height = h; V.free = false; need = 1 } V.p = p;
   if (anim) { const t = clamp((performance.now() - anim.t) / 300, 0, 1), e = 1 - (1 - t) ** 3; for (const k of ['s', 'x', 'y']) V[k] = mix(anim.a[k], anim.b[k], e); if (t >= 1) { anim = null; need = 1 } else tick() } else if (!V.free && !drag) { const g = goal(w, h, p); if (Math.abs(g.s - V.s) + Math.abs(g.x - V.x) + Math.abs(g.y - V.y) > .5) { Object.assign(V, g); need = 1 } }
   const moving = anim || pan; if (need && !moving) compose(w, h);
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingQuality = 'high';
@@ -100,37 +100,67 @@ async function addNail(a, b, l) {
   push(); const an = Math.atan2(b[1] - a[1], b[0] - a[0]); let n = null; try { n = await HAND.refine(photo, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, an, l / .68); if (n && n.L > l * .6 && n.L < l * 1.5) n = await HAND.trace(photo, n) || n; else n = null } catch { } n ||= { x: a[0], y: a[1], a: an, W: l * .8, L: l };
   nails.push({ x: n.x, y: n.y, a: n.a, W: n.W, L: n.L, t: n.t, polished: n.polished, f: nails.length % 5 }); sel = nails.length - 1; readLight(); say('تمام، ضبطيه بالنقاط إذا بدك.'); sync(); reframe(); fresh()
 }
-function fixUI() { $('bar').hidden = fix; $('fixbar').hidden = !fix; $('fixbar').innerHTML = `<button class="pill go" data-x="ok">خلصت</button><button class="pill" data-x="add">زيدي ظفر</button>${sel >= 0 ? '<button class="pill" data-x="flip">اقلبيه</button><button class="pill" data-x="del">احذفيه</button>' : ''}` }
+function fixUI() { bars(); $('fixbar').innerHTML = `<button class="pill go" data-x="ok">خلصت</button><button class="pill" data-x="add">زيدي ظفر</button>${sel >= 0 ? '<button class="pill" data-x="flip">اقلبيه</button><button class="pill" data-x="del">احذفيه</button>' : ''}` }
 $('fixbar').onclick = e => { const x = e.target.dataset.x; if (!x) return; if (x == 'ok') { fix = adding = false; sel = -1; readLight(); say(''); fresh() } if (x == 'add') { adding = true; sel = -1; say('اسحبي خط من أول الظفر (جهة الجلد) لآخره.', 0) } if (x == 'flip') { push(); const n = nails[sel]; n.x += Math.cos(n.a) * n.L; n.y += Math.sin(n.a) * n.L; n.a += Math.PI; n.t = null } if (x == 'del') { push(); nails.splice(sel, 1); own = Object.fromEntries(Object.entries(own).filter(([i]) => i != sel).map(([i, v]) => [i > sel ? i - 1 : i, v])); sel = -1 } fixUI(); sync(); need = 1; reframe() };
 $('fix').onclick = () => { fix = true; say('اكبسي على الظفر اللي بدك تضبطيه، بعدين حرّكيه أو اسحبي النقاط.', 7000); fixUI(); sync(); reframe() };
 
 /* ---- taking the photo ---- */
 const busy = (t, s = '', p = 0) => { $('load').hidden = !t; $('lt').textContent = t; $('ls').textContent = s; $('lp').style.width = p * 100 + '%'; $('lp').parentNode.hidden = false; $('again').hidden = true };
 let prog = 0; const warm = () => HAND.load(p => { prog = p; $('lp').style.width = p * 100 + '%' });
-async function use(blob) {
-  busy('لحظة، عم نجهز الصورة'); let im;
-  try { im = await createImageBitmap(blob, { imageOrientation: 'from-image' }) } catch { try { const i = new Image; i.src = URL.createObjectURL(blob); await i.decode(); im = i } catch { busy(''); say('ما قدرنا نفتح هاي الصورة. جربي صورة ثانية بصيغة JPG.', 7000); return } }
-  const w = im.width, h = im.height, s = Math.min(1, 1900 / Math.max(w, h)), c = canvas(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); im.close?.(); await look(c)
+async function decode(blob) {
+  let im; try { im = await createImageBitmap(blob, { imageOrientation: 'from-image' }) } catch { try { const i = new Image; i.src = URL.createObjectURL(blob); await i.decode(); im = i } catch { busy(''); say('ما قدرنا نفتح هاي الصورة. جربي صورة ثانية بصيغة JPG.', 7000); return } }
+  const w = im.width, h = im.height, s = Math.min(1, 1900 / Math.max(w, h)), c = canvas(w * s, h * s), g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, c.width, c.height); im.close?.(); return c
 }
+async function use(blob) { busy('لحظة، عم نجهز الصورة'); const c = await decode(blob); if (c) await look(c) }
 async function look(c) {
   let res = { nails: [] }, err;
   try { busy('عم نلاقي أظافرك', prog < 1 ? 'أول مرة بتاخد وقت أطول لأنه بيحمّل الذكاء الاصطناعي. صورتك بتضل على جهازك.' : 'صورتك بتضل على جهازك.', prog); await warm(); await new Promise(r => setTimeout(r, 40)); res = await HAND.find(c) } catch (e) { err = e; console.error(e) }
   if (err?.net) { busy('النت قطع قبل ما يكمل التحميل', 'صورتك لسا موجودة.'); $('lp').parentNode.hidden = true; $('again').hidden = false; $('again').onclick = () => look(c); return }
-  start(c, res.nails); real = true; busy('');
-  if (nails.length) say(`لقينا ${nails.length > 10 ? nails.length + ' ظفر' : nails.length > 2 ? nails.length + ' أظافر' : nails.length == 2 ? 'ظفرين' : 'ظفر واحد'}. إذا في ظفر مش مزبوط اكبسي «ضبط».`, 7000);
+  start(c, res.nails); real = true; bars(); busy(''); suit = nails.length ? SUITS.read(c, nails, res.slim) : null; me();
+  if (nails.length) say(`لقينا ${nails.length > 10 ? nails.length + ' ظفر' : nails.length > 2 ? nails.length + ' أظافر' : nails.length == 2 ? 'ظفرين' : 'ظفر واحد'}${suit ? '، ورتبنالك اللي بيناسب إيدك' : ''}. إذا في ظفر مش مزبوط اكبسي «ضبط».`, 8000);
   else { fix = true; adding = true; say(err ? 'الذكاء الاصطناعي ما اشتغل على جهازك. حددي أظافرك بإيدك: اسحبي من أول الظفر لآخره.' : 'ما بينت الأظافر. صوري ظهر إيدك بضو أقوى، أو حدديها: اسحبي من أول الظفر لآخره.', 0); fixUI(); sync(); reframe() }
 }
+let suit = null;
+async function copyFrom(blob) {
+  busy('لحظة، عم نفتح الصورة'); const c = await decode(blob); if (!c) return; let r = { nails: [] }, err;
+  try { busy('عم ننسخ التصميم', prog < 1 ? 'أول مرة بتاخد وقت أطول لأنه بيحمّل الذكاء الاصطناعي.' : '', prog); await warm(); await nap(40); r = await HAND.find(c) } catch (e) { err = e; console.error(e) }
+  if (err?.net) { busy('النت قطع قبل ما يكمل التحميل'); $('lp').parentNode.hidden = true; $('again').hidden = false; $('again').onclick = () => copyFrom(blob); return }
+  await nap(20); PLATE.pose(r.nails); const d = LIFT.copy(c, r.nails); busy('');
+  if (d) return offer([d], 'هاد نفس التصميم على إيدك. فيكي تغيري الشكل والطول واللمسة.');
+  const p = LIFT.colours(c), ok = p.length ? WORDS.sets({ ok: 1, cols: p.slice(0, 2).map(h => [h]) }, 8) : []; ok.length ? offer(ok, `ما في أظافر بهالصورة، فأخدنا ألوانها: ${[...new Set(p.map(DESIGNS.hue))].join('، ')}.`) : say('ما قدرنا ناخد إشي من هالصورة. جربي صورة أوضح.', 6000)
+}
+const nap = ms => new Promise(r => setTimeout(r, ms));
 function start(c, N) { photo = c; nails = N; own = {}; sel = -1; hist = []; $('undo').disabled = true; fix = adding = false; Object.assign(V, { whole: false, free: false }); $('zoom').setAttribute('aria-pressed', false); light = { x: -.3, y: -.5 }; readLight(); LT = null; anim = null; fixUI(); sync(); dirty(); fresh() }
 const touch = matchMedia('(pointer:coarse)').matches; let stream;
-$('shoot').onclick = async () => {
+$('shoot').onclick = async () => { if (LIVE.on) await unlive(false);
   warm().catch(() => { }); if (touch || !navigator.mediaDevices?.getUserMedia) return $('cam').click();
   try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } }); $('vid').srcObject = stream; $('live').showModal(); await $('vid').play() } catch { say('الكاميرا مش متاحة هون. اختاري صورة من جهازك.', 6000); $('file').click() }
 };
+/* ---- live camera ---- */
+const canLive = !!navigator.mediaDevices?.getUserMedia && !window.claude && !/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Snapchat|; wv\)/i.test(navigator.userAgent), bars = () => { const l = LIVE.on; $('bar').hidden = fix || l; $('fixbar').hidden = !fix || l; $('livebar').hidden = !l; $('bar').classList.toggle('real', real || !canLive); $('go').hidden = !canLive || real; $('go2').hidden = !canLive || !real || l; for (const i of ['undo', 'zoom', 'save']) $(i).hidden = l };
+async function goLive() {
+  if (LIVE.on) return; const eye = $('eye'); let st; warm().catch(() => { });
+  try { st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 960 } } }) } catch (e) { return say(e?.name == 'NotAllowedError' ? 'اسمحي للموقع يستعمل الكاميرا، وجربي كمان مرة.' : 'الكاميرا المباشرة مش متاحة هون. صوّري إيدك بدالها.', 7000) }
+  const off = () => { st.getTracks().forEach(t => t.stop()); eye.srcObject = null };
+  try { busy('عم نشغل الكاميرا', prog < 1 ? 'أول مرة بتاخد وقت أطول لأنه بيحمّل الذكاء الاصطناعي. الفيديو بضل على جهازك.' : 'الفيديو بضل على جهازك.', prog); eye.srcObject = st; await eye.play(); await warm(); await HAND.video(true) }
+  catch (e) { console.error(e); off(); if (e?.net) { busy('النت قطع قبل ما يكمل التحميل'); $('lp').parentNode.hidden = true; $('again').hidden = false; $('again').onclick = goLive } else { busy(''); say('ما اشتغلت الكاميرا المباشرة. صوّري إيدك بدالها.', 7000) } return }
+  busy(''); stream = st; sel = -1; fix = adding = false; anim = null; const r = cv.getBoundingClientRect(), p = Math.min(1.75, devicePixelRatio || 1); cv.width = Math.round(r.width * p); cv.height = Math.round(r.height * p); let tip = '';
+  LIVE.start(eye, (G, N, env, slot) => {
+    const w = cv.width, h = cv.height, s = Math.max(w / G.width, h / G.height), x = (w - G.width * s) / 2, y = (h - G.height * s) / 2; cx.setTransform(1, 0, 0, 1, 0, 0); cx.imageSmoothingQuality = 'medium'; cx.drawImage(G, x, y, G.width * s, G.height * s); cx.setTransform(s, 0, 0, s, x, y);
+    if (env) for (const n of N.sort((a, b) => a.y - b.y)) GLN.ok ? GLN.draw(cx, n, forNail(des, n.f), n.f, env, s, 1.05, slot(n.f)) : NAIL.plain(cx, n, forNail(des, n.f), n.f, env, s);
+    const t = !LIVE.hand ? 'وجّهي الكاميرا على ظهر إيدك، والأصابع مفتوحة.' : !N.length ? 'قرّبي شوي، وخلي الأظافر باينة للكاميرا.' : ''; if (t != tip) { tip = t; say(t, 0) }
+  }); bars(); sync(); say('وجّهي الكاميرا على ظهر إيدك، والأصابع مفتوحة.', 0)
+}
+async function unlive(shot) {
+  if (!LIVE.on) return; const eye = $('eye'); let c = null; if (shot && eye.videoWidth) { c = canvas(eye.videoWidth, eye.videoHeight); c.getContext('2d').drawImage(eye, 0, 0) }
+  LIVE.stop(); stream?.getTracks().forEach(t => t.stop()); stream = null; eye.srcObject = null; say(''); cv.width = 1; bars(); if (c) busy('عم نلاقي أظافرك'); await nap(60); await HAND.video(false).catch(() => { }); if (c) await look(c); else { V.free = false; need = 1; dirty() }
+}
+$('go').onclick = $('go2').onclick = goLive; $('grab').onclick = () => unlive(true); $('off').onclick = () => unlive(false); document.addEventListener('visibilitychange', () => { if (document.hidden) unlive(false) });
 const stop = () => { stream?.getTracks().forEach(t => t.stop()); stream = null; $('vid').srcObject = null; if ($('live').open) $('live').close() };
-$('noc').onclick = stop; $('live').addEventListener('close', () => stream && stop());
+$('noc').onclick = stop; $('live').addEventListener('close', () => stream && !LIVE.on && stop());
 $('snap').onclick = () => { const v = $('vid'); if (!v.videoWidth) return; const c = canvas(v.videoWidth, v.videoHeight); c.getContext('2d').drawImage(v, 0, 0); stop(); c.toBlob(use, 'image/jpeg', .95) };
 $('pick').onclick = () => { warm().catch(() => { }); $('file').click() };
-for (const i of ['cam', 'file']) $(i).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) use(f) };
+for (const [i, go] of [['cam', use], ['file', use], ['ref', copyFrom]]) $(i).onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f) go(f) }; $('lift').onclick = () => { warm().catch(() => { }); $('ref').click() };
 $('stage').ondragover = e => e.preventDefault(); $('stage').ondrop = e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) use(f) };
 const bf = v => () => { hide = v; $('before').classList.toggle('go', v); tick() }; $('before').onpointerdown = bf(true); for (const k of ['pointerup', 'pointerleave', 'pointercancel', 'blur']) $('before').addEventListener(k, bf(false)); $('before').onkeydown = e => { if (e.key == ' ' || e.key == 'Enter') bf(true)() }; $('before').onkeyup = bf(false); $('before').oncontextmenu = e => e.preventDefault();
 $('zoom').onclick = () => { V.whole = !V.whole; if (V.whole) sel = -1; $('zoom').setAttribute('aria-pressed', V.whole); $('zoom').setAttribute('aria-label', V.whole ? 'قرّبي على الأظافر' : 'الإيد كاملة'); sync(); reframe() };
@@ -177,25 +207,27 @@ const turned = (l, r) => { const x = -.34, y = -.52, c = Math.cos(-r), s = Math.
 const TABS = { feed: 'تصاميم', shape: 'الشكل', color: 'اللون', finish: 'اللمسة', art: 'الرسمة', fav: 'المحفوظ' }; let tab = 'feed';
 $('tabs').innerHTML = Object.entries(TABS).map(([k, v]) => `<button role="tab" id="t-${k}">${v}</button>`).join('');
 $('tabs').onclick = e => { const k = e.target.id?.slice(2); if (!TABS[k]) return; tab = k; sync(); if (innerWidth < 900) scrollTo(0, 0); else $('panel').scrollTop = 0 };
-const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>', key = d => JSON.stringify([d.shape, d.len, d.c, d.finish, d.art, d.seed, d.pat, d.sheer, d.swap, d.acc, d.txt, d.metal]);
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg>', key = d => JSON.stringify([d.shape, d.len, d.c, d.finish, d.art, d.seed, d.pat, d.sheer, d.swap, d.acc, d.txt, d.metal, d.pic]);
 /* designs saved by the first version of this page still open */
 const old = d => ({ pat: d.accent ? 'two' : 'all', sheer: 0, ...d, art: ARTS[d.art] ? d.art : 'none' }); let favs = []; try { favs = JSON.parse(localStorage.nailFavs || '[]').map(old) } catch { }
 function card(d) {
   const w = document.createElement('article'); w.className = 'd'; w.innerHTML = `<button class="pic"><canvas></canvas><b>${esc(title(d))}</b><span>${esc(sub(d))}</span></button><button class="fav" aria-label="احفظي التصميم" aria-pressed="${favs.some(f => key(f) == key(d))}">${HEART}</button>`; w.k = key(d); w.d = d; later(w.querySelector('canvas'), c => cardPic(c, d)); far.observe(w.querySelector('canvas')); w.querySelector('.pic').style.textAlign = 'start';
   w.children[0].onclick = () => { sel = -1; set({ txt: des.txt, n: undefined, metal: undefined, swap: 0, acc: 0, sheer: 0, pat: 'all', ...d }); if (V.free || V.whole) { V.whole = false; $('zoom').setAttribute('aria-pressed', false); reframe() } };
-  w.children[1].onclick = e => { const i = favs.findIndex(f => key(f) == w.k); i < 0 ? favs.unshift(d) : favs.splice(i, 1); try { localStorage.nailFavs = JSON.stringify(favs) } catch { } e.currentTarget.setAttribute('aria-pressed', i < 0); if (tab == 'fav') sync() }; return w
+  w.children[1].onclick = e => { const i = favs.findIndex(f => key(f) == w.k); i < 0 ? favs.unshift(d) : favs.splice(i, 1); if (d.pic) i < 0 ? LIFT.keep(d.pic) : LIFT.drop(d.pic); try { localStorage.nailFavs = JSON.stringify(favs) } catch { } e.currentTarget.setAttribute('aria-pressed', i < 0); if (tab == 'fav') sync() }; return w
 }
 let mood = 'all', next = Date.now() % 1e6 | 0; const wished = [];
-const more = (n = 8) => { const fr = document.createDocumentFragment(); while (n--) fr.append(card(make(next++, mood))); $('feed').append(fr) };
+const more = (n = 8) => { const fr = document.createDocumentFragment(); while (n--) { const s = next++; fr.append(card(mood == 'me' && suit && WORDS.sets(suit.q, 1, s * 7)[0] || make(s, mood == 'me' ? 'all' : mood))) } $('feed').append(fr) };
+function pickMood(m) { mood = m; for (const b of $('moods').children) b.setAttribute('aria-pressed', b.dataset.m == m); $('why').hidden = m != 'me'; $('feed').textContent = ''; more(); sync() }
+function me() { const b = $('moods').firstChild; b.hidden = !suit; $('why').textContent = suit?.say || ''; if (suit) pickMood('me'); else if (mood == 'me') pickMood('all'); $('moods').scrollLeft = 0 }
 function fresh() { const f = $('feed'); if (!f.children.length) more(); else for (const w of f.children) later(w.querySelector('canvas'), c => cardPic(c, w.d)); for (const id of ['shapes', 'fins', 'arts']) for (const b of $(id).children) b.s = ''; sync() }
 /* keep filling while the end of the list is near */
 setInterval(() => { if (tab == 'feed' && photo && $('end').getBoundingClientRect().top < innerHeight + 900 && jobs.length < 10) more(6) }, 350);
-$('moods').innerHTML = Object.entries(MOODS).map(([k, v]) => `<button class="pill" data-m="${k}" aria-pressed="${k == 'all'}">${v}</button>`).join('');
-$('moods').onclick = e => { const m = e.target.dataset.m; if (!m) return; mood = m; for (const b of $('moods').children) b.setAttribute('aria-pressed', b.dataset.m == m); $('feed').textContent = ''; more(); sync() };
+$('moods').innerHTML = Object.entries({ me: 'بيناسبك', ...MOODS }).map(([k, v]) => `<button class="pill" data-m="${k}" aria-pressed="${k == 'all'}"${k == 'me' ? ' hidden' : ''}>${v}</button>`).join('');
+$('moods').onclick = e => { const m = e.target.dataset.m; if (m) pickMood(m) };
 const chips = (id, o, cur, f) => { $(id).innerHTML = Object.entries(o).map(([k, v]) => `<button class="pill" data-k="${k}">${v}</button>`).join(''); $(id).onclick = e => { const k = e.target.dataset.k; if (k) f(k) }; $(id).show = () => { for (const b of $(id).children) b.setAttribute('aria-pressed', b.dataset.k == cur()) } };
 chips('rooms', ROOMN, () => room, async k => { room = k; sync(); await GLN.useRoom(k); dirty(); fresh() }); chips('pats', PATS, () => des.pat, k => { sel = -1; set({ pat: k }); reframe() });
 const grid = (id, obj, lab, p) => { $(id).innerHTML = Object.keys(obj).map(k => `<button data-k="${k}"><canvas></canvas>${lab(obj[k])}</button>`).join(''); $(id).onclick = e => { const b = e.target.closest('button'); if (b) set({ [p]: b.dataset.k, ...(p == 'art' && b.dataset.k != 'none' ? { seed: Math.random() * 99991 | 0 } : {}) }) } };
-grid('shapes', SHAPES, v => v.ar, 'shape'); grid('fins', FIN, v => v, 'finish'); grid('arts', ARTS, v => v[0], 'art');
+grid('shapes', SHAPES, v => v.ar, 'shape'); grid('fins', FIN, v => v, 'finish'); grid('arts', Object.fromEntries(Object.entries(ARTS).filter(([k]) => k != 'pic')), v => v[0], 'art');
 $('sw').innerHTML = COLORS.map(c => `<button data-c="${c}" style="background-color:${c}" aria-label="${DESIGNS.hue(c)}"></button>`).join('');
 const color = (c, q) => { const a = [...cur().c]; a[slot] = c; set({ c: a }, q) };
 $('sw').onclick = e => e.target.dataset.c && color(e.target.dataset.c);
@@ -218,7 +250,7 @@ function sync() {
 }
 /* ---- a design from a few words: found on the phone, or drawn up by Claude where it is there ---- */
 let sample = null; window.claude?.use?.('sample').then(q => { if (!(sample = q)) return; $('askt').textContent = 'قولي شو ببالك، والذكاء الاصطناعي بيصمملك'; $('wish').placeholder = 'عرس بالصيف، ناعم وفيه لولو'; $('wishgo').textContent = 'صمّم' }).catch(() => { });
-const offer = ok => { $('feed').prepend(...ok.map(card)); sel = -1; set({ acc: 0, swap: 0, sheer: 0, pat: 'all', n: undefined, metal: undefined, ...ok[0] }); if (V.free || V.whole) { V.whole = false; $('zoom').setAttribute('aria-pressed', false); reframe() } say('هاي أول فكرة على إيدك، والباقي تحت.') };
+const offer = (ok, t = 'هاي أول فكرة على إيدك، والباقي تحت.') => { if (tab != 'feed') { tab = 'feed'; sync() }  $('feed').prepend(...ok.map(card)); sel = -1; set({ acc: 0, swap: 0, sheer: 0, pat: 'all', n: undefined, metal: undefined, ...ok[0] }); if (V.free || V.whole) { V.whole = false; $('zoom').setAttribute('aria-pressed', false); reframe() } say(t, 6000) };
 async function ask() {
   const w = $('wish').value.trim(); if (!w || $('wishgo').disabled) return; $('wish').blur();
   if (!sample) { const ok = WORDS.find(w); return ok.length ? offer(ok) : say('ما لقينا هالكلمة. جربي لون أو شكل أو رسمة، زي: عنابي، فرنش، لولو، قصير.', 7000) }
@@ -238,9 +270,10 @@ const im = new Image; im.onload = async () => {
   const c = canvas(im.width, im.height); c.getContext('2d').drawImage(im, 0, 0); if (!real) { photo = clean = c; hide = true; paint(); hide = false }
   await GLN.ready('window').catch(() => { }); if (real) { readLight(); dirty(); fresh() } else start(c, DEMO.map(n => ({ ...n }))); say($('msg').textContent, 7000)
 }; im.src = 'hand.jpg' + VER; GLN.onback = () => { dirty(); fresh() };
+LIFT.open().then(() => { if (favs.some(d => d.pic)) { $('favs').textContent = ''; sync() } }).catch(() => { });
 document.fonts?.load('700 40px "Aref Ruqaa"', 'ح').catch(() => { });
 window.claude?.hot?.snapshot?.(() => ({ des, mood, room })); window.claude?.hot?.ready?.(d => { if (d?.des) { des = old(d.des); if (photo) { sync(); dirty() } } });
 /* on its own address the site keeps itself on the phone: opens at once next time, and without internet */
 if (WEB && navigator.serviceWorker) navigator.serviceWorker.register('sw.js').catch(() => { });
-window.__t = { use, st: () => ({ nails, env, light, V: { ...V }, des }), set: d => { sel = -1; set(d) }, start };
+window.__t = { goLive, unlive, copyFrom, suit: () => suit, size: () => [photo.width, photo.height], use, st: () => ({ nails, env, light, V: { ...V }, des }), set: d => { sel = -1; set(d) }, start };
 }

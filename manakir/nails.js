@@ -123,6 +123,7 @@ const NAIL = (() => {
     crown: ['صف ستراس', o => { for (let i = 0; i < 13; i++) { const a = Math.PI * (1.02 + .96 * i / 12); gem(o, Math.cos(a) * .46, .43 + Math.sin(a) * .35, i % 2 ? .033 : .042, 0) } }],
     pearls: ['لولو', o => { if (o.r() < .5) for (let y = .2, i = 0; y < o.L - .1; y += .155, i++) pearl(o, Math.sin(y * 2.4) * .18, y, .058 - i * .002); else scatter(o, 6 + o.L * 3 | 0, .22, (x, y) => { if (Math.abs(x) < .42 && y > .14 && y < o.L - .22) pearl(o, x, y, .028 + o.r() * .04) }) }],
     drops: ['قطرات مي', o => scatter(o, 10 + o.L * 7 | 0, .14, (x, y) => { if (Math.abs(x) > .46 || y > o.L - .12 || o.beads.length > 40) return; const r = .025 + o.r() ** 2 * .07; o.beads.push([x, y, r, 3]) })],
+    pic: ['من صورتك', o => { const t = typeof LIFT != 'undefined' && LIFT.tex(o.pic, o.f), h = o.hw || .5; o.g.fillStyle = o.c[0]; o.g.fillRect(-1, -1, 2, o.L + 2); if (t) { o.g.imageSmoothingQuality = 'high'; o.g.drawImage(t, -h * 1.03, -.02, h * 2.06, o.L + .04) } }, {}],
     letter: ['حرفك', o => both(o, g => at(g, 0, o.L * .5, .74, 0, g => { const t = [...(o.txt || 'نور')]; g.font = '700 1px "Aref Ruqaa",serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t[o.f % t.length], 0, 0, 1.4) })), { gold: 1 }]
   };
   const FIN = { gloss: 'لامع', matte: 'مطفي', jelly: 'جيلي شفاف', shimmer: 'شيمر', glitter: 'جليتر', chrome: 'كروم مراية', cateye: 'عين القطة', pearl: 'لؤلؤي', holo: 'هولوغرام' };
@@ -130,7 +131,7 @@ const NAIL = (() => {
   /* ---- plain renderer, only for phones without WebGL2 ---- */
   function plain(ctx, n, d, f, env, Z = 1) {
     const W = n.W, b = n.L / W, L = total(n, d), px = Math.max(16, W * Z * 1.5), w = Math.ceil(px * 1.3), h = Math.ceil(px * (L + .06)), e = outline(d, L, b), c = cv(w, h), g = c.getContext('2d'), mc = cv(w, h), m = mc.getContext('2d'); for (const q of [g, m]) q.setTransform(px, 0, 0, px, w / 2, px * .03);
-    const o = { g, m, L, b, c: d.c, r: rng(d.seed * 31 + f * 977), f, seed: d.seed + f * 13, e: y => e(y).map(v => v * 1.17), px, top: [], beads: [], txt: d.txt, gold: d.metal || GOLD, hw: .59 };
+    const o = { g, m, L, b, c: d.c, r: rng(d.seed * 31 + f * 977), f, seed: d.seed + f * 13, e: y => e(y).map(v => v * 1.17), px, top: [], beads: [], txt: d.txt, gold: d.metal || GOLD, hw: .59, pic: d.pic };
     g.save(); trace(g, e, L); g.clip(); g.fillStyle = d.c[0]; g.fillRect(-1, -1, 2, L + 2); g.scale(.86, 1); ARTS[d.art][1](o); o.top.forEach(t => t(g)); g.restore();
     g.globalCompositeOperation = 'source-atop'; let a = g.createLinearGradient(-.5, 0, .5, 0); for (const [t, v] of [[0, 'rgba(0,0,0,.34)'], [.2, 'rgba(0,0,0,.04)'], [.5, 'rgba(0,0,0,0)'], [.82, 'rgba(0,0,0,.10)'], [1, 'rgba(0,0,0,.42)']]) a.addColorStop(t, v); g.fillStyle = a; g.fillRect(-1, -1, 2, L + 2);
 if (d.finish != 'matte') for (const [x, y, w, h, o] of [[-.2, .42, .085, .3, .75], [-.02, .4, .03, .2, .22], [.3, .55, .05, .3, .12]]) { g.save(); g.translate(x, L * y); g.scale(w, h * L); const q = g.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, `rgba(255,255,255,${o})`); q.addColorStop(.55, `rgba(255,255,255,${o * .8})`); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; dot(g, 0, 0, 1); g.restore() } g.globalCompositeOperation = 'source-over';

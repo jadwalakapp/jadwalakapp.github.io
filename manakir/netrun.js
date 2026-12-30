@@ -11,7 +11,10 @@ const RUN = (() => {
   }
   const pool = (x, n, d) => { const m = n / 2, y = new Float32Array(m * m * d); for (let r = 0; r < m; r++) for (let c = 0; c < m; c++) for (let k = 0; k < d; k++) { const a = (r * 2 * n + c * 2) * d + k; y[(r * m + c) * d + k] = Math.max(x[a], x[a + d], x[a + n * d], x[a + n * d + d]) } return y };
   const upcat = (x, n, d, z, e) => { const m = n * 2, D = d + e, y = new Float32Array(m * m * D); for (let r = 0; r < m; r++) for (let c = 0; c < m; c++) { const q = (r * m + c) * D, a = ((r >> 1) * n + (c >> 1)) * d; for (let k = 0; k < d; k++) y[q + k] = x[a + k]; const b = (r * m + c) * e; for (let k = 0; k < e; k++) y[q + d + k] = z[b + k] } return y };
+  /* one number: does the nail in this picture point up? */
+  function up(x) { const w = W.up ||= open(UP.slice(0, 4)), d = UP[4]; let n = 64, y = x; for (const l of w) { y = pool(conv(y, n, l), n, l.o); n /= 2 } let s = d.b; const q = W.upd ||= open([{ ...d, k: 1, i: 1, o: 1, b: [0] }])[0].w; for (let i = 0; i < y.length; i++) s += y[i] * q[i]; return Float32Array.of(s) }
   return function net(x, which) {
+    if (which == 'up') return up(x);
     const w = W[which] ||= open(which == 'edge' ? EDGE : NET), a = conv(x, 64, w[0]), b = conv(pool(a, 64, 12), 32, w[1]), c = conv(conv(pool(b, 32, 16), 16, w[2]), 16, w[3]), d = conv(conv(pool(c, 16, 32), 8, w[4]), 8, w[5]);
     const e = conv(upcat(d, 8, 40, c, 32), 16, w[6]), f = conv(upcat(e, 16, 32, b, 16), 32, w[7]), g = conv(upcat(f, 32, 20, a, 12), 64, w[8]); return conv(g, 64, w[9], false)
   }

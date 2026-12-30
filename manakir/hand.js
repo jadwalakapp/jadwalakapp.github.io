@@ -84,8 +84,8 @@ const HAND = (() => {
       /* lean of the middle line */
       const y0 = R[0][0] - .25, y1 = R[R.length - 1][0] + .25, len = y1 - y0, C = R.filter(r => r[0] > y0 + len * .2 && r[0] < y0 + len * .8), my = C.reduce((s, r) => s + r[0], 0) / C.length, mm = C.reduce((s, r) => s + (r[1] + r[2]) / 2, 0) / C.length, sl = C.reduce((s, r) => s + (r[0] - my) * ((r[1] + r[2]) / 2 - mm), 0) / C.reduce((s, r) => s + (r[0] - my) ** 2, 0), ws = C.map(r => r[2] - r[1]).sort((p, r) => p - r), w = ws[Math.floor(ws.length * .85)], c0 = mm;
       const at = (ac, al) => [X + (q[0] * ac + u[0] * al) * px, Y + (q[1] * ac + u[1] * al) * px], B = at(c0, y0); const lookup = v => { const r = y0 + v * len; let i = 0; while (i < R.length - 2 && R[i + 1][0] < r) i++; const s = R[i], t = R[i + 1], k = clamp((r - s[0]) / (t[0] - s[0]), 0, 1); return [s[1] + (t[1] - s[1]) * k, s[2] + (t[2] - s[2]) * k] };
-      const T = []; for (let i = 0; i < 26; i++) { const v = (i / 25) ** 1.7 * .9; let l = 0, g = 0; for (const e of [-.015, 0, .015]) { const o = lookup(Math.max(.02, v + e)); l += o[0] / 3; g += o[1] / 3 } T.push([+v.toFixed(4), (l - c0) / w, (g - c0) / w]) } if ([1, 2].some(j => !curve(T, j))) return out;
-      x = B[0]; y = B[1]; wd = w * px; L = len * px; if (wd > L * 1.35 || wd < L * .3) return out; out = { ...n, x, y, a, W: wd, L, t: T.map(t => t.map(v => +v.toFixed(4))), ...tone(d, b, z) };
+      const T = []; for (let i = 0; i < 26; i++) { const v = (i / 25) ** 1.7 * .9; let l = 0, g = 0; for (const e of [-.015, 0, .015]) { const o = lookup(Math.max(.02, v + e)); l += o[0] / 3; g += o[1] / 3 } T.push([+v.toFixed(4), (l - c0) / w, (g - c0) / w]) } const prof = Array.from({ length: 41 }, (_, i) => lookup(clamp(i / 40, .012, .988)).map(v => +((v - c0) / w).toFixed(3))); if ([1, 2].some(j => !curve(T, j))) return out;
+      x = B[0]; y = B[1]; wd = w * px; L = len * px; if (wd > L * 1.35 || wd < L * .3) return out; out = { ...n, x, y, a, W: wd, L, prof, t: T.map(t => t.map(v => +v.toFixed(4))), ...tone(d, b, z) };
       if (pass == 0) { const da = clamp(Math.atan(sl), -.25, .25); if (Math.abs(da) > .02) { const m = [x + Math.cos(a) * L / 2, y + Math.sin(a) * L / 2]; a += da; x = m[0] - Math.cos(a) * L / 2; y = m[1] - Math.sin(a) * L / 2 } }
     }
     return out
@@ -93,7 +93,8 @@ const HAND = (() => {
   /* is she already wearing colour? compare the nail with the skin right around it */
   function tone(d, b, z) {
     const S = [0, 0, 0, 0], K = [0, 0, 0, 0]; for (let i = 0; i < N * N; i++) { const X = i % N, Y = i / N | 0, t = z[i] > 1.5 ? S : z[i] < -2.5 && Y > b.my && Math.abs(X - b.mx) < 24 ? K : null; if (t) { for (let c = 0; c < 3; c++) t[c] += (d[i * 4 + c] / 255) ** 2.2; t[3]++ } } if (!S[3] || !K[3]) return { polished: false };
-    const r = [0, 1, 2].map(c => Math.log((S[c] / S[3] + .004) / (K[c] / K[3] + .004))), m = (r[0] + r[1] + r[2]) / 3, ch = Math.hypot(...r.map(v => v - m)); return { polished: ch > .62 || m < -.75 || m > 1.25 }
+    let v1 = 0, v2 = 0, vn = 0; for (let i = 0; i < N * N; i++) if (z[i] > 2.2) { const l = Math.log(d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11 + 6); v1 += l; v2 += l * l; vn++ } const busy = vn > 60 ? Math.sqrt(Math.max(0, v2 / vn - (v1 / vn) ** 2)) : 0;
+    const r = [0, 1, 2].map(c => Math.log((S[c] / S[3] + .004) / (K[c] / K[3] + .004))), m = (r[0] + r[1] + r[2]) / 3, ch = Math.hypot(...r.map(v => v - m)); return { polished: ch > .62 || m < -.75 || m > 1.25 || busy > .3, busy: +busy.toFixed(3) }
   }
   async function sweep(src, out) {
     const w = src.width, h = src.height, M = Math.max(w, h), c = [], small = document.createElement('canvas'), k = Math.min(1, 480 / M); small.width = w * k; small.height = h * k; const g = small.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high'; g.drawImage(src, 0, 0, small.width, small.height); const I = g.getImageData(0, 0, small.width, small.height), at = (x, y) => { x = x * k | 0; y = y * k | 0; if (x < 0 || y < 0 || x >= I.width || y >= I.height) return null; const i = (y * I.width + x) * 4; return [I.data[i], I.data[i + 1], I.data[i + 2]] };
@@ -109,18 +110,31 @@ const HAND = (() => {
     const ref = [...out, ...ok.slice(0, 3)].map(n => n.W * n.L).sort((a, b) => a - b), md = ref[ref.length >> 1], top = ok.slice(0, 3).reduce((a, n) => a + n.cf * n.sol, 0) / Math.max(1, Math.min(3, ok.length));
     ok.filter(n => n.cf * n.sol > top * .66 && n.W * n.L > md * .3 && n.W * n.L < md * 2.6).slice(0, 10 - out.length).sort((a, b) => a.x - b.x).forEach(n => out.push({ x: n.x, y: n.y, a: n.a, W: n.W, L: Math.min(n.L, n.W * 2.6), f: out.length % 5, cf: n.cf, loose: true }))
   }
+  /* which way does it point? look at it at four turns */
+  async function aim(src, n) {
+    const x = n.x + Math.cos(n.a) * n.L / 2, y = n.y + Math.sin(n.a) * n.L / 2, h = 1.35 * Math.max(n.L, n.W), s = (await Promise.all([0, 1, 2, 3].map(i => peek(src, x, y, n.a + i * Math.PI / 2, h, 'up')))).map(o => o.z[0]), k = n.L > n.W * 1.16 ? [0, 2] : [0, 1, 2, 3]; let b = k[0]; for (const i of k) if (s[i] > s[b]) b = i;
+    return { turn: b * Math.PI / 2, up: s[b] - Math.max(...k.filter(i => i != b).map(i => s[i])) }
+  }
   /* look again, centred, at several turns; then point the nail away from the finger it sits on */
   async function settle(src, n, at) {
     const X = n.x + Math.cos(n.a) * n.L / 2, Y = n.y + Math.sin(n.a) * n.L / 2, D = Math.max(n.L, n.W) / .68; let best = null;
     for (const m of await Promise.all([0, 1, 2, 3].map(i => refine(src, X, Y, i * Math.PI / 4 - Math.PI / 2, D)))) { if (!m || m.edge || m.sol < .62 || m.sol > .97) continue; const r = m.L / m.W; if (r < .8 || r > 2.8) continue; m.q = m.cf * m.sol + Math.min(r, 1.4); if (!best || m.q > best.q) best = m }
     if (!best || best.cf < 3) return null;
-    const u = [Math.cos(best.a), Math.sin(best.a)], q = [-u[1], u[0]], cx = best.x + u[0] * best.L / 2, cy = best.y + u[1] * best.L / 2, P = (al, ac) => at(cx + u[0] * al + q[0] * ac, cy + u[1] * al + q[1] * ac);
-    const skin = c => c && c[0] > 50 && c[0] > c[2] * 1.08 && c[0] >= c[1] ? 1 : 0; let s = [0, 0, 0, 0];
-    for (const d of [.75, 1, 1.3, 1.7, 2.1]) for (const e of [-.3, 0, .3]) { const l = best.L * d, w = best.W * e; s[0] += skin(P(-l, w)); s[1] += skin(P(l, w)); s[2] += skin(P(w, l)); s[3] += skin(P(w, -l)) }
-    let turn = 0; if (s[1] > s[0] + 1) turn = Math.PI; if (best.L / best.W < 1.1 && Math.max(s[2], s[3]) > Math.max(s[0], s[1]) + 4) turn = s[2] > s[3] ? -Math.PI / 2 : Math.PI / 2;
-    if (Math.max(...s) < 5) return null;
-    if (turn) { const m = await refine(src, cx, cy, best.a + turn, D); if (m && !m.edge) return m }
+    const u = [Math.cos(best.a), Math.sin(best.a)], cx = best.x + u[0] * best.L / 2, cy = best.y + u[1] * best.L / 2, P = (al, ac) => at(cx + u[0] * al - u[1] * ac, cy + u[1] * al + u[0] * ac);
+    const skin = c => c && c[0] > 50 && c[0] > c[2] * 1.08 && c[0] >= c[1] ? 1 : 0; let s = 0; for (const d of [.75, 1, 1.3, 1.7]) for (const t of [0, 1, 2, 3, 4, 5, 6, 7]) s += skin(P(Math.cos(t * Math.PI / 4) * best.L * d, Math.sin(t * Math.PI / 4) * best.L * d)); if (s < 6) return null;
+    const v = await aim(src, best); if (v.turn) { const m = await refine(src, cx, cy, best.a + v.turn, D); if (m && !m.edge) return { ...m, up: v.up } } best.up = v.up;
     return best
+  }
+  /* Nails of one hand are a family. One far smaller than its sisters is a drawing on the nail, or a shine, and not the nail: look again at the size it should be. */
+  const REL = [1.25, 1, 1.05, 1, .8], md = a => { a = [...a].sort((p, q) => p - q); return a[a.length >> 1] };
+  async function family(src, N) {
+    return Promise.all(N.map(async n => {
+      if (n.loose || n.j == null) return n; const S = N.filter(z => z != n && z.hi == n.hi && z.j != null && z.cf && z.f); if (S.length < 2) return n;
+      const W = md(S.map(z => z.W / REL[z.f])) * REL[n.f], r = md(S.map(z => z.L / z.W)); if (n.cf && n.W > W * .64 && n.L > W * r * .58) return n;
+      const cx = n.x + Math.cos(n.a) * n.L / 2, cy = n.y + Math.sin(n.a) * n.L / 2, near = n.cf && Math.hypot(cx - n.jx, cy - n.jy) < n.D * .3, da = Math.atan2(Math.sin(n.a - n.j), Math.cos(n.a - n.j)), a = n.cf && Math.abs(da) < .3 ? n.a : n.j, L = W * r;
+      const X = near ? cx : n.jx, Y = near ? cy : n.jy, g = { ...n, a, W, L, x: X - Math.cos(a) * L / 2, y: Y - Math.sin(a) * L / 2, t: undefined, cf: 2 }, t = await trace(src, g);
+      if (t && t.W > W * .7 && t.W < W * 1.4 && t.L > L * .62 && t.L < L * 1.5) return t; return n.cf ? { ...g, polished: true } : n
+    }))
   }
   async function find(src) {
     const w = src.width, h = src.height, c = document.createElement('canvas'), g = c.getContext('2d'); let L = [], hd = [];
@@ -142,12 +156,18 @@ const HAND = (() => {
         const back = ((p[5][0] - p[0][0]) * (p[17][1] - p[0][1]) - (p[5][1] - p[0][1]) * (p[17][0] - p[0][0]) > 0) == (hd[hi]?.label == 'Right');
         if (!back || D0 < mid * .2 || f == 0) return; n = { x: p[t][0] - .38 * D * ux, y: p[t][1] - .38 * D * uy, a: ang, W: D * .5, L: D * .62 }
       }
-      return { ...n, f }
+      return { ...n, f, hi, j: ang, jx: p[t][0] - .06 * D * ux, jy: p[t][1] - .06 * D * uy, D }
     })));
-    for (const n of got) { if (!n || out.some(z => Math.hypot(z.x - n.x, z.y - n.y) < Math.min(z.W, n.W) * .6)) continue; n.L = clamp(n.L, n.W * .85, n.W * 2.6); out.push({ x: n.x, y: n.y, a: n.a, W: n.W, L: n.L, f: n.f, cf: n.cf || 0 }) }
+    for (const n of got) { if (!n || out.some(z => Math.hypot(z.x - n.x, z.y - n.y) < Math.min(z.W, n.W) * .6)) continue; n.L = clamp(n.L, n.W * .85, n.W * 2.6); out.push({ ...n, cf: n.cf || 0 }) }
     /* close-ups and curled hands: sweep the photo for nails the joints did not lead to */
     if (out.length < 4) await sweep(src, out);
-    return { nails: await Promise.all(out.map(async n => (n.cf && await trace(src, n)) || { ...n, polished: !!n.cf })), hands: L.length }
+    const all = await family(src, await Promise.all(out.map(async n => (n.cf && await trace(src, n)) || { ...n, polished: !!n.cf })));
+    /* finger length against nail width, from fingers that lie straight */
+    const slim = md(L.flatMap((p, hi) => [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]].flatMap((k, i) => { const n = all.find(n => n.hi == hi && n.f == i + 1 && n.cf), d = (a, b) => Math.hypot(p[a][0] - p[b][0], p[a][1] - p[b][1]), s = d(k[0], k[1]) + d(k[1], k[2]) + d(k[2], k[3]), t = d(k[0], k[3]); return n && t > s * .95 ? [t / n.W] : [] })));
+    return { slim, nails: all.map(({ hi, j, jx, jy, D, n: _, sol, edge, ...n }) => n), hands: L.length }
   }
-  return { load, find, refine, trace }
+  /* live video: the same hand is followed from frame to frame instead of searched for each time */
+  const video = async on => { H.setOptions({ staticImageMode: !on, maxNumHands: on ? 1 : 2, minDetectionConfidence: on ? .5 : .4, minTrackingConfidence: .5 }); H.reset(); await H.initialize() };
+  const joints = async c => { last = null; await H.send({ image: c }); const p = last?.multiHandLandmarks?.[0]; return p ? { p: p.map(q => [q.x * c.width, q.y * c.height]), right: last.multiHandedness?.[0]?.label == 'Right' } : null };
+  return { load, find, refine, trace, video, joints }
 })();

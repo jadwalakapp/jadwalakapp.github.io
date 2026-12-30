@@ -2,7 +2,7 @@
    Rooms: Poly Haven HDRIs (CC0), packed as log-encoded JPGs in light/. Needs WebGL2; nails.js has a plain fallback. */
 const GLN = (() => {
   const { clamp, mix, ss } = NAIL, TH = .98, R0 = .5 / Math.sin(TH), HW = R0 * TH;
-  let gl, cvs, prog, u = {}, tex = {}, rooms = {}, room, pho = { w: 1, h: 1 }, dead = false, busy = false, roomK, shown;
+  let gl, cvs, prog, u = {}, tex = {}, rooms = {}, room, pho = { w: 1, h: 1 }, dead = false, busy = false, roomK, shown, gen = 0;
   const VS = `#version 300 es
 const vec2 v[3]=vec2[3](vec2(-1,-1),vec2(3,-1),vec2(-1,3));void main(){gl_Position=vec4(v[gl_VertexID],0,1);}`;
   const FS = `#version 300 es
@@ -138,6 +138,7 @@ void main(){
 }`.replace('N0(Np)', '(-(Np.xy)*.07)');
 
   function start() {
+    gen++;
     cvs = document.createElement('canvas'); cvs.width = 640; cvs.height = 1024; gl = cvs.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: false }); if (!gl) throw Error('no webgl2');
     cvs.addEventListener('webglcontextlost', e => { e.preventDefault(); if (e.target != cvs) return; dead = true; if (tries++ < 6) revive() });
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o)); return o };
@@ -190,16 +191,18 @@ void main(){
   const cvN = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c };
   let aC, mC;
   /* n: a nail in photo pixels (x,y,a,W,L + Wt true width, phi roll, psi tilt); ctx already maps photo pixels to its own */
-  function draw(ctx, n, d, f, env, Z = 1, S = 1.6) {
-    const G = pose(n), { Wt, phi, psi, sp, cp, sf, cf, mid, yA } = G, R = R0, W1 = n.W / Wt, b = n.L / Wt / cp, L = NAIL.total({ b }, d), b0 = Math.min(b, L), px = Math.max(14, Wt * Z * clamp(S / Math.max(1, env.soft * Z), .45, S));
+  /* slot: for live video. Keeps one finger's painted design on the graphics chip between frames, so a frame only has to light it */
+  function draw(ctx, n, d, f, env, Z = 1, S = 1.6, slot) {
+    const G = pose(n), { Wt, phi, psi, sp, cp, sf, cf, mid, yA } = G, R = R0, W1 = n.W / Wt; let px = Math.max(14, Wt * Z * clamp(S / Math.max(1, env.soft * Z), .45, S)), b = n.L / Wt / cp;
+    if (slot && air?.gen != gen) slot = null; if (slot) { if (slot.gen != gen) { slot.gen = gen; slot.key = 0; slot.tex = Object.fromEntries(['uArt', 'uMet', 'uSdf'].map(k => [k, gl.createTexture()])) } if (slot.px && px < slot.px * 1.3 && px > slot.px * .6) px = slot.px; else slot.px = px; b = slot.b ||= b }
+    const L = NAIL.total({ b }, d), b0 = Math.min(b, L), key = slot && [d.shape, d.len, d.c, d.finish, d.art, d.seed, d.txt, d.metal, d.pic, slot.v, px | 0].join('|'), hit = slot && slot.key == key, mine = tex, still = pho; if (slot) { tex = { ...tex, ...slot.tex, uPho: air.tex, uOri: air.tex }; pho = air; unit('uPho'); unit('uOri') }
     /* tile */
     const m = .52, w = Math.ceil((W1 + m * 2) * px), h = Math.ceil((L * cp + m * 2 + .12) * px), ox = w / 2, oy = m * px; if (cvs.width < w || cvs.height < h) { cvs.width = Math.max(cvs.width, w); cvs.height = Math.max(cvs.height, h) }
     /* paint the design flat */
-    const e0 = NAIL.outline(d, L, b, flat(n, G)), e = y => e0(y).map(v => R0 * Math.asin(clamp(v / R0, -.98, .98))), D = sdf(e, L, [d.shape, L.toFixed(2), b.toFixed(2), n.t ? G.key : 0, px > 90].join(), px > 90 ? 40 : 24);
-    const ax = .74, ap = Math.min(px * 1.15, 420), aw = Math.ceil(ax * 2 * ap), ah = Math.ceil((L + .2) * ap); aC ||= cvN(8, 8); mC ||= cvN(8, 8); for (const c of [aC, mC]) { c.width = aw; c.height = ah } const g = aC.getContext('2d'), M = mC.getContext('2d'); for (const c of [g, M]) c.setTransform(ap, 0, 0, ap, aw / 2, .1 * ap); M.fillStyle = '#000'; M.fillRect(-9, -9, 18, 30);
-    const A = NAIL.ARTS[d.art] || NAIL.ARTS.none, o = { g, m: M, L, b, c: d.c, r: NAIL.rng(d.seed * 31 + f * 977), f, seed: d.seed + f * 13, e, px: ap, top: [], beads: [], txt: d.txt, gold: d.metal || NAIL.GOLD, hw: HW }; g.save(); M.save(); A[1](o); g.restore(); M.restore();
-    gl.viewport(0, 0, w, h); gl.useProgram(prog); put('uArt', aC, true); put('uMet', mC, true);
-    unit('uSdf'); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, D.W, D.H, 0, gl.RED, gl.FLOAT, D.a); const lo2 = env.low || { a: new Uint8Array([128, 128]), w: 1, h: 1 }; unit('uLow'); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, lo2.w, lo2.h, 0, gl.RG, gl.UNSIGNED_BYTE, lo2.a);
+    const e0 = hit ? slot.K.e0 : NAIL.outline(d, L, b, flat(n, G)), e = y => e0(y).map(v => R0 * Math.asin(clamp(v / R0, -.98, .98))), D = hit ? slot.K.D : sdf(e, L, [d.shape, L.toFixed(2), b.toFixed(2), n.t ? G.key + (slot ? 's' + f + slot.v : '') : 0, px > 90].join(), px > 90 ? 40 : 24);
+    const ax = .74, ap = Math.min(px * 1.15, 420), aw = Math.ceil(ax * 2 * ap), ah = Math.ceil((L + .2) * ap); A = NAIL.ARTS[d.art] || NAIL.ARTS.none; let o; if (hit) o = slot.K.o; else { aC ||= cvN(8, 8); mC ||= cvN(8, 8); for (const c of [aC, mC]) { c.width = aw; c.height = ah } const g = aC.getContext('2d'), M = mC.getContext('2d'); for (const c of [g, M]) c.setTransform(ap, 0, 0, ap, aw / 2, .1 * ap); M.fillStyle = '#000'; M.fillRect(-9, -9, 18, 30);
+    o = { g, m: M, L, b, c: d.c, r: NAIL.rng(d.seed * 31 + f * 977), f, seed: d.seed + f * 13, e, px: ap, top: [], beads: [], txt: d.txt, gold: d.metal || NAIL.GOLD, hw: HW, pic: d.pic }; g.save(); M.save(); A[1](o); g.restore(); M.restore() }
+    gl.viewport(0, 0, w, h); gl.useProgram(prog); if (hit) { unit('uArt'); unit('uMet'); unit('uSdf') } else { put('uArt', aC, true); put('uMet', mC, true); unit('uSdf'); if (slot) par(gl.LINEAR, gl.CLAMP_TO_EDGE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, D.W, D.H, 0, gl.RED, gl.FLOAT, D.a) } const lo2 = env.low || { a: new Uint8Array([128, 128]), w: 1, h: 1 }; unit('uLow'); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG8, lo2.w, lo2.h, 0, gl.RG, gl.UNSIGNED_BYTE, lo2.a);
     const f1 = (q, v) => gl.uniform1f(u[q], v), lin = c => c.map(v => (v / 255) ** 2.2), q = [-Math.sin(n.a), Math.cos(n.a)], U = [Math.cos(n.a), Math.sin(n.a)], l = env.light, ln = [l.x * q[0] + l.y * q[1], l.x * U[0] + l.y * U[1]];
     const E = aim(l), z = irr([E[6], E[7], E[8]]), ek = z.map(v => 1 / v), sheer = d.sheer || 0;
     /* the arch along the nail: up from the cuticle, highest a third of the way, then down to the tip */
@@ -209,8 +212,10 @@ void main(){
     gl.uniform3f(u.uBase, ...NAIL.rgb(d.c[0]).map(v => v / 255)); gl.uniform3f(u.uC2, ...lin(NAIL.rgb(A[2]?.gold ? o.gold : d.c[2]))); gl.uniform3f(u.uTint, ...env.t); gl.uniform3f(u.uSkin, ...lin(env.skin || [205, 160, 135])); gl.uniform3f(u.uHc, ...(env.hc || env.t)); gl.uniform3f(u.uBed, ...lin(env.bed || [232, 178, 160])); gl.uniform3f(u.uEk, ...ek); gl.uniformMatrix3fv(u.uE, false, E);
     gl.uniform1i(u.uFin, ['gloss', 'matte', 'jelly', 'shimmer', 'glitter', 'chrome', 'cateye', 'pearl', 'holo'].indexOf(d.finish)); const B = o.beads.slice(0, 48); gl.uniform1i(u.uNb, B.length); if (B.length) gl.uniform4fv(u.uBd, B.flat());
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.SCISSOR_TEST); gl.scissor(0, 0, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.SCISSOR_TEST);
-    const s = Wt / px; ctx.save(); ctx.transform(q[0] * s, q[1] * s, U[0] * s, U[1] * s, n.x, n.y); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cvs, 0, cvs.height - h, w, h, -ox, -oy, w, h); ctx.restore()
+    const s = Wt / px; ctx.save(); ctx.transform(q[0] * s, q[1] * s, U[0] * s, U[1] * s, n.x, n.y); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(cvs, 0, cvs.height - h, w, h, -ox, -oy, w, h); ctx.restore(); if (slot) { tex = mine; pho = still; unit('uPho'); unit('uOri'); if (!hit) { slot.key = key; slot.K = { e0, D, o } } }
   }
+  /* live video: a small copy of the frame is enough for reflections */
+  let air; function frame(c, w, h) { if (dead || !gl || busy) return; if (air?.gen != gen) air = { gen, tex: gl.createTexture() }; const own = tex; tex = { ...tex, uPho: air.tex }; put('uPho', c, true); tex = own; unit('uPho'); Object.assign(air, { w, h, s: c.width / w }) }
   let up; /* paint one red test nail first: a phone whose graphics misbehave gets the plain renderer instead of black nails */
   function trial() { const c = cvN(60, 60), g = c.getContext('2d', { willReadFrequently: true }); g.fillStyle = '#d2a48c'; g.fillRect(0, 0, 60, 60); setPhoto(c, c); draw(g, { x: 30, y: 50, a: -Math.PI / 2, W: 24, L: 30 }, { shape: 'oval', len: .1, c: ['#c01020', '#ffffff', '#e8bd62'], finish: 'gloss', art: 'none', seed: 1, sheer: 0 }, 1, { k: 1, t: [1, 1, 1], grain: 0, soft: 1, light: { x: -.3, y: -.5 } }); const p = g.getImageData(33, 38, 1, 1).data; if (gl.getError() || p[0] < 70 || p[0] < p[1] * 1.6) throw Error('graphics check failed: ' + [...p]) }
   const ready = k => up ||= (async () => { start(); await useRoom(k || 'window'); trial(); return true })().catch(e => { console.error(e); dead = true; throw e });
@@ -219,5 +224,5 @@ void main(){
     if (document.hidden) return document.addEventListener('visibilitychange', revive, { once: true }); await new Promise(r => setTimeout(r, 60));
     const k = roomK || 'window', q = shown; busy = true; try { room = null; dead = false; start(); await useRoom(k); trial(); if (q) setPhoto(...q) } catch (e) { console.error(e); dead = true } busy = false; if (!dead) onback?.()
   }
-  return { ready, useRoom, setPhoto, draw, pose, get ok() { return !!gl && !dead && !busy }, set onback(f) { onback = f }, lose: () => gl?.getExtension('WEBGL_lose_context')?.loseContext(), HW }
+  return { ready, useRoom, setPhoto, frame, draw, pose, get ok() { return !!gl && !dead && !busy }, set onback(f) { onback = f }, lose: () => gl?.getExtension('WEBGL_lose_context')?.loseContext(), HW }
 })();

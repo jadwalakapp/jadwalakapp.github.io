@@ -4,4 +4,4 @@ The website of Jadwalak, a meal and workout planner in Arabic and English. These
 
 ## manakir/
 
-The website of مناكيرك (Manakirak), a nail try-on, at https://jadwalakapp.github.io/manakir/. It is a separate site that only shares this repository: keep the `manakir` folder when updating Jadwalak. Its source is on the branch `manakir-source`.
+The website of مناكيرك (Manakirak), a nail try-on, at https://jadwalakapp.github.io/manakir/. It is a separate site that only shares this repository: keep the `manakir` folder when updating Jadwalak. It is moving to its own address, https://mankirek.github.io/ (repository Mankirek/mankirek.github.io), where its source is on the branch `source`.

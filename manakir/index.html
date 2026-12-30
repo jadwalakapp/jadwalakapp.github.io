@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-web data-v="?v=46257047"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl" data-web data-v="?v=5d0725a5"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'wasm-unsafe-eval' blob:;style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;font-src 'self';connect-src 'self' blob:;worker-src 'self';manifest-src 'self';media-src blob:;base-uri 'none';form-action 'none'">
 <title>مناكيرك | جربي المناكير على إيدك</title>
 <meta name="description" content="صوّري إيدك وجربي عليها أي شكل ولون ورسمة، قبل ما تروحي عالصالون.">
@@ -35,6 +35,7 @@ main{min-height:100%}
 .ic svg,.pill svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .dock{position:absolute;inset:auto 0 0;display:flex;gap:8px;justify-content:center;padding:26px 12px 32px;background:linear-gradient(#120a0a00,#120a0ab0);pointer-events:none}.dock>*{pointer-events:auto}
 .dock .pill{background:#1b1112a8;color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.dock .pill.go{background:var(--red)}
+#bar:not(.real) #before,#bar:not(.real) #fix{display:none}#eye{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none;inset:0 0 auto auto}
 #msg{position:absolute;top:58px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#fffffff2;color:#1b1213;border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.45;text-align:center;box-shadow:0 8px 30px #0004;pointer-events:none}
 #load{position:absolute;inset:0;background:#140c0de6;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px}
 #load b{font-weight:600;font-size:20px}#load i{display:block;width:220px;height:4px;border-radius:2px;background:#ffffff2e;overflow:hidden}#load i span{display:block;height:100%;width:0;background:#fff}
@@ -45,14 +46,17 @@ main{min-height:100%}
 <section id="stage" aria-label="صورة إيدك">
  <canvas id="cv" role="img" aria-label="إيدك مع المناكير"></canvas>
  <header><h1><button id="logo" aria-haspopup="dialog" title="عن مناكيرك">مناكيرك</button></h1>
+  <button class="ic" id="go2" hidden aria-label="كاميرا مباشرة"><svg viewBox="0 0 24 24"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="m15.500 10.500 5-3v9l-5-3z"/></svg></button>
   <button class="ic" id="undo" aria-label="تراجع"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
   <button class="ic" id="zoom" aria-label="الإيد كاملة" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="ic" id="save" aria-label="احفظي الصورة"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/></svg></button></header>
  <div id="msg" role="status">هاي إيد للتجربة. صوّري ظهر إيدك بضو الشباك، وأصابعك مفتوحة.</div>
- <div class="dock" id="bar"><button class="pill go" id="shoot"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّري إيدك</button><button class="ic" id="pick" aria-label="اختاري صورة من جهازك"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m5 17 5-5 4 4 2-2 4 4"/><circle cx="15.5" cy="9.5" r="1.3"/></svg></button><button class="pill" id="before">قبل</button><button class="pill" id="fix">ضبط</button></div>
+ <div class="dock" id="bar"><button class="pill go" id="shoot"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>صوّري إيدك</button><button class="pill" id="go" hidden><svg viewBox="0 0 24 24"><rect x="3" y="6.500" width="12.500" height="11" rx="2.500"/><path d="m15.500 10.500 5-3v9l-5-3z"/></svg>مباشر</button><button class="ic" id="pick" aria-label="اختاري صورة من جهازك"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="m5 17 5-5 4 4 2-2 4 4"/><circle cx="15.5" cy="9.5" r="1.3"/></svg></button><button class="pill" id="before">قبل</button><button class="pill" id="fix">ضبط</button></div>
  <div class="dock" id="fixbar" hidden></div>
+ <div class="dock" id="livebar" hidden><button class="pill go" id="grab">التقطي الصورة</button><button class="pill" id="off">إيقاف</button></div>
+ <video id="eye" playsinline muted aria-hidden="true" tabindex="-1"></video>
  <div id="load" hidden><b id="lt"></b><i><span id="lp"></span></i><span id="ls"></span><button class="pill go" id="again" hidden>جربي كمان مرة</button></div>
- <input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="file" accept="image/*" hidden>
+ <input type="file" id="cam" accept="image/*" capture="environment" hidden><input type="file" id="file" accept="image/*" hidden><input type="file" id="ref" accept="image/*" hidden>
 </section>
 <style>
 #panel{background:var(--bg);margin-top:-18px;border-radius:20px 20px 0 0;padding-bottom:40px}
@@ -73,6 +77,7 @@ input[type=range]{accent-color:var(--red);width:100%;height:44px}
 .d b{display:block;font-weight:500;font-size:14.5px;line-height:1.4;padding-top:8px}.d span{display:block;color:var(--dim);font-size:13.5px}
 .fav{position:absolute;top:6px;inset-inline-end:6px;width:44px;height:44px;border-radius:12px;color:#fff;display:grid;place-items:center;filter:drop-shadow(0 1px 4px #0009)}.fav svg{width:24px;height:24px;fill:#0003;stroke:currentColor;stroke-width:1.9}.fav[aria-pressed=true] svg{fill:var(--red);stroke:#fff}
 #ask{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:14px}#ask b{display:block;margin-bottom:8px;font-weight:500;font-size:15px}#ask div{display:flex;gap:8px}#wish,#txt{flex:1;height:46px;border-radius:12px;border:0;padding:0 14px;background:var(--soft);font-size:16px;width:100%}
+#lift{width:100%;margin-top:8px}#why{margin:0 0 14px;font-size:14.5px;line-height:1.6;color:var(--dim)}
 p.n{margin:10px 0;color:var(--dim);font-size:14.5px}h2{font-size:16px;font-weight:600;margin:20px 0 10px}
 dialog{border:0;border-radius:18px;padding:14px;background:#1a1112;color:#fff;width:min(720px,94vw)}dialog::backdrop{background:#0c0707d9}dialog.paper{background:var(--bg);color:var(--ink);padding:20px;max-height:86vh;overflow-y:auto;width:min(560px,92vw)}dialog.paper h2:first-child{margin-top:0;font-size:20px}dialog.paper p{margin:0 0 12px}dialog.paper a{color:var(--redt)}dialog.paper [dir=ltr]{font-size:14px;color:var(--dim);line-height:1.7}#outi{display:block;max-width:100%;max-height:62vh;margin:auto;border-radius:12px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#out p{margin:10px 0 0;text-align:center;font-size:15px;line-height:1.5}#out .pill{text-decoration:none}#out .pill:not(.go){background:#ffffff26;color:#fff}
 dialog video{width:100%;max-height:66vh;border-radius:12px;background:#000;display:block}dialog div{display:flex;gap:8px;justify-content:center;margin-top:12px}
@@ -81,7 +86,7 @@ dialog video{width:100%;max-height:66vh;border-radius:12px;background:#000;displ
 <div id="panel">
  <nav id="tabs" role="tablist"></nav>
  <div id="who"><span id="whot"></span><button class="pill" id="all" hidden style="margin-inline-start:auto">كل الأظافر</button></div>
- <section id="p-feed"><div id="ask"><b id="askt">اكتبي شو ببالك: لون، شكل، رسمة، مناسبة</b><div><input id="wish" maxlength="200" enterkeyhint="search" autocomplete="off" aria-labelledby="askt" placeholder="عنابي طويل مع ذهب"><button class="pill go" id="wishgo">اعرضي</button></div></div><div class="row" id="moods"></div><div class="feed" id="feed"></div><div id="end" style="height:60px"></div></section>
+ <section id="p-feed"><div id="ask"><b id="askt">اكتبي شو ببالك: لون، شكل، رسمة، مناسبة</b><div><input id="wish" maxlength="200" enterkeyhint="search" autocomplete="off" aria-labelledby="askt" placeholder="عنابي طويل مع ذهب"><button class="pill go" id="wishgo">اعرضي</button></div><button class="pill" id="lift"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-3"/><path d="M9.5 18.5c-1.600 0-2.500-1.100-2.500-2.700 0-1.900 1.100-4.300 2.500-4.300s2.500 2.400 2.500 4.300c0 1.600-.9 2.700-2.500 2.700z"/></svg>انسخي تصميم من صورة</button></div><div class="row" id="moods"></div><p id="why" hidden></p><div class="feed" id="feed"></div><div id="end" style="height:60px"></div></section>
  <section id="p-shape" hidden><label class="s" for="len">الطول<input type="range" id="len" min="0" max="1" step=".01"><output id="leno"></output></label><div class="g" id="shapes"></div></section>
  <section id="p-color" hidden><div class="cs" id="slots"></div><label class="mix" for="any">أي لون بالدنيا<input type="color" id="any"></label><div class="sw" id="sw"></div><label class="s" for="sheer" style="margin-top:14px">شفافية<input type="range" id="sheer" min="0" max=".9" step=".05"><span></span></label></section>
  <section id="p-finish" hidden><div class="g" id="fins"></div><h2>الضو حواليكِ</h2><div class="row" id="rooms" style="padding-bottom:4px"></div></section>
@@ -101,5 +106,5 @@ dialog video{width:100%;max-height:66vh;border-radius:12px;background:#000;displ
 <h2>شكر</h2>
 <p dir="ltr">Sample hand: Kristina Paukshtite, Pexels.<br>Hand joints: MediaPipe Hands, Google (Apache 2.0).<br>Room light: Poly Haven (CC0).<br>Nail finder trained on: nails-segmentation-dataset, vpapenko (CC0).<br>Fonts: Alexandria, Aref Ruqaa (OFL 1.1).<br><a href="licenses.txt">Licenses</a></p>
 <div><button class="pill" id="aboutx">إغلاق</button></div></dialog>
-<script src="nails.js?v=46257047"></script><script src="designs.js?v=46257047"></script><script src="words.js?v=46257047"></script><script src="rooms.js?v=46257047"></script><script src="gl.js?v=46257047"></script><script src="plate.js?v=46257047"></script><script src="demo.js?v=46257047"></script><script src="net.js?v=46257047"></script><script src="netrun.js?v=46257047"></script><script src="hands.js?v=46257047"></script><script src="hand.js?v=46257047"></script><script src="app.js?v=46257047"></script>
+<script src="nails.js?v=5d0725a5"></script><script src="designs.js?v=5d0725a5"></script><script src="words.js?v=5d0725a5"></script><script src="suits.js?v=5d0725a5"></script><script src="rooms.js?v=5d0725a5"></script><script src="gl.js?v=5d0725a5"></script><script src="plate.js?v=5d0725a5"></script><script src="lift.js?v=5d0725a5"></script><script src="demo.js?v=5d0725a5"></script><script src="net.js?v=5d0725a5"></script><script src="netrun.js?v=5d0725a5"></script><script src="hands.js?v=5d0725a5"></script><script src="hand.js?v=5d0725a5"></script><script src="live.js?v=5d0725a5"></script><script src="app.js?v=5d0725a5"></script>
 </body></html>

@@ -33,8 +33,9 @@ const WORDS = (() => {
     q.ok = !!(q.none || q.french || q.arts || q.fin || q.cols.length || q.ink || q.metal || q.shape || q.mood || q.len); return q
   }
   const near = (a, b) => Math.abs(lum(rgb(a)) - lum(rgb(b)));
-  function find(text, n = 8, seed = Math.random() * 1e6 | 0) {
-    const q = read(text); if (!q.ok) return []; const out = [], used = {}, tint = (h, r) => mixc(h, q.dark ? K : q.light || r < .5 ? W : K, q.dark ? .08 + r * .28 : q.light ? .05 + r * .2 : r * .08), shade = (L, r) => { const o = [...L].sort((a, b) => lum(rgb(a)) - lum(rgb(b))), h = Math.ceil(o.length / 2), u = q.dark ? o.slice(0, h) : q.light ? o.slice(-h) : L; const v = u[r() * u.length | 0]; return (v == W || v == K) && !q.dark && !q.light ? v : tint(v, r()) };
+  const find = (text, n, seed) => { const q = read(text); return q.ok ? sets(q, n, seed) : [] };
+  function sets(q, n = 8, seed = Math.random() * 1e6 | 0) {
+    const out = [], used = {}, tint = (h, r) => mixc(h, q.dark ? K : q.light || r < .5 ? W : K, q.dark ? .08 + r * .28 : q.light ? .05 + r * .2 : r * .08), shade = (L, r) => { const o = [...L].sort((a, b) => lum(rgb(a)) - lum(rgb(b))), h = Math.ceil(o.length / 2), u = q.dark ? o.slice(0, h) : q.light ? o.slice(-h) : L; const v = u[r() * u.length | 0]; return (v == W || v == K) && !q.dark && !q.light ? v : tint(v, r()) };
     const arts = q.arts || (q.french ? q.metal ? ['goldfrench'] : q.fin == 'glitter' ? ['glitfrench'] : q.cols.length ? ['french', 'micro', 'vfrench', 'sidefrench'] : FR : q.cols.length > 1 ? TWO : null), solo = !q.cols.length && q.metals && !arts;  /* only a metal was named: the nail itself is metal */
     for (let k = 0; k < 9000 && out.length < n; k++) {
       let d = make(seed + k, q.mood || 'all'); const r = NAIL.rng(seed + k * 31 + 7), pick = a => a[r() * a.length | 0];
@@ -43,7 +44,7 @@ const WORDS = (() => {
       else if (solo) d = { ...d, art: q.fin || r() < .7 ? 'none' : 'cuff', pat: 'all', acc: 0, swap: 0, finish: pick(['chrome', 'chrome', 'glitter', 'shimmer']) };
       else if (q.metal && !GA.includes(d.art)) continue; else if (q.cols.length && !EASY.includes(d.art) || d.pat == 'tones' && q.cols.length) continue;
       d = { ...d, c: [...d.c], seed: (seed + k) % 99991 }; if (q.fin) d.finish = q.fin; else if (q.cols.length && !solo && ['chrome', 'holo'].includes(d.finish)) d.finish = 'gloss';
-      if (q.shape) d.shape = q.shape; if (q.len) d.len = +(q.len[0] + r() * (q.len[1] - q.len[0])).toFixed(2); else if (q.shape && SHAPES[q.shape].min > .3) d.len = +(.2 + r() * .42).toFixed(2);
+      if (q.shape) d.shape = q.shape; else if (q.shapes) d.shape = pick(q.shapes); if (q.len) d.len = +(q.len[0] + r() * (q.len[1] - q.len[0])).toFixed(2); else if (q.shape && SHAPES[q.shape].min > .3) d.len = +(.2 + r() * .42).toFixed(2);
       if (q.len && q.len[1] < .2 && !q.shape && SHAPES[d.shape].min > .2) d.shape = pick(['round', 'oval', 'squoval', 'square']);
       if (solo) d.c[0] = pick(q.metals); if (q.metal) { d.c[2] = q.metal; if (GOLDY.includes(d.art)) d.c[1] = q.metal; if (q.metal != GOLD) d.metal = q.metal }
       if (q.cols.length) {
@@ -59,5 +60,5 @@ const WORDS = (() => {
     }
     return out
   }
-  return { find, read }
+  return { find, read, sets, GOLD, SILVER, ROSE }
 })();
