@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>جدولك | Jadwalak</title><meta name="description" content="جدول أكل وتمرين على قياسك، من طولك ووزنك وهدفك. بالعربي والإنجليزي، وبدون حساب. | Meal and workout plan from your height, weight and goal."><meta property="og:type" content="website"><meta property="og:title" content="جدولك | Jadwalak"><meta property="og:description" content="جدول أكل وتمرين على قياسك، من طولك ووزنك وهدفك. بالعربي والإنجليزي، وبدون حساب. | Meal and workout plan from your height, weight and goal."><link rel="canonical" href="https://jadwalakapp.github.io/"><meta property="og:url" content="https://jadwalakapp.github.io/"><meta property="og:image" content="https://jadwalakapp.github.io/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#dc0f1e"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png" type="image/png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="جدولك">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline';style-src 'self' 'unsafe-inline';img-src 'self' data:;font-src 'self';connect-src 'self';worker-src 'self';manifest-src 'self'">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* A laid table in the two colours of old thobe embroidery: red above, black below, white plates on the seam. Red is what to press, white carries notices. One fixed palette, so no second theme. */
+:root{--red:#dc0f1e;--hot:#ff3a45;--bg:#000;--ink:#fff;--tint:#191516;--ctl:#2b2526;--line:#40373a;--mute:#c4b8ba;--act:#dc0f1e;--on:#fff}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}[hidden]{display:none!important}
+html{background:#000}body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Readex Pro",Tahoma,sans-serif;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
+#app{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+h1,h2,h3,legend,.z{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0;padding:0}h1{font-size:clamp(38px,10vw,54px)}h1:focus{outline:0}h2{font-size:30px}h3,legend{font-size:24px}
+p,ul,fieldset{margin:0;padding:0;border:0}ul{list-style:none}p{max-width:65ch}p,li{text-wrap:pretty}small,.s{font-size:14px;line-height:1.6}.m{color:var(--mute)}svg{direction:ltr;display:block}
+button{font:600 16px/1.3 "Readex Pro",Tahoma,sans-serif;color:var(--on);background:var(--act);border:0;border-radius:14px;min-height:50px;padding:8px 18px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;touch-action:manipulation}
+button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.q{background:var(--ctl);color:var(--ink);font-weight:500}.y{background:var(--red);color:#fff}.band .y{background:#000}.gh{background:#0000004d;color:#fff;font-weight:500}
+input,textarea{font:inherit;color:inherit}input[type=number],input[type=text],textarea{width:100%;min-height:52px;border:1.5px solid #6b5d60;border-radius:12px;background:#0d0a0b;padding:8px 14px}textarea{display:block;resize:vertical}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.band,.deep,.bd{padding:16px max(16px,4vw) 22px}.band{background:var(--red);color:#fff;position:relative;overflow:hidden}.deep{background:var(--tint)}.seam{position:relative;z-index:0}.seam::before{content:"";position:absolute;z-index:-1;inset:50% -100vw -3000px;background:#000}.bd{padding-block:28px 32px}.tint{background:var(--tint)}.in{max-width:1080px;margin-inline:auto}.g{display:grid;gap:16px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.tl{display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer}.tk{-webkit-appearance:none;appearance:none;width:30px;height:30px;flex:none;margin:0;border:2.5px solid var(--act);border-radius:9px;display:grid;place-items:center;cursor:pointer}.tk:checked{background:var(--act)}.tk::after{content:"";width:8px;height:14px;margin-top:-4px;border:solid var(--on);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}.tk:checked::after{opacity:1}
+.seg,.ch{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px}.ch{display:flex;flex-wrap:wrap}.seg label,.ch label{position:relative;display:grid}.seg input,.ch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.seg span,.ch span{display:grid;align-content:center;text-align:center;min-height:52px;padding:6px 10px;border-radius:12px;background:var(--ctl);font-weight:500;line-height:1.35}.ch span{min-height:46px;padding-inline:18px;border-radius:23px}.seg small{font-size:13px;line-height:1.35;font-weight:400}.seg input:checked+span,.ch input:checked+span{background:var(--act);color:var(--on)}.seg input:focus-visible+span,.ch input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.warn h3{color:var(--red)}.warn{background:#fff;color:#000;padding:18px max(16px,4vw) 20px}.warn ul{list-style:disc;padding-inline-start:20px;display:grid;gap:4px;margin-top:6px;max-width:70ch}.warn div+div{margin-top:14px}
+.lg{display:grid;gap:12px}.lg h2{margin-top:14px}.lg ul{list-style:disc;padding-inline-start:20px;display:grid;gap:6px}.lg a{color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+:root{--sat:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--sab:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}body{padding-left:var(--safe-area-inset-left,env(safe-area-inset-left,0px));padding-right:var(--safe-area-inset-right,env(safe-area-inset-right,0px));-webkit-tap-highlight-color:transparent}.band{padding-top:calc(14px + var(--sat))}#halt .band{padding-top:calc(40px + var(--sat))!important}
+</style>
+</head><body><div id="root" style="display:contents">
+<svg id="defs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<main id="app">
+
+<style>
+.hg{display:grid;gap:12px}.hg header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.hg header .gh,.hl .gh{min-height:44px;font-size:15px;padding-inline:14px}.nm{font-size:32px;line-height:1}.hb{display:flex;gap:8px}
+#need{background:#fff;color:#000;width:100%;justify-content:start;text-align:start;font-size:15px}.ht,.hc{position:relative;z-index:1}#mn{font-size:18px}
+.stage{position:relative;width:100%;max-width:460px;margin:2px auto 0}.stage svg{width:84%;max-width:390px;margin:auto;overflow:visible}.stage::after{content:"";position:absolute;z-index:-1;inset:calc(50% - 27px) -100vw auto;height:54px;background:var(--sh) center/auto 100% repeat-x #000}
+.cor{position:absolute;bottom:0;inset-inline-start:0;font-size:14px;line-height:1.3;color:var(--mute);text-align:center}.cor b{display:block;font-size:32px;line-height:1;color:#fff}.cor+.cor{inset-inline:auto 0}.cor+.cor b{color:var(--hot)}
+#ring{transition:stroke-dashoffset .6s}@keyframes drop{from{transform:translateY(-26px) scale(.7);opacity:0}}#onp use{animation:drop .4s cubic-bezier(.3,1.4,.5,1) backwards}
+.hc{display:grid;gap:12px;align-content:start}#mseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#mseg button{min-height:46px;padding:6px 4px;gap:4px;font-size:15px;font-weight:500;background:var(--ctl);color:#fff}#mseg button[aria-pressed=true]{background:#fff;color:#000;font-weight:600}.hc .y{background:var(--red)}.hc .gh{background:var(--ctl)}#mseg .ic{width:18px;height:18px;stroke-width:3}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.two .y{min-height:56px;font-size:19px}
+.ing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:4px}.ing li{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.35}.ing svg{width:46px;height:46px;flex:none;padding:4px;border-radius:50%;background:#fff}.ing b{display:block;font-weight:600}
+@media(min-width:860px){.hg{grid-template:"h h" auto "n n" auto "t s" 1fr "c s" 1fr/minmax(0,1fr) minmax(0,1.05fr);column-gap:56px}.hg header{grid-area:h}#need{grid-area:n}.ht{grid-area:t;align-self:end;padding-bottom:34px}.stage{grid-area:s;align-self:center}.hc{grid-area:c;padding-top:34px}}
+</style>
+<section id="home">
+<div class="band"><div class="in hg">
+<header><span class="z nm">جدولك</span><span class="hb"><button class="gh" data-lg="1" lang="en">English</button><button class="gh" data-t="me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-me"/></svg>بياناتي</button></span></header>
+<button id="need" class="y" data-t="me" hidden></button>
+<div class="ht"><h1 id="mt" tabindex="-1">أكلك اليوم</h1><p id="mn"></p></div>
+<div class="stage seam"><svg id="pl" viewBox="-180 -180 360 360" role="img"><g id="dish"></g><circle r="170" fill="none" stroke="url(#rt)" stroke-width="10"/><circle id="ring" r="170" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="1068.1 1068.1" stroke-dashoffset="1068.1" transform="rotate(-90)"/><g id="onp"></g></svg>
+<p class="cor"><b class="z" id="ate"></b>سعرة أكلتها</p><p class="cor"><b class="z" id="lef"></b>سعرة باقية</p></div>
+<div class="hc"><div id="mseg" role="group" aria-label="وجبات اليوم"></div><div class="two"><button class="y" id="eat"></button><button class="gh" id="swp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swap"/></svg>بدّل</button></div><ul class="ing" id="ing"></ul></div>
+</div></div>
+<div class="warn" data-w="a" hidden><div class="in"></div></div>
+
+<style>
+.mac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.mac div{line-height:1.35}.mac b{display:block;font-size:34px;line-height:1.1}.mac i,.mac i i{display:block;height:12px;border-radius:6px}.mac i{background:var(--ctl);margin-top:8px}.mac i i{margin:0;transition:width .6s}
+.gc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(220px,54vw));gap:12px;align-items:center}.gc>div{display:grid;gap:8px;justify-items:start}.gc p{font-size:17px;line-height:1.5}.gc p+p{color:var(--mute);font-size:15px;margin-bottom:6px}
+.bmap{width:100%;height:auto}.bmap path{fill:#5a5254}.bmap .sil{fill:#2f292b}.bmap .sec{fill:#93222b}.bmap .on{fill:#ee1c2c}
+.hv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.hv button{justify-content:start;text-align:start;gap:14px;padding:12px 14px;min-height:64px}.hv b{display:block;font-weight:600}.cap{width:84px;height:42px;flex:none}
+.wf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:460px}.wc{width:100%;max-width:640px;height:auto}.wcl{display:flex;justify-content:space-between;max-width:640px;font-size:14px;line-height:1.3;color:var(--mute)}.wcl b{display:block;font-size:28px;color:var(--ink)}.wcl span+span{text-align:end}
+details{max-width:640px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline;text-underline-offset:5px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 0}.row b{margin-inline-end:auto}
+</style>
+<div class="bd"><div class="in g"><h2>شو أكلت اليوم</h2><div class="mac" id="mac"></div></div></div>
+<div class="deep"><div class="in gc" id="gc"></div></div>
+<div class="bd" id="hv"><div class="in g"><h2>فيتامينات بدها انتباه</h2><div class="hv" id="hvl"></div></div></div>
+<div class="bd tint"><div class="in g"><h2>وزنك</h2><p id="wd"></p><div id="wch"></div><form class="wf" id="wf"><input id="nw" type="number" inputmode="decimal" step="0.1" min="35" max="250" placeholder="وزنك اليوم (كغم)" aria-label="وزنك اليوم بالكيلو"><button>سجّل</button></form><details id="wlb"><summary>كل التسجيلات</summary><div id="wl"></div></details></div></div>
+<div class="bd"><div class="in"><p class="s m">الأرقام تقديرية من معادلة Mifflin-St Jeor. التطبيق مش جهاز طبي، وما بشخّص ولا بعالج ولا بمنع أي مرض. استشر دكتور أو أخصائي تغذية قبل ما تغيّر أكلك أو تمرينك.</p></div></div>
+</section>
+
+<style>
+.hl{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}.wk button{flex-direction:column;gap:0;min-height:64px;padding:6px 0;font-size:14px;font-weight:500;background:#00000040;color:#fff;position:relative}.wk b{font-size:24px;line-height:1.1}.wk .off{background:none}.wk button[aria-pressed=true]{background:#000}.wk i{position:absolute;bottom:5px;width:16px;height:3px;border-radius:2px;background:currentColor}
+.tot{display:flex;justify-content:space-between;gap:12px;margin-top:16px;max-width:560px}.tot div{font-size:14px;line-height:1.3}.tot b{display:block;font-size:30px;line-height:1.05;color:#fff}
+.table{position:relative;padding-block:26px 30px}.table::before{content:"";position:absolute;inset-block:0;inset-inline-start:27px;width:84px;background:var(--sv) center top/100% auto repeat-y #000}
+.meal{position:relative;display:grid;grid-template-columns:126px minmax(0,1fr);gap:16px;min-height:246px;padding-inline:6px max(16px,4vw)}.meal>svg{width:126px;height:126px;overflow:visible}.meal header{display:flex;align-items:center;gap:10px;min-height:44px}.meal header span{color:var(--mute);font-size:15px;margin-inline-end:auto}.meal p{font-weight:600;line-height:1.4;margin-bottom:6px}.meal li{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.75}.meal li span+span{color:var(--mute);white-space:nowrap}.meal .q{min-height:44px;margin-block:8px 24px;font-size:15px}.meal.did p,.meal.did ul{opacity:.55}
+@media(min-width:860px){.table{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding:34px 20px}.table::before{inset:76px 0 auto;width:auto;height:112px;background:var(--sh) center/auto 100% repeat-x #000}.meal{grid-template-columns:minmax(0,1fr);align-content:start;padding:0}.meal>svg{width:196px;height:196px;margin:auto}}
+</style>
+<section id="food" hidden>
+<div class="band"><div class="in"><div class="hl"><h1 tabindex="-1">جدول الأكل</h1></div><div class="wk" id="fw" role="group" aria-label="أيام الأسبوع"></div><div class="tot" id="tot"></div></div></div>
+<div class="warn" data-w="f" hidden><div class="in"></div></div>
+<div class="in"><div class="table" id="meals"></div></div>
+<div class="bd" style="padding-top:0"><div class="in"><p class="s m">الكميات للأكل المطبوخ (الشوفان ناشف)، والقيم الغذائية تقريبية.</p></div></div>
+</section>
+
+<style>
+.bmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(240px,60vw));gap:12px;align-items:center}.bmg p{color:var(--mute);margin-top:6px;font-size:17px;line-height:1.5}
+.exl li{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.exl b{display:block;font-weight:600;line-height:1.35}.exl small{color:var(--mute)}.exl .z{font-size:22px;direction:ltr;white-space:nowrap}.exl button{min-height:44px;padding:4px 12px;font-size:15px}.exl .did b,.exl .did .z{opacity:.5}.exl .hw{grid-column:1/-1;padding-block:2px 8px;padding-inline-start:10px;color:var(--mute)}.exl .hw b{display:inline;color:var(--ink);opacity:1!important}.exl button[aria-expanded=true]{background:#fff;color:#000}
+.lb{display:grid;gap:8px}.lb>span{font-weight:600}
+@keyframes spin{to{transform:rotate(1turn)}}button:disabled .ai{animation:spin 3s linear infinite}
+</style>
+<section id="gym" hidden>
+<div class="band"><div class="in"><h1 tabindex="-1">جدول التمرين</h1><div class="wk" id="gw" role="group" aria-label="أيام الأسبوع"></div></div></div>
+<div class="bd" style="padding-bottom:20px"><div class="in bmg"><div><h2 id="gt"></h2><p id="gm"></p></div><div id="bmap"></div></div></div>
+<div class="warn" data-w="g" hidden><div class="in"></div></div>
+<div class="bd" id="exb"><div class="in g"><p class="m">الأرقام جنب كل تمرين: جولات × عدات.</p><ul class="exl" id="exl"></ul><p>سخّن 5 إلى 10 دقايق، واختار وزن بخليك توقف وباقي معك عدتين. وقّف إذا حسيت بألم صدر أو دوخة أو ألم مفصل حاد.</p></div></div>
+<div class="bd tint"><div class="in g"><h2>صمّم تمرينك</h2>
+<div class="lb"><span>كم يوم بالأسبوع</span><div class="seg" data-seg="days" style="--n:5"></div></div>
+<div class="lb"><span>وين بتتمرن</span><div class="seg" data-seg="place" style="--n:2"></div></div>
+<div class="lb"><span>مستواك</span><div class="seg" data-seg="lvl"></div></div>
+<div class="lb"><span>ركّز على</span><div class="ch" data-seg="focus"></div></div>
+</div></div>
+</section>
+
+<style>
+.caps{width:100%;max-width:560px;height:auto;margin:10px auto 0;overflow:visible}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 48px}.vs article{border-top:2px solid var(--line);padding:22px 0 26px;display:grid;gap:14px;align-content:start}.vs article>div{display:grid;gap:10px}.vs header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.tag{font-size:14px;line-height:1.4;font-weight:500;border-radius:8px;padding:4px 10px;background:var(--ctl)}.tag.y{background:var(--red);color:#fff;font-weight:600}.nd b{font-size:36px;line-height:1}
+.gau{position:relative;height:26px;border-radius:13px;background:var(--ctl);box-shadow:inset 0 0 0 2px var(--line)}.gau i{position:absolute;inset-block:0;inset-inline-start:0;min-width:26px;border-radius:13px}.gau b{position:absolute;inset-block:-6px;width:5px;margin-inline-start:-2px;border-radius:3px;background:var(--ink)}.gl{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-top:-6px}
+.src{display:flex;flex-wrap:wrap;gap:6px 16px}.src li{display:flex;align-items:center;gap:6px;font-size:15px}.src svg{width:42px;height:42px;padding:4px;border-radius:50%;background:#fff}
+.dose{display:grid;grid-template-columns:minmax(0,1fr) 96px auto;gap:10px;align-items:center;line-height:1.4}.dose input{text-align:center}.sum{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:560px;margin:6px auto 0;text-align:center;font-size:14px;line-height:1.35}.sum b{display:block;font-size:30px;line-height:1.15}.sum b.wd{font-size:20px;line-height:1.75;color:var(--hot)}.sum button{background:none;padding:4px 2px;min-height:64px;flex-direction:column;gap:2px;font-weight:400;font-size:14px;color:#fff;justify-content:start}.tag.w{background:#fff;color:#000;font-weight:600}#spg button{background:var(--ctl);color:var(--ink);font-weight:500}#spg button[aria-pressed=true]{background:var(--act);color:#fff;font-weight:600}.gi{width:56px;height:74px;flex:none}.sl{list-style:disc;padding-inline-start:20px;display:grid;gap:6px;max-width:65ch}.cf{display:grid;gap:8px;padding:4px 0 14px}.cf label{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center;line-height:1.35}.cf small{display:block;color:var(--mute)}.cf input{text-align:center}.tg{display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:500;line-height:1.4}.po:empty{display:none}.po.o{background:var(--red);color:#fff;border-radius:12px;padding:12px 14px}
+</style>
+<section id="vit" hidden>
+<div class="band"><div class="in"><h1 tabindex="-1">مكملاتك</h1><div id="caps" class="seam"></div><div id="sum" class="sum" hidden></div></div></div>
+<div class="bd"><div class="in g"><div class="seg" id="spg" role="group" aria-label="نوع المكملات" style="--n:2"><button data-sp="t">للتمرين</button><button data-sp="v">فيتامينات ومعادن</button></div><div id="vn" class="g" style="gap:8px"></div>
+<div id="sxp" class="g"><div class="vs" id="sx"></div><p class="s m">المصادر: NIH ODS لمكملات التمرين، والجمعية الدولية لتغذية الرياضيين (ISSN) للكرياتين والبروتين، والهيئة الأوروبية لسلامة الغذاء (EFSA) للكافيين.</p></div>
+<div id="vsp" class="g"><div class="vs" id="vs"></div><p class="s m">الكميات حسب العمر والجنس (مش الوزن)، وهي مجموع اليوم من الأكل والمكملات سوا، مش جرعة حبوب. المصدر: مكتب المكملات الغذائية بالمعاهد الأمريكية للصحة (NIH ODS).</p></div></div></div>
+</section>
+
+
+
+<style>
+.hi{z-index:0}.hi .in{position:relative;display:grid;gap:10px;justify-items:start;padding-bottom:50px}.hi .hl{width:100%;flex-wrap:nowrap;align-items:start}.hi h1{font-size:clamp(70px,22vw,132px);line-height:.98}[lang=en] .hi h1{font-size:clamp(48px,15.6vw,112px);line-height:1.1}.hi p{max-width:min(56%,30ch);line-height:1.5}.hi .hb1{font-size:clamp(21px,5.8vw,30px);font-weight:600;line-height:1.3}.hi .y{margin-top:4px}.hi::after{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:54px;background:var(--sh) center/auto 100% repeat-x #000}.hi svg{position:absolute;left:min(-22vw,-60px);bottom:-14px;width:min(64vw,320px);height:auto}.hi .hl [data-lg]{position:relative;z-index:1}[lang=en] .hi svg{left:auto;right:min(-22vw,-60px)}.fr{background:none;padding-bottom:0}.fr [data-lg]{display:none}.fr h1{font-size:30px}@media(min-width:860px){.hi svg{left:0;width:400px;bottom:-10px}[lang=en] .hi svg{right:0}.hi .in{min-height:400px;align-content:center}.hi .hl [data-lg]{position:absolute;top:0;inset-inline-end:0;z-index:1}}
+#mk b{font-size:56px;line-height:1;margin-inline-end:6px}#mk span{display:block;font-size:15px;margin-top:4px}
+.fm{display:grid;gap:30px}.fm fieldset{display:grid;gap:10px}.fm legend{margin-bottom:10px}.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px 28px}.num{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}.num label{grid-column:1/-1;font-weight:600}.num button{min-height:56px;font-size:28px;padding:0}.num input{text-align:center;font:400 32px/1 Lalezar,Tahoma,sans-serif;min-height:56px;padding:4px;-moz-appearance:textfield}.num input::-webkit-inner-spin-button{display:none}
+@media(max-width:520px){[data-seg=act]{--n:2!important}}.end{display:flex;flex-wrap:wrap;gap:8px}.rxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end}#rxm:empty{display:none}
+</style>
+<section id="me" hidden>
+<div class="band hi" id="hi" hidden><div class="in"><div class="hl"><h1 tabindex="-1">جدولك</h1><button class="gh" data-lg="1" lang="en">English</button></div><p class="hb1">جدول أكل وتمرين على قياسك</p><p>اكتب طولك ووزنك وعمرك، وبيطلعلك أسبوع كامل. بدون حساب.</p><button type="button" class="y" id="ex">شوف مثال</button><svg id="hip" viewBox="-160 -160 320 320" aria-hidden="true"></svg></div></div>
+<div class="band" id="mb"><div class="in"><div class="hl"><h1 tabindex="-1">بياناتك</h1><button class="gh" data-lg="1" lang="en">English</button></div><p id="mk" aria-live="polite"></p></div></div>
+<div class="bd"><form class="in fm" id="mf" novalidate>
+<div class="nums">
+<div class="num"><label for="h">الطول (سم)</label><button type="button" class="q" data-st="h" data-by="-1" aria-label="نقّص الطول">−</button><input id="h" type="number" inputmode="decimal" min="120" max="230"><button type="button" class="q" data-st="h" data-by="1" aria-label="زيد الطول">+</button></div>
+<div class="num"><label for="w">الوزن (كغم)</label><button type="button" class="q" data-st="w" data-by="-1" aria-label="نقّص الوزن">−</button><input id="w" type="number" inputmode="decimal" step="0.1" min="35" max="250"><button type="button" class="q" data-st="w" data-by="1" aria-label="زيد الوزن">+</button></div>
+<div class="num"><label for="age">العمر</label><button type="button" class="q" data-st="age" data-by="-1" aria-label="نقّص العمر">−</button><input id="age" type="number" inputmode="numeric" min="10" max="100"><button type="button" class="q" data-st="age" data-by="1" aria-label="زيد العمر">+</button></div></div>
+<fieldset><legend>الجنس</legend><div class="seg" data-seg="sex" style="--n:2"></div></fieldset>
+<fieldset><legend>هدفك</legend><div class="seg" data-seg="goal"></div></fieldset>
+<fieldset><legend>حركتك باليوم</legend><div class="seg" data-seg="act" style="--n:4"></div></fieldset>
+<fieldset><legend>عندك إشي من هدول؟</legend><div class="ch" id="cond"></div></fieldset>
+<details id="rxb"><summary>معي أرقام من دكتور أو أخصائي تغذية</summary><div class="g" style="padding-top:8px;gap:10px"><div class="rxg"><label class="lb"><span>سعرات باليوم</span><input id="rk" type="number" inputmode="numeric" min="1200" max="5000"></label><label class="lb"><span>بروتين باليوم (غ)</span><input id="rp" type="number" inputmode="numeric" min="40" max="250"></label></div><p id="rxm" role="status"></p><p class="s m">الجدول بينبني على هالأرقام بدل حسابنا. البروتين اختياري.</p></div></details>
+<fieldset><legend>نمط حياتك</legend><div class="ch" id="life"></div></fieldset>
+<fieldset><legend>حساسية من</legend><div class="ch" id="alg"></div></fieldset>
+<details id="disb"><summary>أكل ما بتحبه</summary><div class="ch" id="dis" style="padding-top:8px"></div></details>
+
+<button type="submit">تمام، ورّيني الجدول</button>
+
+<div id="inst" class="g" style="gap:10px;justify-items:start" hidden><h2>حطه على تلفونك</h2><p id="insm"></p><button type="button" class="y" id="insb" hidden>ثبّت جدولك</button></div><p class="s m">بياناتك بتضل على جهازك وما بتنبعت لأي مكان. التطبيق للبالغين 18 وفوق، ومش بديل عن الدكتور.</p>
+<div class="end"><button type="button" class="q" data-t="legal">الخصوصية والمصادر</button><button type="button" class="q" id="wipe">امسح كل بياناتي</button></div>
+</form></div>
+</section>
+
+<section id="legal" hidden>
+<div class="band"><div class="in"><h1 tabindex="-1">الخصوصية والمصادر</h1></div></div>
+<div class="bd"><div class="in lg">
+<h2>بياناتك إلك</h2>
+<p>التطبيق ما بجمع ولا بشارك أي بيانات. طولك ووزنك وعمرك وأجوبة الصحة وتسجيلاتك بتنحفظ على جهازك بس، وما في حساب ولا إعلانات ولا تتبّع.</p>
+<p>بتقدر تمسح كل إشي بأي وقت من زر «امسح كل بياناتي» بصفحة بياناتي، أو لما تمسح بيانات الموقع من المتصفح.</p><p>الشركة اللي بتستضيف الموقع بتسجّل عنوان الإنترنت (IP) تبع كل زائر لأسباب أمنية، مثل معظم المواقع. هاد ما بيوصل إلنا، وما فيه إشي من اللي بتكتبه هون.</p>
+
+<h2>مش جهاز طبي</h2>
+<p>التطبيق مش جهاز طبي، وما بشخّص ولا بعالج ولا بشفي ولا بمنع أي حالة طبية. إذا عندك حالة صحية، الجدول عام مع تنبيهات، مش علاج إلها. استشر دكتور أو أخصائي تغذية قبل ما تبدأ نظام أكل أو تمرين أو مكمل، ووقّف إذا حسيت بتعب.</p>
+<h2>من وين الأرقام</h2>
+<ul><li>السعرات: معادلة Mifflin-St Jeor مضروبة بمستوى حركتك.</li><li>الفيتامينات والمعادن: مكتب المكملات الغذائية بالمعاهد الأمريكية للصحة (NIH ODS).</li><li>قيم الأكل تقريبية لكل 100 غرام، وبتختلف حسب النوع والطبخ.</li><li>مكملات التمرين: NIH ODS، والجمعية الدولية لتغذية الرياضيين (ISSN)، والهيئة الأوروبية لسلامة الغذاء (EFSA)، وإدارة الغذاء والدواء الأمريكية (FDA).</li><li>تنبيهات الحالات الصحية: الجمعية الأمريكية للسكري (ADA)، ومراكز مكافحة الأمراض الأمريكية (CDC)، وجمعية القلب الأمريكية (AHA)، وإرشادات الكلى KDIGO 2024، وإرشادات الكبد الدهني EASL 2024، ومكتبة MedlinePlus.</li></ul>
+
+<button type="button" class="q" data-t="me">رجوع لبياناتي</button>
+</div></div>
+</section>
+<section id="halt" hidden><div class="band" style="padding-block:40px 40px"><div class="in g" style="justify-items:start"><h1 tabindex="-1" id="halth"></h1><p id="haltm" role="status" style="font-size:18px"></p><div class="end"><button class="y" id="hrx"></button><button class="y" id="hme" data-t="me">عدّل بياناتي</button></div></div></div><div class="bd" id="hgb"><div class="in lg" id="hg"></div></div></section>
+</main>
+<style>
+nav{display:grid;grid-template-columns:repeat(var(--t,5),minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:6px 4px max(6px,var(--sab,env(safe-area-inset-bottom,0px)))}nav button{flex-direction:column;gap:2px;padding:2px 0;min-height:56px;background:none;color:var(--mute);font-size:13px;font-weight:500}nav span{display:grid;place-items:center;width:54px;height:32px;border-radius:16px}nav [aria-current]{color:var(--ink);font-weight:600}nav [aria-current] span{background:var(--act);color:var(--on)}
+/* English words run longer than the Arabic ones */
+@media(max-width:859px){[lang=en] nav{grid-template-columns:repeat(var(--t,5),auto)}[lang=en] #mseg{grid-template-columns:repeat(4,auto)}[lang=en] #mseg button{padding-inline:3px;gap:3px;letter-spacing:-.01em}[lang=en] #mseg .ic{width:15px;height:15px}}[lang=en] .seg span{padding-inline:4px}@media(max-width:379px){[lang=en] .seg span{padding-inline:0;font-size:15px}[lang=en] .hb .ic{display:none}[lang=en] #mseg button{font-size:14px;padding-inline:1px}[lang=en] #mseg .ic{width:13px;height:13px}[lang=en] .hb button{white-space:nowrap}[lang=en] .meal header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px}[lang=en] .meal header span{grid-row:2}[lang=en] .meal header>:nth-child(3){grid-area:1/2/3}}@media(max-width:340px){[lang=en] .seg span{font-size:14px}[lang=en] #ex{padding-inline:14px}}
+@media(min-width:860px){body{grid-template:minmax(0,1fr)/116px minmax(0,1fr)}nav{order:-1;grid-template-columns:minmax(0,1fr);align-content:center;gap:10px;border-top:0;border-inline-end:1px solid var(--line)}nav button{min-height:68px;font-size:14px}}
+</style>
+<nav id="nav" aria-label="أقسام التطبيق"></nav>
+
+</div><script>{
+/* Arabic is written in the page; EN holds the English for each Arabic text */
+const EN={"جدولك":"Jadwalak",
+"العربية":"العربية",
+"صدر دجاج مشوي":"Grilled chicken breast",
+"لحمة قليلة الدهن":"Lean beef",
+"كفتة مشوية":"Grilled kofta",
+"تونة بالماء":"Tuna in water",
+"سمك مشوي":"Grilled fish",
+"بيض مسلوق":"Boiled eggs",
+"لبنة":"Labneh",
+"لبن زبادي":"Plain yogurt",
+"جبنة بيضا":"White cheese",
+"عدس مطبوخ":"Cooked lentils",
+"فول مدمس":"Ful (fava beans)",
+"حمص":"Hummus",
+"رز":"Rice",
+"فريكة":"Freekeh",
+"برغل":"Bulgur",
+"بطاطا مسلوقة":"Boiled potato",
+"خبز عربي أسمر":"Whole-wheat pita",
+"شوفان":"Oats",
+"معكرونة":"Pasta",
+"زيت زيتون":"Olive oil",
+"طحينة":"Tahini",
+"لوز":"Almonds",
+"جوز":"Walnuts",
+"أفوكادو":"Avocado",
+"تمر":"Dates",
+"موز":"Banana",
+"تفاح":"Apple",
+"برتقال":"Orange",
+"بروتين شيك":"Protein shake",
+"بروتين نباتي":"Plant protein shake",
+"سلطة خضار":"Vegetable salad",
+"خضار مطبوخة":"Cooked vegetables",
+"ملوخية":"Molokhia",
+"حليب":"Milk",
+"بيض":"Eggs",
+"جلوتين":"Gluten",
+"مكسرات":"Nuts",
+"سمك":"Fish",
+"بقوليات":"Legumes",
+"سمسم":"Sesame",
+"سكري أو دوا سكر":"Diabetes or diabetes medicine",
+"ضغط عالي":"High blood pressure",
+"كبد دهني":"Fatty liver",
+"مرض قلب":"Heart disease",
+"مرض كلى أو تليّف كبد":"Kidney disease or cirrhosis",
+"حامل أو مرضعة":"Pregnant or breastfeeding",
+"اضطراب أكل، حالي أو سابق":"Eating disorder, now or in the past",
+"بعد موافقة دكتورك، ابدأ بمشي خفيف 5 إلى 10 دقايق وزيد شوي شوي. لازم تقدر تحكي وإنت ماشي.":"Once your doctor agrees, start with an easy 5 to 10 minute walk and build up slowly. You should be able to talk while you walk.",
+"لا ترفع ثقيل ولا تكتم نفسك.":"Don't lift heavy and don't hold your breath.",
+"وقّف فوراً مع ألم أو ضغط بالصدر أو ضيق نفس أو دوخة أو خفقان. إذا ما راح خلال دقايق، اطلب الإسعاف.":"Stop right away if you get chest pain or pressure, shortness of breath, dizziness or a racing heart. If it doesn't pass within minutes, call an ambulance.",
+"المشي والحركة المتوسطة 150 دقيقة بالأسبوع بناسبوا أغلب الحوامل، إذا دكتورتك ما عندها مانع.":"Walking and moderate activity, 150 minutes a week, suit most pregnant women if your doctor has no objection.",
+"بعد الشهر الثالث ابعدي عن التمارين وإنت نايمة على ظهرك، وعن أي إشي ممكن توقعي فيه.":"After the third month, avoid exercises lying on your back and anything where you could fall.",
+"وقّفي واحكي مع دكتورتك فوراً مع نزيف أو نزول مي أو تقلصات أو دوخة. مع ألم بالصدر اطلبي الإسعاف.":"Stop and call your doctor right away if you have bleeding, leaking fluid, contractions or dizziness. For chest pain, call an ambulance.",
+"مع مرض القلب":"With heart disease",
+"معي أرقام دكتوري":"I have my doctor's numbers",
+"السعرات وشدة التمرين مع مرض القلب لازم يحددهم دكتورك. إذا معك أرقامه، حطها بخانة «معي أرقام من دكتور» وبيطلعلك الجدول.":"With heart disease, your doctor should set your calories and how hard you train. If you have those numbers, enter them under \"I have numbers from a doctor or dietitian\" and your plan will appear.",
+"السعرات وشدة التمرين بيختلفوا من حالة قلب لثانية، فلازم رقمهم من دكتورك. بس هدول بناسبوا أغلب الناس:":"Calories and training effort differ from one heart condition to another, so they need to come from your doctor. These suit most people:",
+"الأكل":"Food",
+"كثّر الخضار والبقوليات والحبوب الكاملة، واستعمل زيت الزيتون بدل السمنة.":"Eat more vegetables, beans and whole grains, and use olive oil instead of ghee.",
+"السمك والدجاج بدون جلد أحسن من اللحمة الدهنية والمرتديلا والنقانق.":"Fish and skinless chicken are better than fatty meat, mortadella and sausages.",
+"خفف الملح والمخللات. إذا دكتورك محددلك ملح أو سوائل، امشي على رقمه.":"Cut down on salt and pickles. If your doctor gave you a limit for salt or fluids, follow it.",
+"إذا بتاخد وارفارين (مميّع دم)، خلي كمية الملوخية والسبانخ ثابتة كل أسبوع.":"If you take warfarin (a blood thinner), keep the amount of molokhia and spinach the same every week.",
+"الحركة":"Movement",
+"اسأل دكتورك":"Ask your doctor",
+"كم سعرة وكم غرام بروتين باليوم؟":"How many calories and grams of protein a day?",
+"في حد للملح أو السوائل؟":"Is there a limit for salt or fluids?",
+"أي تمرين مسموح إلي، ولأي نبض؟":"Which exercise am I allowed, and up to what heart rate?",
+"في أكل أو مكمل ما بمشي مع أدويتي؟":"Is there any food or supplement that clashes with my medicines?",
+"مع الكلى أو تليّف الكبد":"With kidney disease or cirrhosis",
+"مع مرض الكلى أو تليّف الكبد، أهم إشي البوتاسيوم والملح والسوائل، والتطبيق ما بحسبهم. عشان هيك بنعطيك إرشادات بدل الجدول.":"With kidney disease or cirrhosis, what matters most is potassium, salt and fluids, and the app does not count them. So we give you guidance instead of a plan.",
+"هون أهم إشي البوتاسيوم والفوسفور والملح والسوائل، والتطبيق ما بحسبهم. أي جدول بدونهم ممكن يضرّك، فبدل الجدول هاي إرشادات بتفيدك:":"What matters most here is potassium, phosphorus, salt and fluids, and the app does not count them. A plan that ignores them could harm you, so here is guidance that can help instead:",
+"لا تغيّر البروتين من حالك. مع مرض الكلى ممكن لازم يقل، ومع تليّف الكبد ممكن لازم يزيد.":"Don't change your protein on your own. With kidney disease you may need less, and with cirrhosis you may need more.",
+"خفف الملح والمخللات والمعلبات.":"Cut down on salt, pickles and canned food.",
+"ابعد عن بديل الملح، لأنه بوتاسيوم وممكن يكون خطر على مريض الكلى.":"Avoid salt substitutes. They contain potassium, which can be dangerous for people with kidney disease.",
+"لا تصوم ولا تعمل ريجيم قبل ما تحكي مع دكتورك.":"Don't fast or start a diet before you talk to your doctor.",
+"لا تاخد بروتين بودرة ولا كرياتين ولا أعشاب بدون ما تسأله.":"Don't take protein powder, creatine or herbs without asking your doctor.",
+"وقّف وارتاح إذا حسيت بدوخة أو ضيق نفس. مع ألم بالصدر اطلب الإسعاف.":"Stop and rest if you feel dizzy or short of breath. For chest pain, call an ambulance.",
+"كم غرام بروتين باليوم؟":"How many grams of protein a day?",
+"في حد للبوتاسيوم أو الفوسفور أو الملح أو السوائل؟":"Is there a limit for potassium, phosphorus, salt or fluids?",
+"شو الأكل والمكملات والمسكّنات اللي لازم أبعد عنها؟":"Which foods, supplements and painkillers should I avoid?",
+"بتقدر تحوّلني لأخصائي تغذية؟":"Can you refer me to a dietitian?",
+"للحامل والمرضعة":"If you are pregnant or breastfeeding",
+"معي أرقام دكتورتي":"I have my doctor's numbers",
+"الاحتياج بالحمل والرضاعة بيختلف، ولازم رقمه من دكتورتك. إذا معك أرقامها، حطيها بخانة «معي أرقام من دكتور» وبيطلعلك الجدول.":"Needs during pregnancy and breastfeeding vary, so the number should come from your doctor. If you have it, enter it under \"I have numbers from a doctor or dietitian\" and your plan will appear.",
+"هاد مش وقت تنشيف. احتياجك بيختلف حسب شهرك ووزنك، فخذي رقمه من دكتورتك. وهدول بناسبوا أغلب الحوامل والمرضعات:":"This is not the time to lose weight. What you need depends on your month and your weight, so get the number from your doctor. These suit most pregnant and breastfeeding women:",
+"أول 3 شهور غالباً ما بدك سعرات زيادة. بعدها تقريباً 340 سعرة زيادة باليوم، وبآخر 3 شهور تقريباً 450. والرضاعة كمان بتزيد الحاجة.":"In the first 3 months you usually need no extra calories. After that it is about 340 extra a day, and about 450 in the last 3 months. Breastfeeding raises your needs too.",
+"خلي اللحمة والدجاج والسمك والبيض مستويين منيح، والحليب واللبنة والجبنة مبسترين.":"Cook meat, chicken, fish and eggs all the way through, and choose pasteurised milk, labneh and cheese.",
+"خلي القهوة والشاي تحت 200 ملغ كافيين باليوم، تقريباً كوب قهوة كبير (350 مل).":"Keep coffee and tea under 200 mg of caffeine a day, about one large cup of coffee (350 ml).",
+"السمك مفيد مرتين بالأسبوع، بس ابعدي عن القرش وأبو سيف لأن الزئبق فيهم عالي.":"Fish twice a week is good for you, but avoid shark and swordfish because they are high in mercury.",
+"خذي حمض الفوليك والحديد مثل ما وصفتهم دكتورتك، ولا تاخدي مكمل ثاني قبل ما تسأليها.":"Take folic acid and iron the way your doctor prescribed, and don't take any other supplement before asking.",
+"اسألي دكتورتك":"Ask your doctor",
+"كم لازم يزيد وزني؟":"How much weight should I gain?",
+"أي فيتامينات باخد، وكم؟":"Which vitamins should I take, and how much?",
+"أي تمرين مسموح إلي؟":"Which exercise am I allowed?",
+"الحركة مع مرض القلب":"Moving with heart disease",
+"تمارين الأوزان بدها موافقة دكتورك أول. هاي البداية اللي بتناسب أغلب الناس:":"Weight training needs your doctor's approval first. This is a start that suits most people:",
+"الحركة بالحمل والرضاعة":"Moving while pregnant or breastfeeding",
+"جدول الأوزان العادي مش معمول للحمل. هدول بناسبوا أغلب الحوامل:":"The normal weights plan is not made for pregnancy. These suit most pregnant women:",
+"فيتامينات الحمل والرضاعة":"Vitamins while pregnant or breastfeeding",
+"حاجتك هلأ غير الأرقام العادية، خصوصاً الحديد وحمض الفوليك واليود.":"What you need now differs from the usual numbers, especially iron, folic acid and iodine.",
+"انتبهي":"Take care",
+"خذي اللي وصفته دكتورتك، ولا تزيدي عليه من حالك.":"Take what your doctor prescribed, and don't add to it on your own.",
+"لا كرياتين ولا بري وورك أوت بالحمل والرضاعة قبل ما تسأليها.":"No creatine or pre-workout while pregnant or breastfeeding before you ask your doctor.",
+"ابعدي عن جرعات فيتامين A العالية وعن كثرة الكبدة.":"Avoid high-dose vitamin A and eating a lot of liver.",
+"السبت":"Saturday",
+"الأحد":"Sunday",
+"الاثنين":"Monday",
+"الثلاثاء":"Tuesday",
+"الأربعاء":"Wednesday",
+"الخميس":"Thursday",
+"الجمعة":"Friday",
+"س":"S",
+"ح":"S",
+"ن":"M",
+"ث":"T",
+"ر":"W",
+"خ":"T",
+"ج":"F",
+"فطور":"Breakfast",
+"غدا":"Lunch",
+"سناك":"Snack",
+"عشا":"Dinner",
+"فطورك اليوم":"Today's breakfast",
+"غداك اليوم":"Today's lunch",
+"سناك اليوم":"Today's snack",
+"عشاك اليوم":"Today's dinner",
+"تنشيف":"Cut",
+"تثبيت":"Maintain",
+"تضخيم":"Bulk",
+"قليل ما بتشمّس":"Little sun",
+"نباتي":"Vegetarian",
+"مدخّن":"Smoker",
+"باخد أدوية":"I take medicines",
+"صدر":"Chest",
+"ظهر":"Back",
+"كتف":"Shoulders",
+"ذراع":"Arms",
+"رجلين":"Legs",
+"بطن":"Abs",
+"حط رقم السعرات كمان ليشتغل الجدول على أرقام دكتورك.":"Enter the calories too, so the plan can use your doctor's numbers.",
+"مع مرض الكلى أو تليّف الكبد ما بنبني جدول حتى مع الأرقام، لأن التطبيق ما بحسب البوتاسيوم والملح والسوائل.":"With kidney disease or cirrhosis we don't build a plan even with the numbers, because the app does not count potassium, salt or fluids.",
+"الرقم عالي كثير، تأكد منه.":"That number is very high. Please check it.",
+"أقل رقم بنبني عليه جدول ":"The lowest number we build a plan on is ",
+" سعرة. إذا دكتورك طلب أقل، لازم متابعة مباشرة معه.":" calories. If your doctor asked for less, that needs direct follow-up with them.",
+"رقم البروتين بعيد عن السعرات، فحسبناه إحنا. تأكد منه.":"The protein number doesn't fit the calories, so we worked it out ourselves. Please check it.",
+"تمام، الجدول هلأ على أرقام دكتورك.":"Done. The plan now uses your doctor's numbers.",
+"عبّي الطول والوزن والعمر بأرقام صحيحة ليطلعلك الجدول.":"Enter a valid height, weight and age to see your plan.",
+"التطبيق للي عمرهم 18 وفوق. جسمك لسا بنمو، فالأحسن تحكي مع أهلك ودكتور أو أخصائي تغذية.":"The app is for people aged 18 and over. Your body is still growing, so it is best to talk to your family and a doctor or dietitian.",
+"عد السعرات والجداول ممكن ما تكون مناسبة إلك، فما رح نعرض أرقام هون. احكي مع دكتور أو مختص بتثق فيه، هو أقدر يساعدك بخطة مريحة.":"Counting calories and following plans may not be right for you, so we won't show numbers here. Talk to a doctor or a specialist you trust. They can help you better, with a plan that feels comfortable.",
+"ضل سؤال واحد: «عندك إشي من هدول؟». جاوب عليه بصفحة بياناتي ليطلعلك الجدول.":"One question left: \"Do you have any of these?\". Answer it on the My info page to see your plan.",
+"هدفك":"Your goal",
+"وزنك ما بحتاج تنشيف، فحسبنالك سعرات تثبيت.":"You don't need to lose weight, so we worked out calories to maintain it.",
+"التضخيم مش مناسب لوزنك هلأ، فحسبنالك سعرات تثبيت. إذا حابب، اختار تنشيف.":"Bulking doesn't suit your weight right now, so we worked out calories to maintain it. If you like, choose Cut.",
+"قبل ما تبدأ":"Before you start",
+"هاد جدول أكل وحركة عام، مش علاج. ورّيه لدكتورك قبل ما تطبّقه.":"This is a general food and movement plan, not a treatment. Show it to your doctor before you follow it.",
+"مع السكري":"With diabetes",
+"إذا بتاخد إنسولين أو حبوب سكر، احكي مع دكتورك قبل ما تبدأ. أكل أقل وحركة أكثر ممكن يهبّطوا سكرك، وممكن الدوا يحتاج تعديل.":"If you take insulin or diabetes pills, talk to your doctor before you start. Eating less and moving more can drop your blood sugar, and your medicine may need adjusting.",
+"إذا حسيت برجفة أو عرق أو دوخة، وقّف وقيس سكرك. إذا تحت 70 ملغ/دل (3.9 ملمول/لتر)، خذ نص كاسة عصير وقيس كمان ربع ساعة.":"If you feel shaky, sweaty or dizzy, stop and check your blood sugar. If it is under 70 mg/dL (3.9 mmol/L), have half a cup of juice and check again after 15 minutes.",
+"قيس سكرك قبل التمرين وبعده، وخلي معك عصير.":"Check your blood sugar before and after training, and keep juice with you.",
+"لا تعمل كيتو ولا صيام طويل ولا تقطع الكارب من حالك. مع بعض أدوية السكر، مثل إمباغليفلوزين، ممكن يصير حماض خطير بالدم.":"Don't go keto, fast for long or cut out carbs on your own. With some diabetes medicines, such as empagliflozin, a dangerous acid build-up in the blood can happen.",
+"قبل رمضان، راجع دكتورك عشان مواعيد الدوا.":"Before Ramadan, see your doctor about your medicine times.",
+"مع الضغط":"With high blood pressure",
+"خلي كل الملح أقل من ملعقة صغيرة باليوم. أكثره مخبّى بالمخللات والجبنة المالحة والمرتديلا ومكعبات المرقة.":"Keep all your salt under one teaspoon a day. Most of it hides in pickles, salty cheese, mortadella and stock cubes.",
+"لا تستعمل بديل الملح قبل ما تسأل دكتورك. هو بوتاسيوم، وما بناسب بعض أدوية الضغط.":"Don't use a salt substitute before asking your doctor. It is potassium, and it doesn't suit some blood pressure medicines.",
+"خففنالك الوزن وزدنا العدات. اطلع النفس وإنت بتدفع، ولا تكتمه.":"We made the weights lighter and the reps higher. Breathe out as you push, and don't hold your breath.",
+"إذا قراءة ضغطك 180/120 أو أعلى، لا تتمرن واحكي مع دكتور. وإذا معها ألم صدر أو ضيق نفس أو تشوّش بالنظر أو ضعف بجهة من جسمك، اطلب الإسعاف.":"If your blood pressure reads 180/120 or higher, don't train, and talk to a doctor. If you also have chest pain, shortness of breath, blurred vision or weakness on one side of your body, call an ambulance.",
+"مع الكبد الدهني":"With fatty liver",
+"أهم إشي نزول الوزن شوي شوي والحركة. لا تعمل ريجيم قاسي.":"What helps most is losing weight slowly and moving. Don't go on a crash diet.",
+"خفف الحلو والمشروبات المحلّاة، وابعد عن الكحول.":"Cut down on sweets and sugary drinks, and avoid alcohol.",
+"لا تاخد أعشاب أو حبوب تنحيف قبل ما تسأل دكتورك، لأن بعضها بأذي الكبد.":"Don't take herbs or slimming pills before asking your doctor, because some of them harm the liver.",
+"إذا دكتورك حكالك في تليّف، اختاره من بياناتي بدل الكبد الدهني.":"If your doctor told you that you have cirrhosis, choose it in My info instead of fatty liver.",
+"خفف الملح. إذا دكتورك محددلك ملح أو سوائل، امشي على رقمه.":"Cut down on salt. If your doctor gave you a limit for salt or fluids, follow it.",
+"مع ألم أو ضغط بالصدر أو ضيق نفس، وقّف. إذا ما راح خلال دقايق، اطلب الإسعاف.":"If you get chest pain or pressure, or shortness of breath, stop. If it doesn't pass within minutes, call an ambulance.",
+"بالحمل والرضاعة":"While pregnant or breastfeeding",
+"خلي اللحمة والسمك والبيض مستويين منيح، واللبنة والجبنة مبسترين.":"Cook meat, fish and eggs all the way through, and choose pasteurised labneh and cheese.",
+"خلي القهوة والشاي تحت 200 ملغ كافيين باليوم، تقريباً كوب قهوة كبير.":"Keep coffee and tea under 200 mg of caffeine a day, about one large cup of coffee.",
+"السمك مرتين بالأسبوع بكفي، وابعدي عن القرش وأبو سيف.":"Fish twice a week is enough, and avoid shark and swordfish.",
+"استثنيت أكل كثير":"You left out a lot of foods",
+"مصادر البروتين اللي ضلت قليلة، فالجدول ممكن ما يوصل حاجتك. رجّع إشي منها من صفحة بياناتي.":"Few protein foods are left, so the plan may not reach what you need. Bring some of them back in My info.",
+"رقم البروتين":"Protein number",
+"دكتورك طلب ":"Your doctor asked for ",
+" غ، وأقرب جدول قدرنا نعمله معدله ":" g, and the closest plan we could build averages ",
+" غ باليوم. إذا هاد حد لازم تلتزم فيه، ورّيه الجدول قبل.":" g a day. If this is a limit you must keep, show them the plan first.",
+"سكوب":"1 scoop",
+"حبة":"1 piece",
+"سكوبين":"2 scoops",
+"حبتين":"2 pieces",
+" سكوبات":" scoops",
+" حبات":" pieces",
+" غ":" g",
+"خبز":"Bread",
+"دجاج مشوي":"Grilled chicken",
+"بطاطا":"Potato",
+"تونة":"Tuna",
+"لحمة":"Meat",
+"لبن":"Yogurt",
+"عدس":"Lentils",
+"فول":"Ful",
+"ما ضل أكل مناسب":"No suitable food left",
+" مع ":" with ",
+" و":" and ",
+"بنش بريس":"Bench press",
+"ضغط كتف دمبل":"Dumbbell shoulder press",
+"بنش مائل دمبل":"Incline dumbbell press",
+"رفرفة جانبي":"Lateral raise",
+"تراي كيبل":"Cable triceps pushdown",
+"سحب علوي":"Lat pulldown",
+"تجديف كيبل":"Seated cable row",
+"تجديف دمبل":"Dumbbell row",
+"فيس بول":"Face pull",
+"باي بار":"Barbell curl",
+"سكوات":"Squat",
+"ديدلفت روماني":"Romanian deadlift",
+"ليج بريس":"Leg press",
+"رفرفة خلفي للرجل":"Leg curl",
+"رفع سمانة":"Calf raise",
+"ضغط":"Push-ups",
+"ضغط كتف (بايك)":"Pike push-ups",
+"ضغط مائل":"Incline push-ups",
+"ديبس على كرسي":"Chair dips",
+"ضغط ضيق":"Close-grip push-ups",
+"تجديف بشنطة":"Backpack row",
+"سحب بحبل مقاومة":"Band pulldown",
+"سوبرمان":"Superman",
+"تجديف حبل مقاومة":"Band row",
+"باي بشنطة":"Backpack curl",
+"لانجز":"Lunges",
+"جسر الحوض":"Glute bridge",
+"سكوات بلغاري":"Bulgarian split squat",
+"دفع: صدر وكتف وتراي":"Push: chest, shoulders, triceps",
+"سحب: ظهر وباي":"Pull: back, biceps",
+"علوي":"Upper body",
+"سفلي وبطن":"Lower body and abs",
+"جسم كامل":"Full body",
+"بلانك":"Plank",
+"تفتيح كيبل":"Cable fly",
+"سحب علوي قبضة ضيقة":"Close-grip pulldown",
+"رفرفة خلفي":"Rear delt raise",
+"باي دمبل":"Dumbbell curl",
+"ليج إكستنشن":"Leg extension",
+"كرنش كيبل":"Cable crunch",
+"رفع رجلين":"Leg raise",
+"ضغط واسع":"Wide push-ups",
+"رفرفة جانبي بقناني مي":"Water-bottle lateral raise",
+"كرنش":"Crunch",
+"3 × 30 ثانية":"3 × 30 sec",
+"باي":"Biceps",
+"تراي":"Triceps",
+"فخذ أمامي":"Quads",
+"فخذ خلفي":"Hamstrings",
+"أرداف":"Glutes",
+"سمانة":"Calves",
+"نام على البنش ورجليك ثابتات على الأرض. نزّل البار لنص صدرك وكواعك مايلات عن جسمك 45 درجة تقريباً، وادفعه لفوق.":"Lie on the bench with your feet flat on the floor. Lower the bar to mid-chest with your elbows about 45 degrees from your body, then press it up.",
+"لا تفتح كواعك عالآخر، ولا تنطّ البار عن صدرك.":"Don't flare your elbows all the way out, and don't bounce the bar off your chest.",
+"اقعد وظهرك مسنود والدمبل بمستوى أذنك. ادفعهم لفوق ونزّلهم على مهل.":"Sit with your back supported and the dumbbells at ear level. Press them up and lower them slowly.",
+"لا تقوّس ظهرك عشان ترفع وزن أكبر.":"Don't arch your back to lift more weight.",
+"ميّل البنش 30 درجة تقريباً. نزّل الدمبل لجنب صدرك من فوق وادفعهم لفوق.":"Set the bench to about 30 degrees. Lower the dumbbells beside your upper chest, then press them up.",
+"إذا رفعت زاوية البنش كثير بصير التمرين للكتف.":"If the bench is too steep, the exercise shifts to your shoulders.",
+"واقف وكوعك محني شوي. ارفع إيديك للجنب لمستوى كتفك ونزّل على مهل.":"Stand with your elbows slightly bent. Raise your arms to the sides up to shoulder height, then lower slowly.",
+"لا تهز جسمك، ولا ترفع أعلى من كتفك.":"Don't swing your body, and don't go above shoulder height.",
+"ثبّت كواعك جنب جسمك، وادفع الحبل لتحت لحد ما تفرد إيديك.":"Keep your elbows by your sides and push the rope down until your arms are straight.",
+"لا تحرّك كواعك لقدام مع الوزن.":"Don't let your elbows drift forward with the weight.",
+"امسك البار أوسع من كتافك، واسحبه لأعلى صدرك وكواعك نازلات لتحت.":"Hold the bar wider than your shoulders and pull it to your upper chest, elbows pointing down.",
+"لا تسحب ورا رقبتك، ولا تميل لورا كثير.":"Don't pull behind your neck, and don't lean back too far.",
+"اقعد وظهرك مستقيم. اسحب المقبض لبطنك وضم لوحين كتافك.":"Sit with a straight back. Pull the handle to your stomach and squeeze your shoulder blades together.",
+"لا تحني ظهرك، ولا تسحب بجسمك.":"Don't round your back, and don't pull with your body.",
+"اسند إيدك وركبتك على البنش وظهرك مستقيم. اسحب الدمبل لجنب خصرك.":"Rest one hand and knee on the bench with your back straight. Pull the dumbbell up beside your waist.",
+"لا تلف جسمك مع الرفعة.":"Don't twist your body as you lift.",
+"حط الكيبل بمستوى وجهك. اسحب الحبل باتجاه جبينك وافتح كواعك للجنب.":"Set the cable at face height. Pull the rope towards your forehead and open your elbows to the sides.",
+"وزن خفيف وحركة نظيفة أحسن من وزن بخليك ترجع بجسمك.":"A light weight with clean form beats a weight that makes you lean back.",
+"واقف وكواعك ثابتات جنب جسمك. ارفع البار ونزّله على مهل.":"Stand with your elbows fixed by your sides. Curl the bar up and lower it slowly.",
+"لا تهز ظهرك عشان ترفع.":"Don't swing your back to lift.",
+"رجليك بعرض كتافك. انزل كأنك بتقعد على كرسي، وصدرك مرفوع وركبك باتجاه أصابع رجليك.":"Feet shoulder-width apart. Go down as if sitting on a chair, chest up, knees in line with your toes.",
+"لا ترفع كعبك، ولا تسكّر ركبك لجوا.":"Don't lift your heels, and don't let your knees cave in.",
+"امسك البار قدام فخادك. ارجع بحوضك لورا وانزل وظهرك مستقيم لحد ما تحس بشد ورا الفخذ، وارجع.":"Hold the bar in front of your thighs. Push your hips back and lower with a straight back until you feel a stretch behind your thighs, then come back up.",
+"لا تحني ظهرك، وخلي البار قريب من رجليك.":"Don't round your back, and keep the bar close to your legs.",
+"رجليك بعرض كتافك على اللوح. نزّل لحد ما ركبك تصير 90 درجة تقريباً وادفع.":"Feet shoulder-width apart on the plate. Lower until your knees are at about 90 degrees, then push.",
+"لا تقفل ركبك عالآخر، ولا تخلي حوضك يرتفع عن المقعد.":"Don't lock your knees all the way, and don't let your hips lift off the seat.",
+"ثبّت فخادك على الجهاز واثني ركبك، ورجّع على مهل.":"Keep your thighs on the machine and bend your knees, then return slowly.",
+"لا ترفع حوضك عن الجهاز.":"Don't lift your hips off the machine.",
+"قف على طرف درجة وامسك بإشي ثابت. ارفع كعبك لأعلى إشي، وانزل لحد ما تحس بشد.":"Stand on the edge of a step and hold something steady. Raise your heels as high as you can, then lower until you feel a stretch.",
+"لا تستعجل، المدى الكامل أهم من السرعة.":"Don't rush. Full range matters more than speed.",
+"إيديك أوسع شوي من كتافك وجسمك خط مستقيم. انزل لحد ما صدرك يقرب من الأرض وادفع.":"Hands slightly wider than your shoulders, body in a straight line. Lower until your chest is near the floor, then push up.",
+"لا تخلي حوضك يهبط أو يرتفع.":"Don't let your hips sag or rise.",
+"من وضع الضغط ارفع حوضك لفوق. انزل براسك باتجاه الأرض بين إيديك وادفع.":"From a push-up position, lift your hips high. Lower your head towards the floor between your hands, then push up.",
+"انزل على مهل، وإذا لسا جديد خفف المدى.":"Lower slowly, and if you are new, use a shorter range.",
+"إيديك على كنبة أو طاولة ثابتة وجسمك مستقيم. انزل بصدرك للحافة وادفع.":"Hands on a sofa or a steady table, body straight. Lower your chest to the edge, then push up.",
+"تأكد إن اللي بتستند عليه ما بتحرك.":"Make sure what you lean on cannot move.",
+"إيديك على طرف كرسي ثابت وظهرك قريب منه. انزل لحد ما كوعك يصير 90 درجة وارفع.":"Hands on the edge of a steady chair with your back close to it. Lower until your elbows are at 90 degrees, then push up.",
+"لا تنزل أكثر من هيك عشان كتفك.":"Don't go lower than that, to protect your shoulders.",
+"زي الضغط العادي، بس إيديك بعرض كتافك وكواعك قريبات من جسمك.":"Like a normal push-up, but with your hands shoulder-width apart and your elbows close to your body.",
+"لا تفتح كواعك لبرا.":"Don't flare your elbows out.",
+"عبّي شنطة وامسكها. ميّل جسمك لقدام وظهرك مستقيم، واسحبها لجنب خصرك.":"Fill a backpack and hold it. Lean forward with a straight back and pull it up beside your waist.",
+"لا تحني ظهرك.":"Don't round your back.",
+"ثبّت الحبل فوق راسك على إشي متين، واسحبه لأعلى صدرك.":"Fix the band above your head to something strong, and pull it to your upper chest.",
+"شد الحبل وتأكد من التثبيت قبل ما تبدأ.":"Tug the band and check it is secure before you start.",
+"نام على بطنك. ارفع إيديك ورجليك عن الأرض ثانيتين وانزل على مهل.":"Lie on your stomach. Lift your arms and legs off the floor for two seconds, then lower slowly.",
+"لا ترفع راسك لفوق وتشد رقبتك.":"Don't lift your head up and strain your neck.",
+"اقعد ورجليك مفرودات والحبل حوالين رجليك. اسحب لبطنك وضم كتافك لورا.":"Sit with your legs straight and the band around your feet. Pull to your stomach and squeeze your shoulders back.",
+"لا تحني ظهرك لقدام.":"Don't round your back forward.",
+"امسك الشنطة من مسكتها وكوعك ثابت جنب جسمك. ارفعها لكتفك ونزّل على مهل.":"Hold the backpack by its handle with your elbow fixed by your side. Curl it to your shoulder and lower slowly.",
+"لا تهز جسمك.":"Don't swing your body.",
+"خطوة لقدام، وانزل لحد ما ركبتك الخلفية تقرب من الأرض، وارجع.":"Step forward and lower until your back knee is near the floor, then come back up.",
+"الخطوة القصيرة بتزيد الضغط على ركبتك.":"A short step puts more pressure on your knee.",
+"نام على ظهرك وركبك محنيات. ارفع حوضك لحد ما يصير جسمك خط من كتفك لركبتك.":"Lie on your back with your knees bent. Lift your hips until your body makes a line from shoulders to knees.",
+"شد الأرداف بدل ما تقوّس ظهرك.":"Squeeze your glutes instead of arching your back.",
+"رجلك الخلفية على كنبة. انزل برجلك الأمامية لحد ما فخذك يقرب يوازي الأرض.":"Back foot on a sofa. Lower on your front leg until your thigh is almost parallel to the floor.",
+"لا توقف قريب كثير من الكنبة.":"Don't stand too close to the sofa.",
+"على كواعك وأصابع رجليك وجسمك خط مستقيم. شد بطنك وتنفس عادي.":"On your elbows and toes with your body in a straight line. Tighten your stomach and breathe normally.",
+"لا تكتم نفسك، ولا تخلي حوضك يهبط.":"Don't hold your breath, and don't let your hips sag.",
+"قف بالنص وكواعك محنيات شوي. ضم إيديك قدام صدرك كأنك بتحضن حدا، وارجع على مهل.":"Stand in the middle with your elbows slightly bent. Bring your hands together in front of your chest as if hugging someone, then return slowly.",
+"خلي كوعك بنفس الزاوية طول الحركة.":"Keep the same elbow angle the whole time.",
+"امسك المقبض الضيق واسحبه لأعلى صدرك وكواعك قريبات من جسمك.":"Hold the narrow handle and pull it to your upper chest with your elbows close to your body.",
+"لا تميل لورا كثير.":"Don't lean back too far.",
+"ميّل جسمك لقدام وظهرك مستقيم. ارفع الدمبل للجنب لمستوى كتفك.":"Lean forward with a straight back. Raise the dumbbells to the sides up to shoulder height.",
+"وزن خفيف، ولا تهز جسمك.":"Use a light weight, and don't swing your body.",
+"كوعك ثابت جنب جسمك. ارفع الدمبل ولف كف إيدك لفوق، ونزّل على مهل.":"Keep your elbow fixed by your side. Curl the dumbbell up as you turn your palm upwards, then lower slowly.",
+"لا تحرّك كوعك لقدام.":"Don't let your elbow drift forward.",
+"اقعد وظهرك مسنود. افرد ركبك على مهل ونزّل على مهل.":"Sit with your back supported. Straighten your knees slowly and lower slowly.",
+"لا ترمي الوزن لفوق بسرعة.":"Don't throw the weight up quickly.",
+"اركع قدام الكيبل والحبل جنب راسك. اثني بطنك وقرّب كواعك من ركبك.":"Kneel in front of the cable with the rope beside your head. Bend at the stomach and bring your elbows towards your knees.",
+"اسحب ببطنك مش بإيديك.":"Pull with your stomach, not your arms.",
+"نام على ظهرك وإيديك جنبك. ارفع رجليك لفوق ونزّلهم بدون ما يلمسوا الأرض.":"Lie on your back with your arms by your sides. Lift your legs up and lower them without touching the floor.",
+"إذا ارتفع أسفل ظهرك عن الأرض، اثني ركبك.":"If your lower back lifts off the floor, bend your knees.",
+"زي الضغط العادي وإيديك أوسع من كتافك.":"Like a normal push-up with your hands wider than your shoulders.",
+"لا توسّع كثير عشان كتفك.":"Don't go too wide, to protect your shoulders.",
+"امسك قنينتين مي. ارفعهم للجنب لمستوى كتفك ونزّل على مهل.":"Hold two water bottles. Raise them to the sides up to shoulder height, then lower slowly.",
+"نام على ظهرك وركبك محنيات. ارفع كتافك عن الأرض بشد بطنك، وانزل على مهل.":"Lie on your back with your knees bent. Lift your shoulders off the floor by tightening your stomach, then lower slowly.",
+"لا تسحب رقبتك بإيديك.":"Don't pull your neck with your hands.",
+"، ":", ",
+"راحة":"rest",
+"<svg class=\"bmap\" viewBox=\"10 4 372 412\" role=\"img\" aria-label=\"العضلات: ":"<svg class=\"bmap\" viewBox=\"10 4 372 412\" role=\"img\" aria-label=\"Muscles: ",
+"<text x=\"0\" y=\"18.5\" text-anchor=\"middle\" font-size=\"24\" fill=\"#fff\" style=\"font-family:Lalezar,Tahoma\">كرياتين</text>":"<text x=\"0\" y=\"16.5\" text-anchor=\"middle\" font-size=\"18\" fill=\"#fff\" style=\"font-family:Lalezar,Tahoma\">Creatine</text>",
+"فنجان قهوة عربية أو تركية":"Cup of Turkish or Arabic coffee",
+"كوب قهوة سريعة (نسكافيه)":"Cup of instant coffee",
+"كوب قهوة فلتر أو أمريكانو":"Cup of filter coffee or Americano",
+"كاسة شاي":"Glass of tea",
+"علبة مشروب طاقة (250 مل)":"Can of energy drink (250 ml)",
+"اسأل أخصائي":"Ask a dietitian",
+"بفيدك":"Helps you",
+"مش ضروري":"Not needed",
+"سكوب باليوم ":"scoops a day",
+"سكوب باليوم":"scoop a day",
+"سكوب، أكلك مكفّي":"scoops, your food covers it",
+"سكوب واحد":"One scoop",
+"بيسكّر":"closes",
+"بيسكّروا":"close",
+"أكلك لحاله بيوصّل ":"Food alone gives you ",
+" غ بروتين. ":" g of protein. ",
+" (تقريباً ":" (about ",
+" غ) ":" g) ",
+" الفرق.":" the gap.",
+"أكلك أقل من هدفك، بس عندك حساسية من الحليب والبقول، وأغلب بودرة البروتين منهم. اسأل أخصائي تغذية قبل ما تشتري.":"Your food falls short of your target, but you are allergic to milk and legumes, and most protein powders are made from them. Ask a dietitian before you buy one.",
+"أكلك مغطّي حاجتك. الشيك بس أسهل باليوم اللي ما عندك وقت تاكل فيه.":"Your food covers what you need. A shake is just easier on a day when you have no time to eat.",
+"%;background:#d3a878\"></i></div><div class=\"gl\"><span>من أكلك ":"%;background:#d3a878\"></i></div><div class=\"gl\"><span>From food ",
+" غ</span><span>هدفك ":" g</span><span>Your target ",
+" غ</span></div><p>":" g</span></div><p>",
+"اخلط السكوب مع 300 مل مي أو حليب، بأي وقت. المهم مجموع بروتينك باليوم.":"Mix the scoop with 300 ml of water or milk, at any time. What matters is your total protein for the day.",
+"السكوب محسوب من ضمن هدفك، مش زيادة عليه.":"The scoop counts towards your target, not on top of it.",
+"عندك حساسية حليب، والـ Whey من الحليب. اختار بروتين بازيلا أو صويا.":"You are allergic to milk, and whey comes from milk. Choose pea or soy protein.",
+"إذا الحليب بيتعب معدتك، اختار نوع Isolate.":"If milk upsets your stomach, choose an isolate.",
+"كرياتين":"Creatine",
+"اسأل دكتورك أول":"Ask your doctor first",
+"بفيدك أكثر":"Helps you more",
+" إذا وافق دكتورك":" if your doctor agrees",
+"السكري والضغط ممكن يأثروا":"Diabetes and high blood pressure can affect",
+"السكري ممكن يأثر":"Diabetes can affect",
+"الضغط ممكن يأثر":"High blood pressure can affect",
+" على الكلى بدون ما تحس. اعمل فحص كلى (كرياتينين وزلال بالبول) واسأل دكتورك قبل ما تبدأ.":" your kidneys without you noticing. Get a kidney check (creatinine and urine protein) and ask your doctor before you start.",
+"مع مرض القلب وأدويته، خذ موافقة دكتورك أول.":"With heart disease and its medicines, get your doctor's approval first.",
+"بعض الأدوية بتأثر على الكلى. اسأل دكتورك أو الصيدلي قبل ما تبدأ.":"Some medicines affect the kidneys. Ask your doctor or pharmacist before you start.",
+"بتساعدك تحافظ على قوتك وعضلك وإنت بتنشّف.":"It helps you keep your strength and muscle while you cut.",
+"بتزيد قوتك بالرفعات الثقيلة.":"It makes you stronger on heavy lifts.",
+"بتزيد قوتك وحجم عضلك مع تمرين الأوزان.":"It adds strength and muscle size along with weight training.",
+" الكمية محسوبة على وزنك (":" The amount is based on your weight (",
+" كغم).":" kg).",
+" النباتي بستفيد أكثر، لأنها موجودة بالأكل باللحمة والسمك.":" Vegetarians benefit more, because in food it is found in meat and fish.",
+"</b> غ باليوم":"</b> g a day",
+"أي وقت باليوم مع كاسة مي، حتى بأيام الراحة. ما بدها تحميل.":"Any time of day with a glass of water, rest days included. No loading needed.",
+"وزنك ممكن يزيد كيلو لكيلوين بأول أسابيع. هاد مي جوا العضل، مش دهون.":"Your weight may go up by 1 to 2 kg in the first weeks. That is water inside the muscle, not fat.",
+"اختار نوع Monohydrate. الأنواع الأغلى ما أثبتت إنها أحسن.":"Choose creatine monohydrate. Pricier types have not been shown to work better.",
+"خبّر دكتورك قبل فحص الكلى، لأنها بترفع قراءة الكرياتينين. وإذا عندك مشكلة كلى، لا تاخدها.":"Tell your doctor before a kidney test, because it raises the creatinine reading. If you have a kidney problem, don't take it.",
+"أخذت الكرياتين اليوم":"I took creatine today",
+"<div class=\"row\"><b>أخذتها اليوم</b>":"<div class=\"row\"><b>Taken today</b>",
+"بري وورك أوت (كافيين)":"Pre-workout (caffeine)",
+"ابعد عنه":"Avoid it",
+"اختياري":"Optional",
+"<b class=\"z\">0</b> ملغ قبل التمرين":"<b class=\"z\">0</b> mg before training",
+"لحد <b class=\"z\">":"Up to <b class=\"z\">",
+"</b> ملغ قبل التمرين":"</b> mg before training",
+"الكافيين بيرفع الضغط والنبض، ورفع الأوزان كمان. لا تاخد بري وورك أوت، واسأل دكتورك كم قهوة بتناسبك.":"Caffeine raises blood pressure and heart rate, and so does lifting weights. Don't take pre-workout, and ask your doctor how much coffee suits you.",
+"ممكن يغيّر قراءة سكرك، ورجفته بتشبه رجفة هبوط السكر. إذا جربته، قيس سكرك وما تخمّن.":"It can change your blood sugar, and its shakiness feels like low blood sugar. If you try it, check your sugar and don't guess.",
+"بيتعارض مع بعض الأدوية. اسأل الصيدلي قبل ما تبدأ.":"It clashes with some medicines. Ask a pharmacist before you start.",
+"بعطيك طاقة وتركيز بالتمرين، بس ما ببني عضل لحاله. فنجانين قهوة قبل التمرين بيعملوا نفس الشغل.":"It gives you energy and focus in training, but it doesn't build muscle by itself. Two small cups of coffee before training do the same job.",
+"ابدأ بـ ":"Start with ",
+" ملغ، قبل التمرين بنص ساعة لساعة.":" mg, 30 to 60 minutes before training.",
+"آخر كافيين قبل نومك بـ 8 ساعات على الأقل. النوم أهم لعضلك من أي مكمل.":"Have your last caffeine at least 8 hours before you sleep. Sleep does more for your muscles than any supplement.",
+"لازم كمية الكافيين تكون مكتوبة على العلبة. ابعد عن خلطة مكتوب عليها <bdi>Proprietary Blend</bdi>، وعن DMAA وDMHA وYohimbine.":"The amount of caffeine must be printed on the label. Avoid anything marked <bdi>Proprietary Blend</bdi>, and avoid DMAA, DMHA and yohimbine.",
+"لا تشتري بودرة كافيين صافي. غلطة صغيرة بالقياس خطر على الحياة.":"Don't buy pure caffeine powder. A small measuring mistake can be life-threatening.",
+"وقّفه إذا حسيت بخفقان أو رجفة قوية أو قلق. مع ألم بالصدر اطلب الإسعاف.":"Stop it if you feel a racing heart, strong shaking or anxiety. For chest pain, call an ambulance.",
+" ملغ":" mg",
+"بري وورك أوت":"Pre-workout",
+"حد الكافيين قبل التمرين":"Caffeine limit before training",
+"كرياتين باليوم":"Creatine a day",
+"0 سكوب":"0 scoops",
+"بروتين شيك باليوم":"Protein shake a day",
+"اسأل أول":"Ask first",
+"\"></i></div><div class=\"gl\"><span>مجموعك ":"\"></i></div><div class=\"gl\"><span>Your total ",
+" ملغ</span><span>حد البالغ السليم 400</span></div>":" mg</span><span>Healthy adult limit 400</span></div>",
+"اكتب كم بتشرب باليوم، وبنحسبلك المجموع.":"Enter what you drink in a day and we will add it up.",
+"مع حالتك لا تاخد بري وورك أوت. اسأل دكتورك كم كافيين بيناسبك باليوم.":"With your condition, don't take pre-workout. Ask your doctor how much caffeine a day suits you.",
+"السكوب فيه ":"The scoop has ",
+" ملغ، وهاد أكثر من المناسب لوزنك (":" mg, which is more than suits your weight (",
+"). ابدأ بنص سكوب أو أقل.":"). Start with half a scoop or less.",
+"المجموع ":"The total is ",
+" ملغ، فوق الحد. خفف القهوة بيوم التمرين أو اترك السكوب.":" mg, over the limit. Have less coffee on training days or skip the scoop.",
+"الـ 400 للبالغ السليم. اسأل دكتورك كم حدك إنت.":"The 400 is for a healthy adult. Ask your doctor what your own limit is.",
+"تمام، تحت الحد.":"Good, you are under the limit.",
+"تعرّضك للشمس قليل":"little sun",
+"وزنك عالي بالنسبة لطولك":"high weight for your height",
+"عمرك فوق 70":"age over 70",
+"فيتامين D":"Vitamin D",
+"وحدة":"IU",
+"افحص أول":"Test first",
+"احتمال النقص عندك أعلى: ":"You are more likely to be low: ",
+". اطلب فحص <bdi dir=\"ltr\">25-OH</bdi>، والدكتور بحدد الجرعة.":". Ask for a <bdi dir=\"ltr\">25-OH</bdi> test, and your doctor will set the dose.",
+"إذا بتتعرض للشمس وبتاكل منيح، افحص قبل ما تاخد حبوب.":"If you get sun and eat well, get tested before taking pills.",
+"سمك دهني":"Oily fish",
+"حليب مدعّم":"Fortified milk",
+"الزيادة بترفع الكالسيوم وممكن تأذي الكلى.":"Too much raises calcium and can harm the kidneys.",
+"أدوية الميتفورمين (مثل جلوكوفاج) ممكن تقلل امتصاصه":"metformin medicines (such as Glucophage) can reduce how much you absorb",
+"مصادره حيوانية وإنت نباتي":"it comes from animal foods and you are vegetarian",
+"الامتصاص بخف بعد الخمسين":"absorption drops after fifty",
+"فيتامين B12":"Vitamin B12",
+"ميكروغرام":"micrograms",
+". اسأل دكتورك عن فحص B12.":". Ask your doctor about a B12 test.",
+"الأكل العادي بكفي غالباً.":"Normal food is usually enough.",
+"ألبان":"Dairy",
+"ما إله حد أعلى محدد.":"No upper limit has been set.",
+"الزنك":"Zinc",
+"ملغ":"mg",
+"انتبه لأكلك":"Watch your food",
+"امتصاص الزنك من البقول والحبوب أقل، فممكن تحتاج مكمل بسيط.":"Your body absorbs less zinc from legumes and grains, so you may need a small supplement.",
+"إذا بتاكل لحمة ودجاج، غالباً مكفّي وما بتحتاج حبوب.":"If you eat meat and chicken, you probably get enough and don't need pills.",
+"دجاج":"Chicken",
+"كثير حبوب الزنك 50 ملغ، يعني فوق الحد. الزيادة لفترة طويلة بتنزّل النحاس والمناعة. ابعده عن المضاد الحيوي.":"Many zinc pills are 50 mg, which is over the limit. Too much for a long time lowers copper and weakens immunity. Keep it apart from antibiotics.",
+"فيتامين C":"Vitamin C",
+"حاجتك أعلى":"You need more",
+"المدخن بحتاج 35 ملغ زيادة باليوم. زيد الفواكه والخضار.":"Smokers need 35 mg more a day. Eat more fruit and vegetables.",
+"حبة فلفل حلو أو برتقالتين تقريباً بكفوا.":"One sweet pepper or about two oranges is enough.",
+"فلفل حلو":"Sweet pepper",
+"جوافة":"Guava",
+"كيوي":"Kiwi",
+"الجرعات العالية (500 ملغ وفوق) ممكن تعطي قراءة سكر غلط على بعض الحساسات والأجهزة. شيّك دليل جهازك.":"High doses (500 mg and over) can give false sugar readings on some sensors and meters. Check your device's manual.",
+"الجرعات العالية ممكن تعمل إسهال ومغص.":"High doses can cause diarrhoea and cramps.",
+"المغنيسيوم":"Magnesium",
+"ركّز على الأكل أول.":"Focus on food first.",
+"حبوب كاملة":"Whole grains",
+"سبانخ":"Spinach",
+"من الحبوب لحالها لا تتعدى 350 ملغ باليوم. ابعده عن المضاد الحيوي.":"From pills alone, don't go over 350 mg a day. Keep it apart from antibiotics.",
+"الدورة بتزيد الحاجة":"periods raise your needs",
+"الحديد النباتي امتصاصه أقل":"iron from plants is absorbed less",
+"الحديد":"Iron",
+". افحص الفيريتين قبل أي حبوب.":". Get your ferritin tested before any pills.",
+"لا تاخد حبوب حديد بدون فحص، لأن الزيادة بتتراكم بالجسم.":"Don't take iron pills without a test, because excess iron builds up in the body.",
+"لحمة حمرا":"Red meat",
+"سبانخ مع ليمون":"Spinach with lemon",
+"بأثر على دوا الغدة وأدوية ثانية، اسأل الصيدلي.":"It affects thyroid and other medicines, so ask a pharmacist.",
+" فوق الحد الأعلى (":" is over the upper limit (",
+"). إذا مش وصفة دكتور، لا تكمّل على هاي الجرعة واحكي مع الصيدلي.":"). Unless a doctor prescribed it, don't stay on this dose, and talk to a pharmacist.",
+" مع اللي بتاخده من الأكل ممكن يوصّلك للحد (":" plus what you get from food could bring you to the limit (",
+"). اسأل الصيدلي عن جرعة أقل.":"). Ask a pharmacist about a lower dose.",
+" تحت الحد الأعلى (":" is under the upper limit (",
+"). هاد ما بعني إنك محتاجه.":"). That doesn't mean you need it.",
+" الحديد بس إذا الفحص بيّن نقص.":" Take iron only if a test shows you are low.",
+" وممكن يعطي قراءة سكر غلط على بعض الأجهزة، شيّك دليل جهازك.":" It can also give false sugar readings on some devices, so check your device's manual.",
+"قبل ما نكمّل":"Before we go on",
+"، اليوم":", today",
+"، تمرين":", workout",
+"، راحة":", rest",
+"اقرأ تنبيهات حالتك الصحية قبل ما تبدأ":"Read the cautions for your condition before you start",
+"هاي أرقام مثال. عبّي بياناتك وأسئلة الصحة قبل ما تطبّق.":"These are sample numbers. Enter your info and answer the health questions before you follow the plan.",
+"ضل سؤال الصحة. جاوب عليه قبل ما تطبّق الجدول.":"The health question is left. Answer it before you follow the plan.",
+"هاي بيانات مثال (":"This is sample data (",
+" سنة، ":" years, ",
+" سم، ":" cm, ",
+" كغم)، مش بياناتك. اكبس هون لتحط بياناتك.":" kg), not yours. Tap here to enter your own.",
+"خلصت أكل اليوم":"All eaten for today",
+"، أكلتها":", eaten",
+"صحتين وعافية":"Well done. See you tomorrow.",
+"صحن فيه ":"Plate with ",
+"صحن فاضي":"Empty plate",
+"، أكلتها\"":", eaten\"",
+"رجّعها":"Undo",
+"أكلتها":"I ate it",
+"بروتين":"Protein",
+"كارب":"Carbs",
+"دهون":"Fat",
+"</b><span class=\"s m\">من ":"</b><span class=\"s m\">of ",
+" غ</span><i><i style=\"width:":" g</span><i><i style=\"width:",
+"<div><h2>حركة اليوم</h2><p>مشي خفيف</p><p>بعد موافقة الدكتور</p><button class=\"y\" data-t=\"gym\">شوف التفاصيل</button></div>":"<div><h2>Movement today</h2><p>Easy walk</p><p>Once your doctor agrees</p><button class=\"y\" data-t=\"gym\">See details</button></div>",
+"تمرين اليوم":"Today's workout",
+"اليوم راحة":"Rest day",
+"تمرين":"exercises",
+"تمارين":"exercises",
+"<p>تمرينك الجاي ":"<p>Next workout: ",
+"ابدأ التمرين":"Start workout",
+"شوف التمرين":"See workout",
+"زدت":"Up",
+"نزلت":"Down",
+" كغم من أول تسجيل.":" kg since your first entry.",
+"وزنك ثابت من أول تسجيل.":"Your weight is the same as your first entry.",
+"سجّله مرة بالأسبوع، الصبح قبل الأكل. الجدول بتحدّث لحاله.":"Log it once a week, in the morning before food. The plan updates by itself.",
+" كغم</b><span class=\"m\">":" kg</b><span class=\"m\">",
+"\" aria-label=\"احذف تسجيل ":"\" aria-label=\"Delete the entry from ",
+"\">احذف</button></div>":"\">Delete</button></div>",
+"<svg class=\"wc\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"وزنك من ":"<svg class=\"wc\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"Your weight from ",
+" إلى ":" to ",
+" كغم\"><path d=\"M":" kg\"><path d=\"M",
+"سعرة":"kcal",
+"غ بروتين":"g protein",
+"غ كارب":"g carbs",
+"غ دهون":"g fat",
+"أكلت ":"Ate ",
+" سعرة</span>":" kcal</span>",
+"\" aria-label=\"بدّل ":"\" aria-label=\"Swap ",
+"بدّل</button></div></article>":"Swap</button></div></article>",
+"يوم راحة":"Rest day",
+"ارتاح، أو امشي مشي خفيف.":"Rest, or take an easy walk.",
+"خلصت ":"Done: ",
+" <b>انتبه:</b> ":" <b>Watch out:</b> ",
+"\" aria-label=\"كيف أعمل ":"\" aria-label=\"How to do ",
+"\">كيف؟</button>":"\">How?</button>",
+"<p><b>لأنه عندك حالة صحية أو بتاخد أدوية: ورّي أي مكمل للصيدلي أو الدكتور قبل ما تبدأ فيه.</b></p>":"<p><b>Because you have a health condition or take medicines, show any supplement to a pharmacist or doctor before you start it.</b></p>",
+"<p>اللي بحتاج انتباهك طالع بالأول. المكمل بفيد إذا عندك نقص، مش كل ما زاد أحسن. إذا بتاخد حبوب، اكتب مجموعها باليوم من ملصق العلبة وبنحكيلك إذا فوق الحد.</p>":"<p>What needs your attention comes first. A supplement helps if you are low, but more is not always better. If you take pills, enter your daily total from the label and we will tell you if it is over the limit.</p>",
+"<p>المكمل بيكمّل الأكل والنوم والتمرين، مش بدلهم. الكميات هون محسوبة على وزنك وهدفك وحالتك.</p>":"<p>Supplements add to food, sleep and training. They don't replace them. The amounts here are worked out from your weight, goal and condition.</p>",
+"الأكل بكفي غالباً":"Food is usually enough",
+"</div><div class=\"gl\"><span>حاجتك ":"</div><div class=\"gl\"><span>You need ",
+"</span><span>الحد الأعلى ":"</span><span>Upper limit ",
+"<p>مصادره قليلة بأكلك. اسأل الدكتور أو أخصائي التغذية.</p>":"<p>Your diet has few sources of it. Ask a doctor or dietitian.</p>",
+" باليوم</p>":" a day</p>",
+"محسوبة على أرقام دكتورك.":"Worked out from your doctor's numbers.",
+"احتياجك للتثبيت تقريباً ":"You need about ",
+" سعرة، والهدف ":" kcal to keep your weight. Goal: ",
+"</b>سعرة باليوم<span>بروتين ":"</b>kcal a day<span>Protein ",
+" غ، كارب ":" g, carbs ",
+" غ، دهون ":" g, fat ",
+" غ. ":" g. ",
+"ذكر":"Male",
+"أنثى":"Female",
+"نزول دهون":"Lose fat",
+"نفس الوزن":"Same weight",
+"زيادة عضل":"Build muscle",
+"قليلة":"Low",
+"شغل مكتبي":"Desk job",
+"خفيفة":"Light",
+"تمرين 1 إلى 3 أيام":"Training 1 to 3 days",
+"متوسطة":"Moderate",
+"تمرين 3 إلى 5 أيام":"Training 3 to 5 days",
+"عالية":"High",
+"تمرين 6 أو 7 أيام":"Training 6 or 7 days",
+"جيم":"Gym",
+"بيت":"Home",
+"مبتدئ":"Beginner",
+"متوسط":"Intermediate",
+"متقدم":"Advanced",
+"كل الجسم":"Whole body",
+"<label><input type=\"checkbox\" id=\"cond-none\"><span>ولا وحدة من هدول</span></label>":"<label><input type=\"checkbox\" id=\"cond-none\"><span>None of these</span></label>",
+"<small>تقريباً ":"<small>about ",
+" ملغ</small></span><input data-p=\"":" mg</small></span><input data-p=\"",
+"BCAA والـ Glutamine: إذا بروتينك مكفّي، ما بتزيدك إشي.":"BCAA and glutamine: if you get enough protein, they add nothing.",
+"حوارق الدهون ومعززات الهرمون: ابعد عنها. بعضها طلع فيه أدوية مش مكتوبة على العلبة.":"Fat burners and hormone boosters: stay away from them. Some were found to contain drugs not listed on the label.",
+"قبل ما تشتري أي علبة، دوّر على ختم فحص مستقل مثل Informed Sport أو NSF Certified for Sport.":"Before you buy any tub, look for an independent testing seal such as Informed Sport or NSF Certified for Sport.",
+"<article><div id=\"sx-p\"></div><label class=\"tg\" id=\"wht\"><input class=\"tk\" type=\"checkbox\" id=\"whey\"><span>حط سكوب بجدول أكلي بدل لبن السناك</span></label></article><article><div id=\"sx-c\"></div></article><article><div id=\"sx-k\"></div><details open><summary>احسب كافيينك باليوم</summary><div class=\"cf\">":"<article><div id=\"sx-p\"></div><label class=\"tg\" id=\"wht\"><input class=\"tk\" type=\"checkbox\" id=\"whey\"><span>Put a scoop in my meal plan instead of the snack yogurt</span></label></article><article><div id=\"sx-c\"></div></article><article><div id=\"sx-k\"></div><details open><summary>Add up your caffeine for the day</summary><div class=\"cf\">",
+"<label><span>سكوب البري وورك أوت<small>اكتب ملغ الكافيين من ملصق العلبة</small></span><input data-p=\"pw\" id=\"p-pw\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"1000\" placeholder=\"0\"></label></div><div id=\"cfb\" style=\"display:grid;gap:10px;margin-bottom:10px\"></div><p class=\"po\" id=\"cfr\" role=\"status\"></p></details></article><article><div><h3>وفّر مصاريك</h3>":"<label><span>Pre-workout scoop<small>Enter the mg of caffeine from the label</small></span><input data-p=\"pw\" id=\"p-pw\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"1000\" placeholder=\"0\"></label></div><div id=\"cfb\" style=\"display:grid;gap:10px;margin-bottom:10px\"></div><p class=\"po\" id=\"cfr\" role=\"status\"></p></details></article><article><div><h3>Save your money</h3>",
+"<label class=\"dose\"><span>كم بتاخد منه حبوب باليوم؟</span><input id=\"p-":"<label class=\"dose\"><span>How much do you take in pills a day?</span><input id=\"p-",
+"اليوم":"Today",
+"التمرين":"Workout",
+"مكملات":"Supplements",
+"أكيد؟ اكبس مرة ثانية للمسح":"Sure? Press again to erase",
+"امسح كل بياناتي":"Erase all my data",
+"بصير أيقونة على شاشتك، وبشتغل بدون إنترنت.":"It becomes an icon on your screen and works offline.",
+"من سفاري: اكبس زر المشاركة، بعدين «إضافة إلى الشاشة الرئيسية».":"In Safari, tap the Share button, then \"Add to Home Screen\".",
+"بياناتي":"My info",
+"أكلك اليوم":"Your food today",
+"سعرة أكلتها":"kcal eaten",
+"سعرة باقية":"kcal left",
+"بدّل":"Swap",
+"شو أكلت اليوم":"What you ate today",
+"فيتامينات بدها انتباه":"Vitamins to watch",
+"وزنك":"Your weight",
+"سجّل":"Log",
+"كل التسجيلات":"All entries",
+"الأرقام تقديرية من معادلة Mifflin-St Jeor. التطبيق مش جهاز طبي، وما بشخّص ولا بعالج ولا بمنع أي مرض. استشر دكتور أو أخصائي تغذية قبل ما تغيّر أكلك أو تمرينك.":"The numbers are estimates from the Mifflin-St Jeor equation. The app is not a medical device and does not diagnose, treat or prevent any disease. See a doctor or dietitian before you change your diet or training.",
+"جدول الأكل":"Meal plan",
+"الكميات للأكل المطبوخ (الشوفان ناشف)، والقيم الغذائية تقريبية.":"Amounts are for cooked food (oats are dry), and nutrition values are approximate.",
+"جدول التمرين":"Workout plan",
+"الأرقام جنب كل تمرين: جولات × عدات.":"The numbers beside each exercise: sets × reps.",
+"سخّن 5 إلى 10 دقايق، واختار وزن بخليك توقف وباقي معك عدتين. وقّف إذا حسيت بألم صدر أو دوخة أو ألم مفصل حاد.":"Warm up for 5 to 10 minutes, and pick a weight that lets you stop with two reps left. Stop if you feel chest pain, dizziness or sharp joint pain.",
+"صمّم تمرينك":"Design your workout",
+"كم يوم بالأسبوع":"Days a week",
+"وين بتتمرن":"Where you train",
+"مستواك":"Your level",
+"ركّز على":"Focus on",
+"مكملاتك":"Your supplements",
+"للتمرين":"For training",
+"فيتامينات ومعادن":"Vitamins & minerals",
+"المصادر: NIH ODS لمكملات التمرين، والجمعية الدولية لتغذية الرياضيين (ISSN) للكرياتين والبروتين، والهيئة الأوروبية لسلامة الغذاء (EFSA) للكافيين.":"Sources: NIH ODS for exercise supplements, the International Society of Sports Nutrition (ISSN) for creatine and protein, and the European Food Safety Authority (EFSA) for caffeine.",
+"الكميات حسب العمر والجنس (مش الوزن)، وهي مجموع اليوم من الأكل والمكملات سوا، مش جرعة حبوب. المصدر: مكتب المكملات الغذائية بالمعاهد الأمريكية للصحة (NIH ODS).":"Amounts depend on age and sex (not weight). They are the day's total from food and supplements together, not a pill dose. Source: the Office of Dietary Supplements at the US National Institutes of Health (NIH ODS).",
+"جدول أكل وتمرين على قياسك":"Meals and workouts sized to you",
+"اكتب طولك ووزنك وعمرك، وبيطلعلك أسبوع كامل. بدون حساب.":"Enter your height, weight and age and get a full week. No account.",
+"شوف مثال":"See an example",
+"بياناتك":"Your info",
+"الطول (سم)":"Height (cm)",
+"الوزن (كغم)":"Weight (kg)",
+"العمر":"Age",
+"الجنس":"Sex",
+"حركتك باليوم":"Daily activity",
+"عندك إشي من هدول؟":"Do you have any of these?",
+"معي أرقام من دكتور أو أخصائي تغذية":"I have numbers from a doctor or dietitian",
+"سعرات باليوم":"Calories a day",
+"بروتين باليوم (غ)":"Protein a day (g)",
+"الجدول بينبني على هالأرقام بدل حسابنا. البروتين اختياري.":"The plan is built on these numbers instead of ours. Protein is optional.",
+"نمط حياتك":"Your lifestyle",
+"حساسية من":"Allergic to",
+"أكل ما بتحبه":"Foods you dislike",
+"تمام، ورّيني الجدول":"Done, show my plan",
+"حطه على تلفونك":"Put it on your phone",
+"ثبّت جدولك":"Install Jadwalak",
+"بياناتك بتضل على جهازك وما بتنبعت لأي مكان. التطبيق للبالغين 18 وفوق، ومش بديل عن الدكتور.":"Your info stays on your device and is not sent anywhere. The app is for adults 18 and over, and does not replace a doctor.",
+"الخصوصية والمصادر":"Privacy and sources",
+"بياناتك إلك":"Your data is yours",
+"التطبيق ما بجمع ولا بشارك أي بيانات. طولك ووزنك وعمرك وأجوبة الصحة وتسجيلاتك بتنحفظ على جهازك بس، وما في حساب ولا إعلانات ولا تتبّع.":"The app does not collect or share any data. Your height, weight, age, health answers and logs are saved only on your device, with no account, no ads and no tracking.",
+"بتقدر تمسح كل إشي بأي وقت من زر «امسح كل بياناتي» بصفحة بياناتي، أو لما تمسح بيانات الموقع من المتصفح.":"You can erase everything at any time with the \"Erase all my data\" button in My info, or by clearing this site's data in your browser.",
+"الشركة اللي بتستضيف الموقع بتسجّل عنوان الإنترنت (IP) تبع كل زائر لأسباب أمنية، مثل معظم المواقع. هاد ما بيوصل إلنا، وما فيه إشي من اللي بتكتبه هون.":"The company that hosts this site records each visitor's internet address (IP) for security, like most websites. We do not receive it, and it includes nothing you type here.",
+"مش جهاز طبي":"Not a medical device",
+"التطبيق مش جهاز طبي، وما بشخّص ولا بعالج ولا بشفي ولا بمنع أي حالة طبية. إذا عندك حالة صحية، الجدول عام مع تنبيهات، مش علاج إلها. استشر دكتور أو أخصائي تغذية قبل ما تبدأ نظام أكل أو تمرين أو مكمل، ووقّف إذا حسيت بتعب.":"The app is not a medical device and does not diagnose, treat, cure or prevent any medical condition. If you have a health condition, the plan is general with cautions, not a treatment for it. See a doctor or dietitian before you start a diet, workout or supplement, and stop if you feel unwell.",
+"من وين الأرقام":"Where the numbers come from",
+"السعرات: معادلة Mifflin-St Jeor مضروبة بمستوى حركتك.":"Calories: the Mifflin-St Jeor equation multiplied by your activity level.",
+"الفيتامينات والمعادن: مكتب المكملات الغذائية بالمعاهد الأمريكية للصحة (NIH ODS).":"Vitamins and minerals: the Office of Dietary Supplements at the US National Institutes of Health (NIH ODS).",
+"قيم الأكل تقريبية لكل 100 غرام، وبتختلف حسب النوع والطبخ.":"Food values are approximate per 100 grams and vary by type and cooking.",
+"مكملات التمرين: NIH ODS، والجمعية الدولية لتغذية الرياضيين (ISSN)، والهيئة الأوروبية لسلامة الغذاء (EFSA)، وإدارة الغذاء والدواء الأمريكية (FDA).":"Exercise supplements: NIH ODS, the International Society of Sports Nutrition (ISSN), the European Food Safety Authority (EFSA) and the US Food and Drug Administration (FDA).",
+"تنبيهات الحالات الصحية: الجمعية الأمريكية للسكري (ADA)، ومراكز مكافحة الأمراض الأمريكية (CDC)، وجمعية القلب الأمريكية (AHA)، وإرشادات الكلى KDIGO 2024، وإرشادات الكبد الدهني EASL 2024، ومكتبة MedlinePlus.":"Health condition cautions: the American Diabetes Association (ADA), the US Centers for Disease Control and Prevention (CDC), the American Heart Association (AHA), the KDIGO 2024 kidney guideline, the EASL 2024 fatty liver guideline, and MedlinePlus.",
+"رجوع لبياناتي":"Back to my info",
+"عدّل بياناتي":"Edit my info",
+"وجبات اليوم":"Today's meals",
+"وزنك اليوم (كغم)":"Today's weight (kg)",
+"وزنك اليوم بالكيلو":"Today's weight in kilograms",
+"أيام الأسبوع":"Days of the week",
+"نوع المكملات":"Supplement type",
+"نقّص الطول":"Decrease height",
+"زيد الطول":"Increase height",
+"نقّص الوزن":"Decrease weight",
+"زيد الوزن":"Increase weight",
+"نقّص العمر":"Decrease age",
+"زيد العمر":"Increase age",
+"أقسام التطبيق":"App sections"},root=document.getElementById('root'),TPL=root.innerHTML,kv={get:k=>{try{return localStorage.getItem(k)}catch{}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
+let ctl,askP,live,insP=null;
+const pick=()=>{const h=location.hash.slice(1),l=h=='ar'||h=='en'?h:kv.get('coach1-lang');return l||(kv.get('coach1')||(navigator.languages||[navigator.language]).some(x=>/^ar/i.test(x))?'ar':'en')};
+function boot(lang,d0){
+const EL=lang=='en',tx=t=>EL?EN[t]??t:t,up=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ctl?.abort();ctl=new AbortController;const sig={signal:ctl.signal};
+if(root.dataset.on)root.innerHTML=TPL;root.dataset.on=1;
+Object.assign(document.documentElement,{lang,dir:EL?'ltr':'rtl'});document.title=tx(tx("جدولك"));
+if(EL){const w=document.createTreeWalker(root,4);for(let n;n=w.nextNode();){const t=n.data.trim();if(t&&EN[t])n.data=n.data.replace(t,()=>EN[t])}
+ for(const a of['aria-label','placeholder'])root.querySelectorAll(`[${a}]`).forEach(e=>e.setAttribute(a,tx(e.getAttribute(a))));
+ root.querySelectorAll('[data-lg]').forEach(b=>{b.textContent='العربية';b.lang='ar'})}
+const STORE=true||false;
+const $=i=>document.getElementById(i),qa=s=>document.querySelectorAll(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- drawing: every food is drawn once, centred on 0,0, about 90 units wide, light from top left ---------- */
+const R0=s=>()=>(s=s*16807%2147483647)/2147483647,DK='#3a0512',
+el=(x,y,a,b,f,t,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${t?` transform="rotate(${t} ${x} ${y})"`:''} ${o}/>`,
+pa=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,
+ln=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,
+at=(x,y,t,k,s)=>`<g transform="translate(${x} ${y}) rotate(${t}) scale(${k})">${s}</g>`,
+sc=(n,s,R,f)=>{const r=R0(s*9973);let o='';for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*R;o+=f((Math.cos(a)*d).toFixed(1),(Math.sin(a)*d*.84).toFixed(1),r)}return o},
+pk=(c,r)=>c[r()*c.length|0],so='opacity=".18"',sm='transform="translate(-1.5 -2.5) scale(.92)"',
+shd=d=>pa(d,DK,'opacity=".18" transform="translate(4 6)"'),she=(a,b)=>el(4,6,a,b,DK,0,so),
+BL='M-42 3C-43-21-21-35 4-34C31-33 44-16 42 6C39 27 16 35-6 33C-27 31-41 22-42 3Z',
+mound=(a,b,c,n,s,x,y)=>shd(BL)+pa(BL,a)+pa(BL,b,sm)+sc(n,s,36,(X,Y,r)=>el(X,Y,x,y,pk(c,r),r()*180|0)),
+herb=(n,s,R)=>sc(n,s,R,(x,y,r)=>at(x,y,r()*360|0,1,pa('M0-3.6Q3.2-1 1.7 2.7Q0 1.4-1.7 2.7Q-3.2-1 0-3.6Z','#4f9136'))),
+lem=(x,y,k)=>at(x,y,15,k,el(2,3,13,13,DK,0,so)+el(0,0,13,13,'#e3ad0c')+el(0,0,11.2,11.2,'#fff6c9')+[0,60,120,180,240,300].map(a=>pa('M0-1.6L4.4-8.8Q0-10.8-4.4-8.8Z','#ffd932',`transform="rotate(${a})"`)).join('')),
+mint=(x,y,t,k)=>at(x,y,t,k,pa('M0-14C9-9 10 4 0 14C-10 4-9-9 0-14Z','#3f8a33')+ln('M0-10V10M0-3L4-6M0 2L-4-1','#8cc862',1.5)),
+bo=(a,b,c,s)=>she(44,44)+el(0,0,44,44,a)+el(0,0,38,38,b)+el(1,2,36,36,c)+s+ln('M-32-26A41 41 0 0 1 1-41','#fff',2.6,'opacity=".5"'),
+clay=(c,s)=>bo('#c8743f','#8c4524',c,s),glz=(c,s)=>bo('#3f83b5','#28587f',c,s),
+sw=(a,b)=>ln('M-23 5C-24-15 0-25 15-15C27-5 19 17 2 17C-11 17-15 3-5-3C2-6 9 0 6 6',a,5)+ln('M-25 3C-25-17-1-27 15-17',b,2.2),
+CH='M-43 8C-46-12-27-29 0-30C25-31 45-17 44 2C43 21 24 30-1 30C-24 30-41 24-43 8Z',
+ST='M-11-27C0-33 13-27 15-10C17 8 12 26 0 28C-12 29-17 14-17-2C-17-13-16-23-11-27Z',
+sl=(x,y,t)=>at(x,y,t,1,pa(ST,DK,'opacity=".28" transform="translate(4 3)"')+pa(ST,'#4a1f12')+pa(ST,'#a8403a','transform="scale(.84)"')+pa(ST,'#e08578','transform="translate(-1 -1) scale(.62)"')+ln('M-4-13Q0-2-5 11','#f3b5a8',1.6)),
+kf=(x,y)=>at(x,y,-10,1,`<rect x="-36" y="-5" width="77" height="17" rx="8.5" fill="${DK}" opacity=".2"/><rect x="-39" y="-9" width="78" height="18" rx="9" fill="#4a210f"/><rect x="-38" y="-9" width="76" height="14" rx="7" fill="#8d4a28"/>`+ln('M-28-5.5H20','#bd7646',2.6)+ln('M-23-7L-18 6M-7-7L-2 6M9-7L14 6M24-7L29 6','#331409',3.2)),
+TU='M-11-4Q0-10 10-5Q13 2 5 7Q-6 9-12 3Q-13-1-11-4Z',FI='M-45 2C-34-18 2-22 27-7L45-19C41-7 41 8 46 21L27 9C4 23-33 20-45 2Z',
+eg=(x,y,t)=>at(x,y,t,1,el(2.5,4,18,14,DK,0,'opacity=".2"')+el(0,0,18,14,'#e3d3cb')+el(-.6,-.8,17,13,'#fffefb')+el(-1,0,8.8,8.6,'#ec9313')+el(-1.6,-.8,7.2,7,'#ffbf3d')+el(-4,-3.4,2.2,1.4,'#ffe9b0',-30)),
+sb=(x,y,t)=>at(x,y,t,1,`<rect x="-16" y="-8" width="38" height="25" rx="4" fill="${DK}" opacity=".18"/><rect x="-19" y="-12" width="38" height="26" rx="4" fill="#d3c6ab"/><rect x="-19" y="-13" width="38" height="23" rx="4" fill="#fffdf6"/>`+[[-11,-6],[-2,-9],[8,-4],[-6,3],[4,4],[13,3]].map(p=>el(p[0],p[1],1.4,.9,'#3b2b1e',30)).join('')),
+lf=(x,y,t,k,a,b)=>at(x,y,t,k,pa('M0-21C9-24 17-14 13-5C19 1 15 12 7 14C4 22-5 22-8 14C-16 11-18 0-12-6C-16-15-8-24 0-21Z',a)+ln('M0-15V13M0-4L7-10M0 2L-7-4M0 7L6 3',b,1.5)),
+six=f=>[0,60,120,180,240,300].map(f).join(''),
+cu=(x,y,k=1)=>at(x,y,0,k,el(2,3,12,12,DK,0,so)+el(0,0,12,12,'#3a7a30')+el(0,0,10.4,10.4,'#d6eaa8')+el(0,0,6.6,6.6,'#bfdc87')+six(a=>`<ellipse cy="-4.4" rx="1" ry="2" fill="#f2f7d4" transform="rotate(${a})"/>`)),
+to=(x,y,k=1,t=0)=>at(x,y,t,k,el(2,3,12,12,DK,0,so)+el(0,0,12,12,'#b81a26')+el(0,0,10.2,10.2,'#ee5148')+[0,120,240].map(a=>`<ellipse cy="-5" rx="3.6" ry="2.8" fill="#c4272a" transform="rotate(${a})"/><ellipse cy="-5" rx="1.2" ry=".9" fill="#ffd9a0" transform="rotate(${a})"/>`).join('')),
+ca=(x,y,k=1)=>at(x,y,0,k,el(2,3,11,11,DK,0,so)+el(0,0,11,11,'#d9600f')+el(0,0,9.4,9.4,'#ff9a38')+el(0,0,4,4,'#ffc36d')),
+zu=(x,y,k=1)=>at(x,y,0,k,el(2,3,13,13,DK,0,so)+el(0,0,13,13,'#3d7a2f')+el(0,0,11.2,11.2,'#eaf2c0')+six(a=>`<ellipse cy="-5.6" rx="1.3" ry="2.2" fill="#c9d885" transform="rotate(${a})"/>`)),
+AL='M0-15C8-9 10 4 0 14C-10 4-8-9 0-15Z',WA='M-12-6C-10-14-2-14 0-10C2-14 10-14 12-6C16 0 13 10 6 11C3 13-3 13-6 11C-13 10-16 0-12-6Z',
+AV='M0-38C12-38 16-22 24-8C34 10 26 36 0 37C-26 36-34 10-24-8C-16-22-12-38 0-38Z',PO='M-14-8Q-4-14 9-11Q17-3 13 8Q2 14-10 10Q-18 2-14-8Z',
+BN='M-40-15C-37 18 0 37 37 14C41 11 43 6 41 3C39 1 36 2 33 3C8 14-18 5-29-21C-31-25-36-25-38-22C-40-20-40-18-40-15Z',AP='M0-21C12-33 37-28 37-1C37 24 18 39 8 37C3 35.5-3 35.5-8 37C-18 39-37 24-37-1C-37-28-12-33 0-21Z',
+ol=(x,y,t)=>at(x,y,t,1,el(2,3,10,7.6,DK,0,so)+el(0,0,10,7.6,'#66791f')+el(-2.4,-2,5,2.8,'#a9b855')+el(8.2,0,1.6,1.6,'#36420f'));
+const ART={
+rice:()=>mound('#d5c59e','#f5eed9',['#fffdf5','#fff','#efe5cb','#e4d6b2','#fffdf5','#fff','#c3863c'],90,7,3.8,1.4)+herb(5,3,24),
+freekeh:()=>mound('#655829','#93843e',['#b9a85c','#87914a','#cdbb76','#786a33'],95,11,3.4,2),
+bulgur:()=>mound('#ad7024','#d69841',['#f3cf8d','#e3ae5b','#c4842f','#f9e1b0'],110,5,2.4,1.9)+herb(4,6,22),
+lentil:()=>mound('#6f3d12','#a35f28',['#c88648','#8a4919','#dba061','#9a5822'],64,3,3.8,3.3)+herb(5,9,24),
+oats:()=>mound('#b8915a','#d8b580',['#f4e0bd','#e8cda3','#caa26d'],70,9,4.6,3.1),
+pasta:()=>shd(BL)+pa(BL,'#cf9530')+sc(26,13,31,(x,y,r)=>at(x,y,r()*180|0,1,`<rect x="-11" y="-4" width="22" height="8" rx="2.6" fill="#dca237"/><rect x="-11" y="-4" width="22" height="5.2" rx="2.4" fill="#f9d579"/>`+el(10.2,0,1.9,3.6,'#a0661a')))+herb(8,5,26),
+potato:()=>shd(BL)+[[-20,-16,10],[8,-20,-25],[27,-2,40],[-25,10,-15],[1,4,20],[19,20,-10],[-7,24,30]].map(p=>at(...p,1,pa(PO,'#c98f2f')+pa(PO,'#f6d47b','transform="translate(-1 -1.6) scale(.86)"')+ln('M-7-5Q0-9 6-6','#fff2c0',2.2))).join('')+herb(14,6,30),
+bread:()=>she(44,44)+el(0,0,44,44,'#ab6a34')+el(-1,-1,41.5,41.5,'#dba55e')+el(-2,-2,34,34,'#e9c07f')+sc(36,4,37,(x,y)=>el(x,y,1,1,'#8d5524'))+sc(13,23,31,(x,y,r)=>el(x,y,(3+r()*5).toFixed(1),(2+r()*2.4).toFixed(1),'#9c5926',r()*180|0,'opacity=".72"'))+ln('M-34-19A39 39 0 0 1 4-39','#f8e1b6',3),
+chicken:()=>shd(CH)+pa(CH,'#93441a')+pa(CH,'#d2823c',sm)+pa('M-35-1C-32-15-13-24 8-24C20-24 30-20 36-12C18-18-13-15-35-1Z','#eeb36d')+ln('M-31-9L-20 19M-16-20L-2 25M3-24L17 22M21-20L32 11','#5f290c',4.2,'opacity=".8"')+ln('M-25-23Q-13 0-27 23M-5-28Q8 0-6 28M16-27Q28 0 15 26','#fbe6c8',2.8)+herb(8,8,26),
+beef:()=>she(42,27)+sl(-25,-1,-8)+sl(-9,2,-4)+sl(8,-1,-8)+sl(25,3,-3)+herb(5,14,24),
+kofta:()=>kf(-2,-21)+kf(2,0)+kf(-2,21)+herb(7,12,28),
+tuna:()=>shd(BL)+pa(BL,'#b47d64','transform="scale(.92)"')+sc(22,31,30,(x,y,r)=>at(x,y,r()*180|0,1,pa(TU,pk(['#e8bda2','#d7a285','#f1d0ba'],r))+ln('M-7-1Q0-5 7-1','#b27657',1.2)))+herb(6,4,24),
+fish:()=>shd(FI)+pa(FI,'#56686d')+pa(FI,'#93a7a8','transform="translate(-1 -1.5) scale(.93)"')+pa('M-39 5C-26 17 4 18 25 7C6 11-20 12-39 5Z','#e6ece2')+ln('M30-6L41-13M31 1H42M30 7L42 16','#56686d',1.8)+ln('M-14-14L-7 12M0-15L7 13M13-12L19 9','#3b2a20',3,'opacity=".65"')+ln('M-27-9Q-21 1-27 10','#46575c',2.2)+el(-35,-2,3,3,'#fff')+el(-35.4,-2,1.6,1.6,'#160c0e')+lem(18,27,.8)+mint(-6,27,70,.7),
+egg:()=>eg(-21,-16,-18)+eg(20,-17,22)+eg(-19,18,14)+eg(21,17,-14),
+labneh:()=>clay('#fbf8f0',sw('#d9cdb6','#fff')+ln('M-17 10C-14 21 5 25 17 14','#cdb332',5)+sc(18,2,24,(x,y,r)=>el(x,y,1.3,1.3,pk(['#5c7a38','#7d6a2c','#3f5f26'],r)))+mint(12,-13,40,.7)+mint(20,-8,90,.6)),
+yogurt:()=>glz('#fff',sw('#d3dee6','#fff')+mint(8,-6,30,.8)+mint(18,-1,85,.7)),
+hummus:()=>clay('#e7c98f',sw('#cda45d','#f5e1b0')+ln('M-17 11C-14 22 6 25 18 13','#c2a426',5.5)+[[3,-2],[10,4],[1,6]].map(p=>el(p[0],p[1],4.4,4.1,'#d7a548')+el(p[0]-1,p[1]-1.3,1.7,1.2,'#f6d99c')).join('')+sc(16,15,27,(x,y)=>el(x,y,1.1,1.1,'#c0431d'))+mint(-19,-14,-40,.55)),
+tahini:()=>at(0,0,0,.88,clay('#d9b177',sw('#bb8f55','#f1d6a9'))),
+ful:()=>clay('#6e3c1c',sc(28,21,29,(x,y,r)=>at(x,y,r()*180|0,1,el(0,0,6.6,4.6,'#935729')+el(-1.4,-1.3,2.9,1.4,'#c99461')))+ln('M-12 17Q6 24 20 9','#d9bd45',3,'opacity=".85"')+herb(9,2,25)+lem(15,-15,.8)),
+molokhia:()=>clay('#2a6126',sc(60,17,31,(x,y,r)=>el(x,y,2.8,1.3,pk(['#4c8a39','#1b481a','#3b7a30','#6aa64b'],r),r()*180|0))+sc(8,8,24,(x,y)=>el(x,y,1.7,1.4,'#f3e6bd'))+lem(14,13,.95)),
+oil:()=>at(-8,8,0,1,el(3,5,29,29,DK,0,so)+el(0,0,29,29,'#d5e4e8')+el(0,0,24.5,24.5,'#b0860f')+el(0,1,23,23,'#e2bf35')+ln('M-14-8A17 17 0 0 1 2-16','#fff3ae',3.6))+at(6,-32,68,1,pa('M0-17C6-8 6 6 0 17C-6 6-6-8 0-17Z','#7d9150')+ln('M0-12V12','#b6c58a',1.2))+ol(27,-21,-20)+ol(35,-3,35),
+almond:()=>[[-22,-18,-35],[5,-26,60],[28,-9,10],[-28,10,80],[-2,0,-15],[22,18,-50],[-8,25,35]].map(p=>at(...p,1,pa(AL,DK,'opacity=".18" transform="translate(2.5 3.5)"')+pa(AL,'#8a4a1c')+pa(AL,'#c17d40','transform="scale(.84)"')+ln('M-2.5-7Q-5 0-1 8M3-6Q4.5 1 2 7','#8a4a1c',1.1))).join(''),
+walnut:()=>[[-21,-17,-20],[17,-20,25],[27,14,-30],[-27,17,10],[0,9,60]].map(p=>at(...p,1.2,pa(WA,DK,'opacity=".18" transform="translate(2.5 3.5)"')+pa(WA,'#946132')+pa(WA,'#d2a066','transform="scale(.88)"')+ln('M0-9V10M-5-8Q-9-3-5 1Q-9 5-6 8M5-8Q9-3 5 1Q9 5 6 8','#8a5729',1.7))).join(''),
+avocado:()=>at(0,0,28,1.05,shd(AV)+pa(AV,'#2c451a')+pa(AV,'#a9c653','transform="scale(.9)"')+pa(AV,'#eef1ae','transform="scale(.78)"')+el(0,13,13.5,13.5,'#6f3a1c')+el(-4,8.5,5,4,'#b0754a',-30)),
+dates:()=>[[-24,-10,-30],[2,-20,15],[26,-4,50],[-10,14,70],[15,21,-10]].map(p=>at(...p,1,el(2.5,4,9.5,17.5,DK,0,'opacity=".2"')+el(0,0,9.5,17.5,'#3d160a')+el(-.8,-1,8,15.8,'#74331a')+ln('M-4-9Q-5.5-1-3.5 7','#bd7b53',2.4)+ln('M2-10Q4 0 2 10','#4d1e0e',1.3))).join(''),
+banana:()=>shd(BN)+pa(BN,'#ffd33a')+pa('M-40-15C-37 18 0 37 37 14C40 12 42 9 42 6C14 24-22 14-37-21C-40-20-40-17-40-15Z','#e8ae1f')+ln('M-30-14C-19 6 4 14 29 8','#fff0a3',2.6)+el(39.5,6,3.4,4.4,'#5f421a',20)+el(-35,-23,3.6,3,'#5f421a',10),
+apple:()=>shd(AP)+pa(AP,'#a5121f')+pa(AP,'#dc2f37','transform="translate(-1.5 -1.5) scale(.92)"')+ln('M-25-4C-27-14-21-21-14-21','#ff9f98',5)+el(1,-20,9,3.4,'#8d0f1a')+ln('M0-20Q1-31 7-38','#5b3417',3.6)+pa('M6-31C12-42 25-43 32-37C25-28 13-26 6-31Z','#4f9a3c')+ln('M9-32Q18-35 27-36','#8cc862',1.5),
+orange:()=>she(42,42)+el(0,0,42,42,'#ea750b')+el(0,0,38,38,'#ffe6ba')+[0,40,80,120,160,200,240,280,320].map(a=>`<g transform="rotate(${a})">`+pa('M0-5C3-12 7.5-20 9.5-29Q0-36-9.5-29C-7.5-20-3-12 0-5Z','#ff9d27')+ln('M-4-28Q0-30 4-28','#ffcb83',2.2)+'</g>').join('')+el(0,0,3.4,3.4,'#ffe6ba'),
+salad:()=>lf(-20,-14,-30,1.15,'#3f8a33','#8cc862')+lf(20,-17,35,1.15,'#5aa340','#a5d977')+lf(24,16,100,1.05,'#3f8a33','#8cc862')+lf(-19,19,-110,1.1,'#5aa340','#a5d977')+lf(1,2,10,1.1,'#74b950','#c0e796')+cu(-15,-8)+to(13,-12)+cu(16,13,.95)+to(-11,17,.95,40)+cu(1,-27,.8)+ln('M-31 3a9 7 0 1 0 15 3','#b0508f',2.2),
+veg:()=>ln('M-35-4Q-18-30 12-29','#2f7a2a',8)+ln('M-34-6Q-18-31 11-31','#79c05c',2.4)+ln('M-26 27Q2 36 33 20','#2f7a2a',8)+ln('M-26 25Q2 33 32 17','#79c05c',2.4)+zu(-20,8)+zu(22,-14)+ca(0,-7,1.1)+zu(11,17,.95)+ca(33,6,.9)+ca(-8,25,.9)+ca(-20,-14,.8),
+whey:()=>bo('#161214','#3a3135','#ead3b5',sw('#cfae84','#fff8ec')+sc(16,7,27,(x,y,r)=>el(x,y,(1+r()*2.4).toFixed(1),(1+r()*2).toFixed(1),'#fffaf0'))),
+plant:()=>bo('#161214','#3a3135','#d3d3a2',sw('#aeb06f','#f6f7df')+sc(16,7,27,(x,y,r)=>el(x,y,(1+r()*2.4).toFixed(1),(1+r()*2).toFixed(1),'#f8f9e8'))),
+cheese:()=>sb(-15,-19,-14)+sb(18,-9,12)+sb(-6,18,-5)+mint(27,20,60,.7),
+kiwi:()=>she(40,40)+el(0,0,40,40,'#7a5227')+el(0,0,36.5,36.5,'#8cc13f')+el(0,0,27,27,'#a9d75c')+el(0,0,11,9,'#f3f6d2')+[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<ellipse cy="-17" rx="1.7" ry="3.2" fill="#1f1a12" transform="rotate(${a})"/>`).join(''),
+guava:()=>she(40,40)+el(0,0,40,40,'#8fb545')+el(0,0,36,36,'#f7dcc6')+el(0,0,30,30,'#f2808a')+el(0,0,19,18,'#f7a5a3')+sc(18,5,17,(x,y)=>el(x,y,1.8,1.5,'#fff0d6')),
+pepper:()=>{const d='M-2-22C10-34 34-28 34-6C34 16 24 36 10 37C5 38 2 35 0 33C-3 36-8 38-12 36C-28 32-36 12-34-7C-32-28-12-33-2-22Z';return shd(d)+pa(d,'#a8101f')+pa(d,'#e23237','transform="translate(-1.5 -1) scale(.92)"')+ln('M-6-15C-14 0-13 18-6 28M8-15C16 0 15 18 8 28','#b3141f',2.6)+ln('M-26-6C-26-15-20-20-15-20','#ff9f98',4.5)+pa('M-10-22Q0-30 11-22Q0-15-10-22Z','#3f8a33')+ln('M0-23Q-1-33 6-39','#3f8a33',5)},
+spin:()=>[[-16,4,-28,1.5],[17,4,30,1.5],[0,-4,0,1.75]].map(([x,y,t,k])=>at(x,y,t,k,pa('M0-20C10-14 13-2 6 8L1 11V20H-1V11L-6 8C-13-2-10-14 0-20Z',DK,'opacity=".18" transform="translate(2 3)"')+pa('M0-20C10-14 13-2 6 8L1 11V21H-1V11L-6 8C-13-2-10-14 0-20Z','#2f7a2a')+ln('M0-14V18M0-6L5-10M0-6L-5-10M0 1L6-3M0 1L-6-3','#7cbf5e',1.1))).join('')
+};
+const IC={day:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',food:'<path d="M4.5 3v5a3 3 0 0 0 6 0V3M7.5 3v18M18 21V3c-2.6 1.6-3.8 5-3.8 9H18"/>',gym:'<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>',vit:'<rect x="1.8" y="7.6" width="20.4" height="8.8" rx="4.4" transform="rotate(-45 12 12)"/><path d="M8.9 8.9l6.2 6.2"/>',chat:'<path d="M4.5 5h15A1.5 1.5 0 0 1 21 6.5v9a1.5 1.5 0 0 1-1.5 1.5H11l-5 4v-4H4.5A1.5 1.5 0 0 1 3 15.5v-9A1.5 1.5 0 0 1 4.5 5z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.5 4-6.5 8-6.5s7.2 2 8 6.5"/>',ok:'<path d="M5 12.5l4.5 4.5L19.5 7"/>',swap:'<path d="M4 8.5h14.5L15 5M20 15.5H5.5L9 19"/>',ai:'<path d="M12 2l2.9 3.1H19v4l3 2.9-3 2.9v4h-4.1L12 22l-2.9-3.1H5v-4L2 12l3-2.9v-4h4.1z" fill="currentColor" stroke="none"/>'};
+$('defs').innerHTML='<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e2d8d6"/></linearGradient><linearGradient id="rt" gradientUnits="userSpaceOnUse" x1="0" y1="-180" x2="0" y2="180"><stop offset=".411" stop-color="#000" stop-opacity=".3"/><stop offset=".411" stop-color="#fff" stop-opacity=".2"/></linearGradient><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="-180" y2="0"><stop offset=".411" stop-color="#000"/><stop offset=".411" stop-color="#ee1c2c"/></linearGradient>'+Object.entries(ART).map(([k,f])=>`<g id="f-${k}">${f()}</g>`).join('')+Object.entries(IC).map(([k,s])=>`<g id="i-${k}">${s}</g>`).join('')+'</defs>';
+const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`,fi=i=>`<svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#f-${i}"/></svg>`;
+const DISH='<circle cx="6" cy="10" r="152" fill="#3a0512" opacity=".34"/><circle r="152" fill="url(#pg)"/><circle r="145" fill="none" stroke="#111" stroke-width="2.5"/><circle r="135" fill="none" stroke="#dc0f1e" stroke-width="8" stroke-dasharray="2.65 6.186"/><circle r="122" fill="#e2d2d0"/><circle cx="1.5" cy="2.5" r="119.5" fill="#fbf7f5"/>';
+const EMPTY=at(0,0,38,1,at(-21,-2,0,1,ln('M-14-66V-34Q-14-14 0-12Q14-14 14-34V-66M-4.7-66V-30M4.7-66V-30','#a4b2ba',5)+ln('M0-14V78','#a4b2ba',9))+at(21,-2,0,1,pa('M-5 82V8H-8V-56Q-7-74 5-78Q9-40 6 8V82Q0 88-5 82Z','#a4b2ba')+ln('M-3-50V2','#dfe6ea',2.5)))+sc(9,6,84,(x,y,r)=>el(x,y,(1.6+r()*1.8).toFixed(1),1.5,'#d3ae79'));
+const BADGE='<g transform="translate(-104 100)"><circle r="38" fill="#dc0f1e"/><path d="M-16 1l11 11L17-12" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>';
+$('dish').innerHTML=DISH;
+/* cross-stitch star, tiled along (h) or down (v) the cloth */
+const stitch=v=>{const g=['','','',''];for(let x=0;x<18;x++)for(let y=0;y<17;y++){const X=Math.abs(x-9),Y=Math.abs(y-8),a=Math.max(X,Y),d=Math.min(X,Y),c=y==0||y==16?2:d>0&&d<4&&a-d>0&&a-d<4?(X>Y?1:3):!a||Math.min(x,18-x)+Y<3?2:0,[p,q]=v?[y,x]:[x,y];if(c)g[c]+=`M${p+.16} ${q+.16}l.68 .68m0-.68l-.68 .68`}
+const[W,H]=v?[17,18]:[18,17];return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W*10}" height="${H*10}" viewBox="0 0 ${W} ${H}"><g fill="none" stroke-width=".36" stroke-linecap="round"><path stroke="#ee1c2c" d="${g[1]+g[2]}"/><path stroke="#fff" d="${g[3]}"/></g></svg>`)}")`};
+document.documentElement.style.setProperty('--sh',stitch(0));document.documentElement.style.setProperty('--sv',stitch(1));
+
+/* ---------- data ---------- */
+// id: name, kcal, protein, carb, fat per 100g, group (p protein, c energy, v fixed), allergens, unit grams
+const F={
+chicken:[tx("صدر دجاج مشوي"),165,31,0,3.6,'p',''],beef:[tx("لحمة قليلة الدهن"),215,27,0,11,'p',''],kofta:[tx("كفتة مشوية"),240,20,4,16,'p',''],
+tuna:[tx("تونة بالماء"),116,26,0,1,'p','fish'],fish:[tx("سمك مشوي"),130,25,0,3,'p','fish'],egg:[tx("بيض مسلوق"),150,12.5,1,10.5,'p','egg',50],
+labneh:[tx("لبنة"),160,8,5,12,'p','milk'],yogurt:[tx("لبن زبادي"),61,3.5,4.7,3.3,'p','milk'],cheese:[tx("جبنة بيضا"),260,17,3,20,'p','milk'],
+lentil:[tx("عدس مطبوخ"),116,9,20,.4,'p','leg'],ful:[tx("فول مدمس"),110,7.6,19,.6,'p','leg'],hummus:[tx("حمص"),177,8,20,8.6,'p','leg,ses'],
+rice:[tx("رز"),130,2.7,28,.3,'c',''],freekeh:[tx("فريكة"),130,5,26,1,'c','glu'],bulgur:[tx("برغل"),83,3,18.6,.2,'c','glu'],potato:[tx("بطاطا مسلوقة"),87,2,20,.1,'c',''],
+bread:[tx("خبز عربي أسمر"),265,9.5,54,2,'c','glu'],oats:[tx("شوفان"),389,17,66,7,'c','glu'],pasta:[tx("معكرونة"),158,6,31,1,'c','glu'],
+oil:[tx("زيت زيتون"),884,0,0,100,'c',''],tahini:[tx("طحينة"),595,17,21,54,'c','ses'],almond:[tx("لوز"),579,21,22,50,'c','nut'],walnut:[tx("جوز"),654,15,14,65,'c','nut'],avocado:[tx("أفوكادو"),160,2,9,15,'c',''],
+dates:[tx("تمر"),282,2.5,75,.4,'c',''],banana:[tx("موز"),89,1.1,23,.3,'v',''],apple:[tx("تفاح"),52,.3,14,.2,'v',''],orange:[tx("برتقال"),47,.9,12,.1,'v',''],
+whey:[tx("بروتين شيك"),400,80,10,6,'p','milk',30],plant:[tx("بروتين نباتي"),385,73,10,6,'p','leg',30],
+salad:[tx("سلطة خضار"),20,1,4,.2,'v',''],veg:[tx("خضار مطبوخة"),40,2,8,.4,'v',''],molokhia:[tx("ملوخية"),40,3,6,1,'v','']};
+const A={milk:tx("حليب"),egg:tx("بيض"),glu:tx("جلوتين"),nut:tx("مكسرات"),fish:tx("سمك"),leg:tx("بقوليات"),ses:tx("سمسم")};
+const C={dm:tx("سكري أو دوا سكر"),bp:tx("ضغط عالي"),fl:tx("كبد دهني"),hr:tx("مرض قلب"),org:tx("مرض كلى أو تليّف كبد"),preg:tx("حامل أو مرضعة"),ed:tx("اضطراب أكل، حالي أو سابق")};
+/* A condition never ends in a dead end. dm, bp, fl: the general plan with cautions. hr, preg: guidance, and a plan once the doctor's numbers are typed in. org: guidance only, because the app does not count potassium, phosphorus, salt or fluids. ed and under 18: no numbers at all. */
+const WALK=tx("بعد موافقة دكتورك، ابدأ بمشي خفيف 5 إلى 10 دقايق وزيد شوي شوي. لازم تقدر تحكي وإنت ماشي."),HMOVE=[WALK,tx("لا ترفع ثقيل ولا تكتم نفسك."),tx("وقّف فوراً مع ألم أو ضغط بالصدر أو ضيق نفس أو دوخة أو خفقان. إذا ما راح خلال دقايق، اطلب الإسعاف.")],
+PMOVE=[tx("المشي والحركة المتوسطة 150 دقيقة بالأسبوع بناسبوا أغلب الحوامل، إذا دكتورتك ما عندها مانع."),tx("بعد الشهر الثالث ابعدي عن التمارين وإنت نايمة على ظهرك، وعن أي إشي ممكن توقعي فيه."),tx("وقّفي واحكي مع دكتورتك فوراً مع نزيف أو نزول مي أو تقلصات أو دوخة. مع ألم بالصدر اطلبي الإسعاف.")];
+const GUIDE={
+hr:{h:tx("مع مرض القلب"),rx:tx("معي أرقام دكتوري"),stop:tx("السعرات وشدة التمرين مع مرض القلب لازم يحددهم دكتورك. إذا معك أرقامه، حطها بخانة «معي أرقام من دكتور» وبيطلعلك الجدول."),
+ lead:tx("السعرات وشدة التمرين بيختلفوا من حالة قلب لثانية، فلازم رقمهم من دكتورك. بس هدول بناسبوا أغلب الناس:"),
+ s:[[tx("الأكل"),[tx("كثّر الخضار والبقوليات والحبوب الكاملة، واستعمل زيت الزيتون بدل السمنة."),tx("السمك والدجاج بدون جلد أحسن من اللحمة الدهنية والمرتديلا والنقانق."),tx("خفف الملح والمخللات. إذا دكتورك محددلك ملح أو سوائل، امشي على رقمه."),tx("إذا بتاخد وارفارين (مميّع دم)، خلي كمية الملوخية والسبانخ ثابتة كل أسبوع.")]],[tx("الحركة"),HMOVE],[tx("اسأل دكتورك"),[tx("كم سعرة وكم غرام بروتين باليوم؟"),tx("في حد للملح أو السوائل؟"),tx("أي تمرين مسموح إلي، ولأي نبض؟"),tx("في أكل أو مكمل ما بمشي مع أدويتي؟")]]]},
+org:{h:tx("مع الكلى أو تليّف الكبد"),stop:tx("مع مرض الكلى أو تليّف الكبد، أهم إشي البوتاسيوم والملح والسوائل، والتطبيق ما بحسبهم. عشان هيك بنعطيك إرشادات بدل الجدول."),
+ lead:tx("هون أهم إشي البوتاسيوم والفوسفور والملح والسوائل، والتطبيق ما بحسبهم. أي جدول بدونهم ممكن يضرّك، فبدل الجدول هاي إرشادات بتفيدك:"),
+ s:[[tx("الأكل"),[tx("لا تغيّر البروتين من حالك. مع مرض الكلى ممكن لازم يقل، ومع تليّف الكبد ممكن لازم يزيد."),tx("خفف الملح والمخللات والمعلبات."),tx("ابعد عن بديل الملح، لأنه بوتاسيوم وممكن يكون خطر على مريض الكلى."),tx("لا تصوم ولا تعمل ريجيم قبل ما تحكي مع دكتورك."),tx("لا تاخد بروتين بودرة ولا كرياتين ولا أعشاب بدون ما تسأله.")]],[tx("الحركة"),[WALK,tx("وقّف وارتاح إذا حسيت بدوخة أو ضيق نفس. مع ألم بالصدر اطلب الإسعاف.")]],[tx("اسأل دكتورك"),[tx("كم غرام بروتين باليوم؟"),tx("في حد للبوتاسيوم أو الفوسفور أو الملح أو السوائل؟"),tx("شو الأكل والمكملات والمسكّنات اللي لازم أبعد عنها؟"),tx("بتقدر تحوّلني لأخصائي تغذية؟")]]]},
+preg:{h:tx("للحامل والمرضعة"),rx:tx("معي أرقام دكتورتي"),stop:tx("الاحتياج بالحمل والرضاعة بيختلف، ولازم رقمه من دكتورتك. إذا معك أرقامها، حطيها بخانة «معي أرقام من دكتور» وبيطلعلك الجدول."),
+ lead:tx("هاد مش وقت تنشيف. احتياجك بيختلف حسب شهرك ووزنك، فخذي رقمه من دكتورتك. وهدول بناسبوا أغلب الحوامل والمرضعات:"),
+ s:[[tx("الأكل"),[tx("أول 3 شهور غالباً ما بدك سعرات زيادة. بعدها تقريباً 340 سعرة زيادة باليوم، وبآخر 3 شهور تقريباً 450. والرضاعة كمان بتزيد الحاجة."),tx("خلي اللحمة والدجاج والسمك والبيض مستويين منيح، والحليب واللبنة والجبنة مبسترين."),tx("خلي القهوة والشاي تحت 200 ملغ كافيين باليوم، تقريباً كوب قهوة كبير (350 مل)."),tx("السمك مفيد مرتين بالأسبوع، بس ابعدي عن القرش وأبو سيف لأن الزئبق فيهم عالي."),tx("خذي حمض الفوليك والحديد مثل ما وصفتهم دكتورتك، ولا تاخدي مكمل ثاني قبل ما تسأليها.")]],[tx("الحركة"),PMOVE],[tx("اسألي دكتورتك"),[tx("كم سعرة وكم غرام بروتين باليوم؟"),tx("كم لازم يزيد وزني؟"),tx("أي فيتامينات باخد، وكم؟"),tx("أي تمرين مسموح إلي؟")]]]}};
+const HOLD={hr:{gym:{h:tx("الحركة مع مرض القلب"),stop:tx("تمارين الأوزان بدها موافقة دكتورك أول. هاي البداية اللي بتناسب أغلب الناس:"),s:[[tx("الحركة"),HMOVE]]}},
+preg:{gym:{h:tx("الحركة بالحمل والرضاعة"),stop:tx("جدول الأوزان العادي مش معمول للحمل. هدول بناسبوا أغلب الحوامل:"),s:[[tx("الحركة"),PMOVE]]},vit:{h:tx("فيتامينات الحمل والرضاعة"),stop:tx("حاجتك هلأ غير الأرقام العادية، خصوصاً الحديد وحمض الفوليك واليود."),s:[[tx("انتبهي"),[tx("خذي اللي وصفته دكتورتك، ولا تزيدي عليه من حالك."),tx("لا كرياتين ولا بري وورك أوت بالحمل والرضاعة قبل ما تسأليها."),tx("ابعدي عن جرعات فيتامين A العالية وعن كثرة الكبدة.")]]]}}};
+const DAY=[tx("السبت"),tx("الأحد"),tx("الاثنين"),tx("الثلاثاء"),tx("الأربعاء"),tx("الخميس"),tx("الجمعة")],DL=[tx("س"),tx("ح"),tx("ن"),tx("ث"),tx("ر"),tx("خ"),tx("ج")],MN=[tx("فطور"),tx("غدا"),tx("سناك"),tx("عشا")],MT=[tx("فطورك اليوم"),tx("غداك اليوم"),tx("سناك اليوم"),tx("عشاك اليوم")],G={cut:tx("تنشيف"),keep:tx("تثبيت"),bulk:tx("تضخيم")};
+const LF={sun:tx("قليل ما بتشمّس"),veg:tx("نباتي"),smoke:tx("مدخّن"),med:tx("باخد أدوية")},FC={chest:tx("صدر"),back:tx("ظهر"),sh:tx("كتف"),arm:tx("ذراع"),leg:tx("رجلين"),abs:tx("بطن")},MEAT=['chicken','beef','kofta','tuna','fish'];
+const DF={h:175,w:80,age:28};const EX={h:'178',w:'84',age:'30',sex:'m',goal:'cut',act:'1.55'};
+let S={v:{...(STORE?{h:'',w:'',age:''}:DF),sex:'m',goal:'cut',act:'1.55',days:'4',place:'gym',lvl:'1',no:'',focus:'',gq:'',rk:'',rp:''},cond:[],hc:0,life:[],done:{},wl:[],pill:{},alg:[],dis:[],whey:0,ack:'',day:0,sw:{},ai:null,gym:null,log:[]};
+const S0=JSON.stringify(S);let fresh=0;const isNew=()=>![S.v.h,S.v.w,S.v.age].some(Boolean);
+const load=d=>{if(d&&d.v)S={...S,...d,v:{...S.v,...d.v}}};
+try{load(JSON.parse(localStorage.getItem('coach1')))}catch{}
+const save=()=>{try{localStorage.setItem('coach1',JSON.stringify(S))}catch{}};
+const has=c=>S.cond.includes(c),lfs=c=>S.life.includes(c);
+
+/* ---------- plan ---------- */
+const rxMin=()=>has('preg')?1800:1200,rx=()=>{const k=+S.v.rk||0,p=+S.v.rp||0;return k>=rxMin()&&k<=5000?{k:Math.round(k/10)*10,p:p>=40&&p*4<=k*.4?Math.round(p):0}:null};
+const rxMsg=()=>{const v=S.v,R=rx();return!v.rk?v.rp?tx("حط رقم السعرات كمان ليشتغل الجدول على أرقام دكتورك."):'':has('ed')?'':has('org')?tx("مع مرض الكلى أو تليّف الكبد ما بنبني جدول حتى مع الأرقام، لأن التطبيق ما بحسب البوتاسيوم والملح والسوائل."):!R?+v.rk>5000?tx("الرقم عالي كثير، تأكد منه."):`${tx("أقل رقم بنبني عليه جدول ")}${rxMin()}${tx(" سعرة. إذا دكتورك طلب أقل، لازم متابعة مباشرة معه.")}`:v.rp&&!R.p?tx("رقم البروتين بعيد عن السعرات، فحسبناه إحنا. تأكد منه."):tx("تمام، الجدول هلأ على أرقام دكتورك.")};
+function calc(){
+ const v=S.v,h=+v.h,w=+v.w,a=+v.age;
+ if(!(h>=120&&h<=230&&w>=35&&w<=250&&a>=10&&a<=100))return{stop:tx("عبّي الطول والوزن والعمر بأرقام صحيحة ليطلعلك الجدول.")};
+ if(a<18)return{stop:tx("التطبيق للي عمرهم 18 وفوق. جسمك لسا بنمو، فالأحسن تحكي مع أهلك ودكتور أو أخصائي تغذية.")};
+ if(has('ed'))return{stop:tx("عد السعرات والجداول ممكن ما تكون مناسبة إلك، فما رح نعرض أرقام هون. احكي مع دكتور أو مختص بتثق فيه، هو أقدر يساعدك بخطة مريحة.")};
+ const R=rx(),gd=has('org')?'org':!R&&has('preg')?'preg':!R&&has('hr')?'hr':'';
+ if(gd)return{stop:GUIDE[gd].stop,guide:gd};
+ if(STORE&&!S.hc&&!S.cond.length)return{stop:tx("ضل سؤال واحد: «عندك إشي من هدول؟». جاوب عليه بصفحة بياناتي ليطلعلك الجدول.")};
+ const bmi=w/(h/100)**2,bmr=10*w+6.25*h-5*a+(v.sex=='m'?5:-161),tdee=bmr*+v.act;
+ let g=v.goal,note=[];
+ if(!R&&g=='cut'&&bmi<20){g='keep';note.push({h:tx("هدفك"),l:[[tx("وزنك ما بحتاج تنشيف، فحسبنالك سعرات تثبيت."),'af']]})}
+ if(!R&&g=='bulk'&&bmi>=35){g='keep';note.push({h:tx("هدفك"),l:[[tx("التضخيم مش مناسب لوزنك هلأ، فحسبنالك سعرات تثبيت. إذا حابب، اختار تنشيف."),'af']]})}
+ let k=tdee*(g=='cut'?(has('dm')?.9:.83):g=='bulk'?1.1:1);
+ k=R?R.k:Math.round(Math.max(k,v.sex=='m'?1500:1200)/10)*10;
+ const ref=Math.min(w,27*(h/100)**2),pf=has('hr')||has('preg')?1.1:STORE&&(has('dm')||has('bp'))?1.3:1.8,p=R?.p||Math.round(Math.min(ref*pf,k*.3/4)),f=Math.round(k*.28/9),c=Math.round((k-p*4-f*9)/4);
+ if(['dm','bp','fl','hr','preg'].some(has))note.push({h:tx("قبل ما تبدأ"),l:[[tx("هاد جدول أكل وحركة عام، مش علاج. ورّيه لدكتورك قبل ما تطبّقه."),'afg']]});
+ if(has('dm'))note.push({h:tx("مع السكري"),l:[[tx("إذا بتاخد إنسولين أو حبوب سكر، احكي مع دكتورك قبل ما تبدأ. أكل أقل وحركة أكثر ممكن يهبّطوا سكرك، وممكن الدوا يحتاج تعديل."),'afg'],[tx("إذا حسيت برجفة أو عرق أو دوخة، وقّف وقيس سكرك. إذا تحت 70 ملغ/دل (3.9 ملمول/لتر)، خذ نص كاسة عصير وقيس كمان ربع ساعة."),'ag'],[tx("قيس سكرك قبل التمرين وبعده، وخلي معك عصير."),'g'],[tx("لا تعمل كيتو ولا صيام طويل ولا تقطع الكارب من حالك. مع بعض أدوية السكر، مثل إمباغليفلوزين، ممكن يصير حماض خطير بالدم."),'f'],[tx("قبل رمضان، راجع دكتورك عشان مواعيد الدوا."),'f']]});
+ if(has('bp'))note.push({h:tx("مع الضغط"),l:[[tx("خلي كل الملح أقل من ملعقة صغيرة باليوم. أكثره مخبّى بالمخللات والجبنة المالحة والمرتديلا ومكعبات المرقة."),'af'],[tx("لا تستعمل بديل الملح قبل ما تسأل دكتورك. هو بوتاسيوم، وما بناسب بعض أدوية الضغط."),'f'],[tx("خففنالك الوزن وزدنا العدات. اطلع النفس وإنت بتدفع، ولا تكتمه."),'g'],[tx("إذا قراءة ضغطك 180/120 أو أعلى، لا تتمرن واحكي مع دكتور. وإذا معها ألم صدر أو ضيق نفس أو تشوّش بالنظر أو ضعف بجهة من جسمك، اطلب الإسعاف."),'ag']]});
+ if(has('fl'))note.push({h:tx("مع الكبد الدهني"),l:[[tx("أهم إشي نزول الوزن شوي شوي والحركة. لا تعمل ريجيم قاسي."),'af'],[tx("خفف الحلو والمشروبات المحلّاة، وابعد عن الكحول."),'f'],[tx("لا تاخد أعشاب أو حبوب تنحيف قبل ما تسأل دكتورك، لأن بعضها بأذي الكبد."),'af'],[tx("إذا دكتورك حكالك في تليّف، اختاره من بياناتي بدل الكبد الدهني."),'f']]});
+ if(has('hr'))note.push({h:tx("مع مرض القلب"),l:[[tx("خفف الملح. إذا دكتورك محددلك ملح أو سوائل، امشي على رقمه."),'af'],[tx("إذا بتاخد وارفارين (مميّع دم)، خلي كمية الملوخية والسبانخ ثابتة كل أسبوع."),'f'],[tx("مع ألم أو ضغط بالصدر أو ضيق نفس، وقّف. إذا ما راح خلال دقايق، اطلب الإسعاف."),'a']]});
+ if(has('preg'))note.push({h:tx("بالحمل والرضاعة"),l:[[tx("خلي اللحمة والسمك والبيض مستويين منيح، واللبنة والجبنة مبسترين."),'af'],[tx("خلي القهوة والشاي تحت 200 ملغ كافيين باليوم، تقريباً كوب قهوة كبير."),'f'],[tx("السمك مرتين بالأسبوع بكفي، وابعدي عن القرش وأبو سيف."),'f']]});
+ if(Object.keys(F).filter(i=>F[i][5]=='p'&&ok(i)).length<3)note.push({h:tx("استثنيت أكل كثير"),l:[[tx("مصادر البروتين اللي ضلت قليلة، فالجدول ممكن ما يوصل حاجتك. رجّع إشي منها من صفحة بياناتي."),'af']]});
+ const t={k,p,f,c,g,tdee:Math.round(tdee),note,rx:!!R,hold:HOLD[has('preg')?'preg':has('hr')?'hr':'']};
+ if(R?.p){const a=meanP(t);if(a>p*1.12||a<p*.85)note.push({h:tx("رقم البروتين"),l:[[`${tx("دكتورك طلب ")}${p}${tx(" غ، وأقرب جدول قدرنا نعمله معدله ")}${a}${tx(" غ باليوم. إذا هاد حد لازم تلتزم فيه، ورّيه الجدول قبل.")}`,'af']]})}
+ return t
+}
+/* average protein a week of this table really holds */
+const meanP=t=>Math.round([0,1,2,3,4,5,6].reduce((a,d)=>a+sum(dayMeals(d,t).flatMap(m=>m.items))[1],0)/7);
+const pwd=()=>!S.alg.includes('milk')?'whey':!S.alg.includes('leg')?'plant':'',PW=['whey','plant'];
+const ok=id=>F[id]&&!(PW.includes(id)&&!(S.whey&&id==pwd()))&&!(lfs('veg')&&MEAT.includes(id))&&!S.dis.includes(id)&&!(id=='dates'&&has('dm'))&&!F[id][6].split(',').some(x=>x&&S.alg.includes(x));
+const pick=(l,n)=>{l=l.filter(ok);return l.length?l[n%l.length]:null};
+function local(d,m){
+ const n=d+(S.sw[d+'-'+m]||0),i=(id,g)=>id?[[id,g]]:[],P=(l,g)=>i(pick([...l,...(l.some(ok)?[]:['chicken','lentil','yogurt','egg'])],n),g);
+ const br=l=>i(l,l=='potato'?300:80),used=m==3?[0,1].flatMap(k=>local(d,k).items.map(x=>x[0])):[];
+ const x=[
+ ()=>n%3==2&&ok('oats')&&ok('yogurt')?[['oats',60],['yogurt',250],['banana',100]]:[...P(['egg','labneh','ful','cheese','hummus'],130),...br(pick(['bread','potato'],0)),...i('oil',3),['salad',150]],
+ ()=>[...P(['chicken','beef','fish','chicken','kofta','lentil'],170),...i(pick(['rice','freekeh','potato','bulgur','pasta'],n),220),...i(pick(['veg','molokhia'],n),200),['salad',100],['oil',4]],
+ ()=>[...i(pick(['yogurt'],n),200),...i(pick(['apple','orange','banana'],n),150),...i(pick(['almond','walnut','avocado'],n),20)],
+ ()=>[...P(['tuna','chicken','egg','labneh','lentil'].filter(x=>!used.includes(x)),140),...br(pick(['bread','potato'],n%2)),['salad',200],...i(pick(['tahini','oil'],n),8)]][m]();
+ const y=x.filter(i=>ok(i[0]));if(!y.length){const z=pick(Object.keys(F).filter(i=>!SMALL.includes(i)),n+m);if(z)y.push([z,150])}
+ return{items:y}
+}
+/* no single portion above a normal helping; what is still missing is added as extra food, not as a giant portion */
+const CAP={chicken:250,beef:220,kofta:200,tuna:200,fish:280,egg:200,labneh:180,yogurt:350,cheese:120,lentil:350,ful:300,hummus:180,rice:400,freekeh:400,bulgur:400,potato:450,bread:180,oats:110,pasta:380,oil:20,tahini:30,almond:45,walnut:40,avocado:120,dates:60,banana:200,apple:300,orange:300,whey:30,plant:30};
+const MOREP=[[0,'whey',30],[0,'plant',30],[2,'yogurt',100],[0,'egg',50],[1,'yogurt',150],[3,'lentil',150],[0,'hummus',60],[1,'lentil',100],[3,'tuna',50]],MORE=[[1,'bread',60],[2,'banana',100],[2,'almond',20],[3,'bread',60],[1,'oil',5],[2,'dates',40],[1,'rice',100],[0,'bread',60],[2,'oats',40],[3,'potato',150],[1,'potato',150],[3,'oil',5],[2,'apple',150],[0,'avocado',60]];
+/* a low protein target (a condition, or the doctor's own number): protein foods shrink to small helpings and rice, potato, fruit and oil carry the calories */
+const LEAST={egg:50,yogurt:0,labneh:40,ful:100,lentil:80,hummus:60,cheese:30,chicken:60,beef:60,kofta:60,tuna:50,fish:70},LEAST2={bread:30,oats:40,pasta:100,freekeh:100,bulgur:100,almond:0,walnut:0,tahini:5};
+const LESS=[[1,'rice',100],[3,'potato',150],[2,'banana',100],[1,'oil',5],[3,'oil',5],[2,'dates',30],[0,'oil',5],[2,'apple',150],[1,'potato',150],[0,'avocado',50],[3,'rice',100]];
+const rnd=(i,g)=>{const u=F[i][7]||5;return Math.max(u,Math.round(Math.min(CAP[i]||999,g)/u)*u)};
+function fit(ms,t){
+ const s={p:[0,0],c:[0,0],v:[0,0]};
+ ms.forEach(m=>m.items.forEach(([id,g])=>{const f=F[id];s[f[5]][0]+=f[1]*g/100;s[f[5]][1]+=f[2]*g/100}));
+ const K=t.k-s.v[0],P=t.p-s.v[1],D=s.p[0]*s.c[1]-s.c[0]*s.p[1],cl=x=>Math.min(2.2,Math.max(.4,x||1)),B=a=>cl((K-a*s.p[0])/s.c[0]);
+ let a=cl((K*s.c[1]-s.c[0]*P)/D),b=B(a);a=cl((P-b*s.c[1])/s.p[1]);b=B(a);if(a*s.p[0]+b*s.c[0]>K)a=Math.max(.35,Math.min(a,(K-b*s.c[0])/s.p[0]||1));
+ const r=ms.map(m=>({...m,items:m.items.map(([i,g])=>[i,rnd(i,g*(F[i][5]=='p'?a:F[i][5]=='c'?b:1))])})),now=()=>sum(r.flatMap(m=>m.items));
+ const add=(m,i,g)=>{if(!ok(i))return;const l=r[m].items;if(i=='oil'&&l.some(x=>x[0]=='oats'))return;const e=l.find(x=>x[0]==i);if(e)e[1]=Math.max(e[1],rnd(i,e[1]+g));else if(l.length<6)l.push([i,rnd(i,g)])};
+ for(const x of MOREP){const n=now();if(n[1]>t.p*.92||n[0]>t.k)break;add(...x)}
+ const fill=(L,n)=>{for(let k=0;k<n;k++)for(const x of L)if(t.k-now()[0]>F[x[1]][1]*x[2]/200)add(...x)};
+ const cut=L=>{for(let n=0;n<80&&now()[1]>t.p*1.06;n++){let b=null;r.forEach(m=>m.items.forEach(e=>{const f=F[e[0]],u=f[7]||10,q=f[2]*e[1];if(L[e[0]]!=null&&e[1]-u>=L[e[0]]&&(!b||q>b[1]))b=[e,q,u]}));if(!b)return;b[0][1]-=b[2]}};
+ for(let k=0;k<3&&now()[1]>t.p*1.1;k++){cut(LEAST);cut(LEAST2);fill(LESS,2)}
+ fill(now()[1]>t.p?LESS:MORE,3);if(now()[0]<t.k*.96)fill([...MORE,...LESS],3);
+ return r.map(m=>({...m,items:m.items.filter(e=>e[1]>0)}))
+}
+const sum=it=>it.reduce((s,[id,g])=>s.map((x,i)=>x+F[id][i+1]*g/100),[0,0,0,0]);
+function dayMeals(d,t){const ms=MN.map((_,m)=>{const x=S.ai?.[d]?.[m],it=x?.items.filter(i=>ok(i[0]));return it?.length&&!S.sw[d+'-'+m]?{name:(S.ail||'ar')==lang?x.name:'',items:it}:local(d,m)}),w=S.whey&&pwd();if(w)ms[2]={items:[[w,30],...ms[2].items.filter(x=>F[x[0]][5]!='p')]};return fit(ms,t)}
+const amt=(id,g)=>{const n=g/F[id][7],w=PW.includes(id);return F[id][7]?n==1?w?tx("سكوب"):tx("حبة"):n==2?w?tx("سكوبين"):tx("حبتين"):n+(w?tx(" سكوبات"):tx(" حبات")):g+tx(" غ")};
+const SN={bread:tx("خبز"),chicken:tx("دجاج مشوي"),potato:tx("بطاطا"),tuna:tx("تونة"),beef:tx("لحمة"),egg:tx("بيض"),yogurt:tx("لبن"),lentil:tx("عدس"),ful:tx("فول"),whey:tx("بروتين شيك")},sn=i=>SN[i]||F[i][0],BK=['bread','rice','freekeh','potato','bulgur','pasta','oats','banana','apple','orange'];
+const mname=m=>{if(m.name)return m.name;if(!m.items.length)returntx("ما ضل أكل مناسب");const d=m.items.map(x=>x[0]),p=d.find(i=>F[i][5]=='p'),b=d.filter(i=>BK.includes(i)),l=[...new Set(d.includes('oats')?['oats',p,...b]:[p,b[0]])].filter(Boolean).map(sn);const n=l.length>1?l[0]+tx(" مع ")+l.slice(1).join(tx(" و")):l[0]||sn(d[0]);return EL?up(n.toLowerCase()):n};
+
+/* lay the meal's own ingredients on the plate: bread at the back, protein in front */
+const SMALL=['oil','tahini','almond','walnut','dates'],RK=i=>i=='bread'?0:F[i][5]=='c'?1:F[i][5]=='v'?2:3;
+const BG={1:[[0,0,1.7]],2:[[-44,-20,1.4],[48,22,1.35]],3:[[-50,-40,1.24],[53,-34,1.18],[-2,54,1.26]],4:[[-52,-48,1.12],[53,-47,1.08],[-53,51,1.06],[50,53,1.14]],5:[[-62,-36,1],[2,-68,.98],[66,-28,.98],[-42,58,1],[40,58,1]]},SP={1:[[70,58],[-70,58]],2:[[52,-66],[-54,70]],3:[[82,38],[-82,38]],4:[[0,3],[0,-90]],5:[[0,0],[0,20]]};
+function plate(items){
+ const id=items.map(x=>x[0]),s=id.filter(i=>SMALL.includes(i)).slice(0,2);let b=id.filter(i=>!SMALL.includes(i)).sort((x,y)=>RK(x)-RK(y)).slice(0,5);
+ if(!b.length)b=s.splice(0);
+ return[...b.map((i,n)=>[i,...BG[b.length][n]]),...s.map((i,n)=>[i,...SP[b.length][n],.66])].map(([i,x,y,k],n)=>`<g transform="translate(${x} ${y}) scale(${k})"><use href="#f-${i}" style="animation-delay:${n*70}ms"/></g>`).join('')
+}
+
+/* ---------- workout ---------- */
+const X={gym:{push:['بنش بريس','ضغط كتف دمبل','بنش مائل دمبل','رفرفة جانبي','تراي كيبل'],pull:['سحب علوي','تجديف كيبل','تجديف دمبل','فيس بول','باي بار'],legs:['سكوات','ديدلفت روماني','ليج بريس','رفرفة خلفي للرجل','رفع سمانة']},
+home:{push:['ضغط','ضغط كتف (بايك)','ضغط مائل','ديبس على كرسي','ضغط ضيق'],pull:['تجديف بشنطة','سحب بحبل مقاومة','سوبرمان','تجديف حبل مقاومة','باي بشنطة'],legs:['سكوات','لانجز','جسر الحوض','سكوات بلغاري','رفع سمانة']}};
+function localGym(){
+ const x=X[S.v.place],n=+S.v.days,sets=[2,3,4][+S.v.lvl],T={push:'دفع: صدر وكتف وتراي',pull:'سحب: ظهر وباي',legs:'رجلين',up:'علوي',low:'سفلي وبطن'};
+ const full=i=>['جسم كامل',[x.legs[i%2],x.push[i%3],x.pull[i%3],x.legs[2+i%2],'بلانك']];
+ const up=i=>[T.up,[x.push[i],x.pull[i],x.push[i+1],x.pull[i+1],x.push[4],x.pull[4]]],low=i=>[T.low,[...x.legs.slice(i),'بلانك']],s=k=>[T[k],x[k]];
+ const pl={2:[full(0),full(1)],3:[full(0),full(1),full(2)],4:[up(0),low(0),up(1),low(1)],5:[s('push'),s('pull'),s('legs'),up(1),low(1)],6:[s('push'),s('pull'),s('legs'),s('push'),s('pull'),s('legs')]}[n];
+ const fx={gym:{chest:['تفتيح كيبل','بنش مائل دمبل'],back:['سحب علوي قبضة ضيقة','تجديف كيبل'],sh:['رفرفة جانبي','رفرفة خلفي'],arm:['باي دمبل','تراي كيبل'],leg:['ليج إكستنشن','رفرفة خلفي للرجل'],abs:['كرنش كيبل','رفع رجلين']},home:{chest:['ضغط واسع','ضغط مائل'],back:['سوبرمان','تجديف بشنطة'],sh:['رفرفة جانبي بقناني مي','ضغط كتف (بايك)'],arm:['باي بشنطة','ديبس على كرسي'],leg:['لانجز','جسر الحوض'],abs:['كرنش','رفع رجلين']}}[S.v.place][S.v.focus];
+ if(fx)pl.forEach((d,i)=>{if(i%2==0)d[1]=[...new Set([...d[1],...fx])]});
+ return pl.map(([title,e])=>({title,ex:e.map((q,i)=>[q,q=='بلانك'?'3 × 30 ثانية':`${sets} × ${i<2&&!has('bp')?'6-10':'10-15'}`])}))
+}
+const SL={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,4,5],6:[0,1,2,3,4,5]},wk=()=>S.gym||localGym(),slots=W=>SL[W.length]||[0,1,2,3,4,5,6].slice(0,W.length);
+const MU={chest:tx("صدر"),back:tx("ظهر"),sh:tx("كتف"),bi:tx("باي"),tri:tx("تراي"),quad:tx("فخذ أمامي"),ham:tx("فخذ خلفي"),glute:tx("أرداف"),calf:tx("سمانة"),abs:tx("بطن")};
+const RX=[[/كتف|جانبي|فيس بول|رفرفة خلفي(?! لل)/,['sh']],[/خلفي للرجل|روماني|هامسترنج/,['ham','glute']],[/سمانة/,['calf']],[/بلانك|كرنش|رفع رجلين|بطن/,['abs']],[/جسر|هيب/,['glute','ham']],[/سكوات|ليج|لانجز|بلغاري/,['quad','glute']],[/ديدلفت/,['back','ham','glute']],[/سحب|تجديف|سوبرمان|عقلة|ظهر/,['back','bi']],[/تراي|ضيق|ديبس/,['tri','chest']],[/باي(?!ك)/,['bi']],[/بنش|ضغط|تفتيح|صدر/,['chest','tri']]];
+const mus=e=>e[2]?.length?e[2]:RX.find(r=>r[0].test(e[0]))?.[1]||[];
+const mset=x=>{const p=new Set,s=new Set;x?.ex.forEach(e=>mus(e).forEach((k,i)=>(i?s:p).add(k)));return[p,s]};
+const HOW={
+'بنش بريس':[tx("نام على البنش ورجليك ثابتات على الأرض. نزّل البار لنص صدرك وكواعك مايلات عن جسمك 45 درجة تقريباً، وادفعه لفوق."),tx("لا تفتح كواعك عالآخر، ولا تنطّ البار عن صدرك.")],
+'ضغط كتف دمبل':[tx("اقعد وظهرك مسنود والدمبل بمستوى أذنك. ادفعهم لفوق ونزّلهم على مهل."),tx("لا تقوّس ظهرك عشان ترفع وزن أكبر.")],
+'بنش مائل دمبل':[tx("ميّل البنش 30 درجة تقريباً. نزّل الدمبل لجنب صدرك من فوق وادفعهم لفوق."),tx("إذا رفعت زاوية البنش كثير بصير التمرين للكتف.")],
+'رفرفة جانبي':[tx("واقف وكوعك محني شوي. ارفع إيديك للجنب لمستوى كتفك ونزّل على مهل."),tx("لا تهز جسمك، ولا ترفع أعلى من كتفك.")],
+'تراي كيبل':[tx("ثبّت كواعك جنب جسمك، وادفع الحبل لتحت لحد ما تفرد إيديك."),tx("لا تحرّك كواعك لقدام مع الوزن.")],
+'سحب علوي':[tx("امسك البار أوسع من كتافك، واسحبه لأعلى صدرك وكواعك نازلات لتحت."),tx("لا تسحب ورا رقبتك، ولا تميل لورا كثير.")],
+'تجديف كيبل':[tx("اقعد وظهرك مستقيم. اسحب المقبض لبطنك وضم لوحين كتافك."),tx("لا تحني ظهرك، ولا تسحب بجسمك.")],
+'تجديف دمبل':[tx("اسند إيدك وركبتك على البنش وظهرك مستقيم. اسحب الدمبل لجنب خصرك."),tx("لا تلف جسمك مع الرفعة.")],
+'فيس بول':[tx("حط الكيبل بمستوى وجهك. اسحب الحبل باتجاه جبينك وافتح كواعك للجنب."),tx("وزن خفيف وحركة نظيفة أحسن من وزن بخليك ترجع بجسمك.")],
+'باي بار':[tx("واقف وكواعك ثابتات جنب جسمك. ارفع البار ونزّله على مهل."),tx("لا تهز ظهرك عشان ترفع.")],
+'سكوات':[tx("رجليك بعرض كتافك. انزل كأنك بتقعد على كرسي، وصدرك مرفوع وركبك باتجاه أصابع رجليك."),tx("لا ترفع كعبك، ولا تسكّر ركبك لجوا.")],
+'ديدلفت روماني':[tx("امسك البار قدام فخادك. ارجع بحوضك لورا وانزل وظهرك مستقيم لحد ما تحس بشد ورا الفخذ، وارجع."),tx("لا تحني ظهرك، وخلي البار قريب من رجليك.")],
+'ليج بريس':[tx("رجليك بعرض كتافك على اللوح. نزّل لحد ما ركبك تصير 90 درجة تقريباً وادفع."),tx("لا تقفل ركبك عالآخر، ولا تخلي حوضك يرتفع عن المقعد.")],
+'رفرفة خلفي للرجل':[tx("ثبّت فخادك على الجهاز واثني ركبك، ورجّع على مهل."),tx("لا ترفع حوضك عن الجهاز.")],
+'رفع سمانة':[tx("قف على طرف درجة وامسك بإشي ثابت. ارفع كعبك لأعلى إشي، وانزل لحد ما تحس بشد."),tx("لا تستعجل، المدى الكامل أهم من السرعة.")],
+'ضغط':[tx("إيديك أوسع شوي من كتافك وجسمك خط مستقيم. انزل لحد ما صدرك يقرب من الأرض وادفع."),tx("لا تخلي حوضك يهبط أو يرتفع.")],
+'ضغط كتف (بايك)':[tx("من وضع الضغط ارفع حوضك لفوق. انزل براسك باتجاه الأرض بين إيديك وادفع."),tx("انزل على مهل، وإذا لسا جديد خفف المدى.")],
+'ضغط مائل':[tx("إيديك على كنبة أو طاولة ثابتة وجسمك مستقيم. انزل بصدرك للحافة وادفع."),tx("تأكد إن اللي بتستند عليه ما بتحرك.")],
+'ديبس على كرسي':[tx("إيديك على طرف كرسي ثابت وظهرك قريب منه. انزل لحد ما كوعك يصير 90 درجة وارفع."),tx("لا تنزل أكثر من هيك عشان كتفك.")],
+'ضغط ضيق':[tx("زي الضغط العادي، بس إيديك بعرض كتافك وكواعك قريبات من جسمك."),tx("لا تفتح كواعك لبرا.")],
+'تجديف بشنطة':[tx("عبّي شنطة وامسكها. ميّل جسمك لقدام وظهرك مستقيم، واسحبها لجنب خصرك."),tx("لا تحني ظهرك.")],
+'سحب بحبل مقاومة':[tx("ثبّت الحبل فوق راسك على إشي متين، واسحبه لأعلى صدرك."),tx("شد الحبل وتأكد من التثبيت قبل ما تبدأ.")],
+'سوبرمان':[tx("نام على بطنك. ارفع إيديك ورجليك عن الأرض ثانيتين وانزل على مهل."),tx("لا ترفع راسك لفوق وتشد رقبتك.")],
+'تجديف حبل مقاومة':[tx("اقعد ورجليك مفرودات والحبل حوالين رجليك. اسحب لبطنك وضم كتافك لورا."),tx("لا تحني ظهرك لقدام.")],
+'باي بشنطة':[tx("امسك الشنطة من مسكتها وكوعك ثابت جنب جسمك. ارفعها لكتفك ونزّل على مهل."),tx("لا تهز جسمك.")],
+'لانجز':[tx("خطوة لقدام، وانزل لحد ما ركبتك الخلفية تقرب من الأرض، وارجع."),tx("الخطوة القصيرة بتزيد الضغط على ركبتك.")],
+'جسر الحوض':[tx("نام على ظهرك وركبك محنيات. ارفع حوضك لحد ما يصير جسمك خط من كتفك لركبتك."),tx("شد الأرداف بدل ما تقوّس ظهرك.")],
+'سكوات بلغاري':[tx("رجلك الخلفية على كنبة. انزل برجلك الأمامية لحد ما فخذك يقرب يوازي الأرض."),tx("لا توقف قريب كثير من الكنبة.")],
+'بلانك':[tx("على كواعك وأصابع رجليك وجسمك خط مستقيم. شد بطنك وتنفس عادي."),tx("لا تكتم نفسك، ولا تخلي حوضك يهبط.")],
+'تفتيح كيبل':[tx("قف بالنص وكواعك محنيات شوي. ضم إيديك قدام صدرك كأنك بتحضن حدا، وارجع على مهل."),tx("خلي كوعك بنفس الزاوية طول الحركة.")],
+'سحب علوي قبضة ضيقة':[tx("امسك المقبض الضيق واسحبه لأعلى صدرك وكواعك قريبات من جسمك."),tx("لا تميل لورا كثير.")],
+'رفرفة خلفي':[tx("ميّل جسمك لقدام وظهرك مستقيم. ارفع الدمبل للجنب لمستوى كتفك."),tx("وزن خفيف، ولا تهز جسمك.")],
+'باي دمبل':[tx("كوعك ثابت جنب جسمك. ارفع الدمبل ولف كف إيدك لفوق، ونزّل على مهل."),tx("لا تحرّك كوعك لقدام.")],
+'ليج إكستنشن':[tx("اقعد وظهرك مسنود. افرد ركبك على مهل ونزّل على مهل."),tx("لا ترمي الوزن لفوق بسرعة.")],
+'كرنش كيبل':[tx("اركع قدام الكيبل والحبل جنب راسك. اثني بطنك وقرّب كواعك من ركبك."),tx("اسحب ببطنك مش بإيديك.")],
+'رفع رجلين':[tx("نام على ظهرك وإيديك جنبك. ارفع رجليك لفوق ونزّلهم بدون ما يلمسوا الأرض."),tx("إذا ارتفع أسفل ظهرك عن الأرض، اثني ركبك.")],
+'ضغط واسع':[tx("زي الضغط العادي وإيديك أوسع من كتافك."),tx("لا توسّع كثير عشان كتفك.")],
+'رفرفة جانبي بقناني مي':[tx("امسك قنينتين مي. ارفعهم للجنب لمستوى كتفك ونزّل على مهل."),tx("لا تهز جسمك.")],
+'كرنش':[tx("نام على ظهرك وركبك محنيات. ارفع كتافك عن الأرض بشد بطنك، وانزل على مهل."),tx("لا تسحب رقبتك بإيديك.")]};
+let openHow='';
+const SIL='M99.5 10C111 10 118 19 117.5 32C117 43 113 51 108.5 56V68C116 74 127 77 137 80C149 82 157 92 158 106C162 118 165 134 166.5 148C172 160 178 180 180 200C185 208 187 222 183 234C180 240 174 238 172 231C169 223 168 214 167.5 204C160 192 153 176 150 158C146 146 143 134 141 120C141 140 135 156 132 172C131 186 135 196 138 210C145 236 142 272 133 300C131 308 133 314 134 324C136 344 128 370 120 390C121 398 129 404 128 411H106C105 403 107 397 107 390C104 368 104 344 107 322C107 314 106 308 106 302C103 280 101 254 101 232H99.5Z';
+const DELT='M138 83C149 85 155 94 156 107C157 113 156 117 154 117C146 114 140 105 139 95C138 91 137 86 138 83Z',ARM='M142.5 110C146 116 151 119 156.5 120C161 130 163.5 141 163 149C158 154 153 153 150 149C145 138 141.5 124 142.5 110Z',FORE='M151.5 156C156 158 161 157 165 153C171 166 176 184 177 199L169.5 201C162 189 154 173 151.5 156Z';
+const FR=[['','M110 69C117 75 127 78 134 81C127 83 117 82 110 84L103 78Z'],['chest','M102 88C111 84 124 83 134 87C139 94 140 105 137 114C128 125 112 127 102 121Z'],['sh',DELT],['bi',ARM],['',FORE],['abs','M102 126C107 128 112 128 117 127V141L102 142Z'],['abs','M102 145L117 144V158L102 159Z'],['abs','M102 162L117 161L116 175L102 176Z'],['abs','M102 179L116 178C115 196 109 213 102 221Z'],['abs','M120 127C128 125 134 121 138.5 117C138.5 138 132 154 129.5 172C129 184 133 194 135 202C128 202 122 192 119 182Z'],['quad','M123 208C130 205 134 206 135.5 212C141 238 138 272 130.5 296C126 297 122.5 293 122 287C125 260 119 232 123 208Z'],['quad','M119.5 211C122 236 122 261 119 286C114 292 111 288 110 280C107 260 105 240 107 228C111 224 116 218 119.5 211Z'],['quad','M109.5 288C114 294 118 293 120.5 290C124 295 125 300 123.5 304C118 308 111 306 109 300Z'],['calf','M109.5 318C114 313 118.5 315 119 321C120 343 118 366 114 387L109.5 388C107.5 366 107 339 109.5 318Z'],['calf','M122 317C128 314 131 320 131.5 330C133 349 126 369 119.5 385C121 364 123 341 122 317Z']];
+const BA=[['back','M101.5 60L107 61C108 70 117 76 133 81C124 87 116 97 110.5 112C107.5 122 104.5 130 101.5 136Z'],['sh',DELT],['back','M133 87C137 93 139 101 140 109C131 112 122 110 115.5 105.5C120 97 126 90 133 87Z'],['back','M113.5 109.5C122 114.5 131 115 139.5 113.5C139.5 134 133 151 130 168C122 173 112.5 169 106.5 158C104 146 107.5 125 113.5 109.5Z'],['tri',ARM],['',FORE],['back','M101.5 142C103 155 106.5 165 113 172C119.5 177 125 177 129.5 174.5C129.5 184 131.5 192 133.5 198C124 194 110 198 101.5 206Z'],['glute','M101.5 210C110 199 126 198 134.5 203C141 216 140 230 134 237C124 245 110 243 101.5 235Z'],['ham','M122.5 246C130 244 136 241 139 236C141.5 260 138 283 130 299C126 301 123.5 299 122.5 295C124.5 279 122.5 262 122.5 246Z'],['ham','M103.5 241C108 245 114 247 119.5 246C120.5 265 120.5 282 117.5 297C113.5 301 109.5 299 108.5 295C105.5 278 102.5 259 103.5 241Z'],['calf','M120.5 310C127 309 132 316 133 327C134 342 128 354 122 358C119.5 344 118.5 326 120.5 310Z'],['calf','M108.5 314C112 309 116.5 309 117.5 314C118.5 330 118.5 346 116.5 356C110.5 352 105.5 334 108.5 314Z'],['calf','M110.5 360L121.5 362C121 374 119 382 117 390H110C109 380 109 370 110.5 360Z']];
+const bodyMap=([p,s])=>{const fig=(a,x)=>{const h=`<path class="sil" d="${SIL}"/>`+a.map(([k,d])=>`<path d="${d}"${p.has(k)?' class="on"':s.has(k)?' class="sec"':''}/>`).join('');return`<g transform="translate(${x} 0)">${h}<g transform="matrix(-1 0 0 1 200 0)">${h}</g></g>`};return`${tx("<svg class=\"bmap\" viewBox=\"10 4 372 412\" role=\"img\" aria-label=\"العضلات: ")}${[...p].map(k=>MU[k]).join(tx("، "))||tx("راحة")}">${fig(FR,0)}${fig(BA,192)}</svg>`};
+
+/* ---------- vitamins ---------- */
+const VC={D:'#f5b21c',B12:'#d81b60',Zn:'#7f9fb3',C:'#f07f1f',Mg:'#5b9c45',Fe:'#b0603f'};
+const cap=k=>`<rect x="-41" y="-14" width="88" height="38" rx="19" fill="#3a0512" opacity=".28"/><rect x="-44" y="-19" width="88" height="38" rx="19" fill="#fff"/><path d="M0-19H-25A19 19 0 0 0-25 19H0Z" fill="${VC[k]}"/><path d="M-26-11H26" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/><text x="${k.length>2?20:21}" y="${k.length>2?6.5:8}" text-anchor="middle" font-size="${k.length>2?18:23}" fill="#111" style="font-family:Lalezar,Tahoma">${k}</text>`,cs=k=>`<svg class="cap" viewBox="-48 -22 98 48" aria-hidden="true">${cap(k)}</svg>`;
+const CAPS=`<svg class="caps" viewBox="0 0 360 128" aria-hidden="true">${[['D',56,32,-14,1.08],['Mg',178,28,8,1],['Zn',300,34,-12,1.04],['C',106,96,12,1],['B12',216,95,-10,1.02],['Fe',313,99,13,.94]].map(([k,x,y,t,z])=>at(x,y,t,z,cap(k))).join('')}</svg>`;
+/* shaker, creatine tub, pre-workout tub */
+const rc=(x,y,w,h,r,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,SHK='M-23-26H23L19 48Q18 56 10 56H-10Q-18 56-19 48Z',TUB='M-35-24H35V44Q35 54 25 54H-25Q-35 54-35 44Z',lid=(f,l)=>rc(-39,-44,78,22,6,f)+ln('M-30-39V-27M-20-39V-27M-10-39V-27M0-39V-27M10-39V-27M20-39V-27M30-39V-27',l,2.4);
+const GR={p:shd(SHK)+pa(SHK,'#f6f1ee')+pa('M-20.4 2H20.4L18 47Q17 54 10 54H-10Q-17 54-18 47Z','#d3a878')+el(0,2,20.4,3.4,'#e9cba4')+ln('M9 14H16M9 24H15.4M9 34H14.8M9 44H14.2','#7d5429',1.9)+ln('M-14.5-18L-11.5 42','#fff',4.4,'opacity=".6"')+rc(-27,-42,54,18,6,'#161214')+ln('M-20-37H20','#5a4e52',2.6)+rc(-9,-56,24,16,5,'#fff')+ln('M-3-50H9','#c9bfc1',2.4),
+c:shd(TUB)+pa(TUB,'#fff')+rc(-35,-8,70,38,0,'#161214')+`${tx("<text x=\"0\" y=\"18.5\" text-anchor=\"middle\" font-size=\"24\" fill=\"#fff\" style=\"font-family:Lalezar,Tahoma\">كرياتين</text>")}`+ln('M-14 41H14','#c9bfc1',4)+lid('#161214','#5a4e52'),
+k:shd(TUB)+pa(TUB,'#4a4043')+rc(-35,-12,70,50,0,'#dc0f1e')+pa('M6-10L-14 16H-2L-7 36L15 8H3Z','#fff')+lid('#fff','#cfc5c7')};
+const gi=k=>`<svg class="gi" viewBox="-45 -62 96 126" aria-hidden="true">${GR[k]}</svg>`,GEAR=`<svg class="caps" viewBox="0 0 360 128" aria-hidden="true">${at(70,66,-9,1,GR.p)+at(180,68,5,1.02,GR.c)+at(294,68,-6,1,GR.k)}</svg>`;
+/* ---------- training supplements, sized to the person ---------- */
+const CF=[['ct',tx("فنجان قهوة عربية أو تركية"),60],['cn',tx("كوب قهوة سريعة (نسكافيه)"),60],['cb',tx("كوب قهوة فلتر أو أمريكانو"),90],['te',tx("كاسة شاي"),45],['en',tx("علبة مشروب طاقة (250 مل)"),80]];
+const cafMax=()=>Math.min(200,Math.floor(S.v.w*.3)*10),crDose=()=>Math.min(5,Math.max(3,Math.round(S.v.w*.1)/2)),foodP=()=>{const w=S.whey;S.whey=0;const a=meanP(T);S.whey=w;return a},lst=a=>`<ul class="sl">${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul>`,hd=(k,n,[t,c])=>`<header>${gi(k)}<h3>${n}</h3><span class="tag ${c}">${t}</span></header>`;
+function dSup(){
+ const id=pwd(),fp=foodP(),gap=T.p-fp,n=gap>=12?Math.min(2,Math.ceil(gap/24)):0,mx=cafMax(),dm=has('dm'),bp=has('bp'),hr=has('hr'),med=lfs('med');
+ $('sx-p').innerHTML=hd('p',tx("بروتين شيك"),!id?[tx("اسأل أخصائي"),'y']:n?[tx("بفيدك"),'w']:[tx("مش ضروري"),''])+`<p class="nd"><b class="z">${id?n:0}</b> ${n==2?tx("سكوب باليوم "):n?tx("سكوب باليوم"):tx("سكوب، أكلك مكفّي")}</p><div class="gau" aria-hidden="true"><i style="width:${Math.min(100,fp/T.p*100)}${tx("%;background:#d3a878\"></i></div><div class=\"gl\"><span>من أكلك ")}${fp}${tx(" غ</span><span>هدفك ")}${T.p}${tx(" غ</span></div><p>")}${n&&id?`${tx("أكلك لحاله بيوصّل ")}${fp}${tx(" غ بروتين. ")}${n==1?tx("سكوب واحد"):tx("سكوبين")}${tx(" (تقريباً ")}${n*24}${tx(" غ) ")}${n==1?tx("بيسكّر"):tx("بيسكّروا")}${tx(" الفرق.")}`:n?tx("أكلك أقل من هدفك، بس عندك حساسية من الحليب والبقول، وأغلب بودرة البروتين منهم. اسأل أخصائي تغذية قبل ما تشتري."):tx("أكلك مغطّي حاجتك. الشيك بس أسهل باليوم اللي ما عندك وقت تاكل فيه.")}</p>`+lst([tx("اخلط السكوب مع 300 مل مي أو حليب، بأي وقت. المهم مجموع بروتينك باليوم."),tx("السكوب محسوب من ضمن هدفك، مش زيادة عليه."),id=='plant'?tx("عندك حساسية حليب، والـ Whey من الحليب. اختار بروتين بازيلا أو صويا."):id&&tx("إذا الحليب بيتعب معدتك، اختار نوع Isolate.")]);
+ $('wht').hidden=!id;
+ const ck=hr?'hr':dm||bp?'k':med?'m':'';
+ $('sx-c').innerHTML=hd('c',tx("كرياتين"),ck?[tx("اسأل دكتورك أول"),'y']:[lfs('veg')?tx("بفيدك أكثر"):tx("بفيدك"),'w'])+`<p class="nd"><b class="z">${ck?3:crDose()}${tx("</b> غ باليوم")}${ck?tx(" إذا وافق دكتورك"):''}</p><p>${ck=='k'?`${dm&&bp?tx("السكري والضغط ممكن يأثروا"):dm?tx("السكري ممكن يأثر"):tx("الضغط ممكن يأثر")}${tx(" على الكلى بدون ما تحس. اعمل فحص كلى (كرياتينين وزلال بالبول) واسأل دكتورك قبل ما تبدأ.")}`:ck=='hr'?tx("مع مرض القلب وأدويته، خذ موافقة دكتورك أول."):ck=='m'?tx("بعض الأدوية بتأثر على الكلى. اسأل دكتورك أو الصيدلي قبل ما تبدأ."):({cut:tx("بتساعدك تحافظ على قوتك وعضلك وإنت بتنشّف."),keep:tx("بتزيد قوتك بالرفعات الثقيلة."),bulk:tx("بتزيد قوتك وحجم عضلك مع تمرين الأوزان.")})[T.g]+`${tx(" الكمية محسوبة على وزنك (")}${esc(S.v.w)}${tx(" كغم).")}`+(lfs('veg')?tx(" النباتي بستفيد أكثر، لأنها موجودة بالأكل باللحمة والسمك."):'')}</p>`+lst([tx("أي وقت باليوم مع كاسة مي، حتى بأيام الراحة. ما بدها تحميل."),tx("وزنك ممكن يزيد كيلو لكيلوين بأول أسابيع. هاد مي جوا العضل، مش دهون."),tx("اختار نوع Monohydrate. الأنواع الأغلى ما أثبتت إنها أحسن."),tx("خبّر دكتورك قبل فحص الكلى، لأنها بترفع قراءة الكرياتينين. وإذا عندك مشكلة كلى، لا تاخدها.")])+(ck?'':`${tx("<div class=\"row\"><b>أخذتها اليوم</b>")}${tick('cr',tx("أخذت الكرياتين اليوم"),today().includes('cr'))}</div>`);
+ const no=bp||hr;
+ $('sx-k').innerHTML=hd('k',tx("بري وورك أوت (كافيين)"),no?[tx("ابعد عنه"),'y']:dm||med?[tx("اسأل دكتورك أول"),'y']:[tx("اختياري"),''])+`<p class="nd">${no?tx("<b class=\"z\">0</b> ملغ قبل التمرين"):`${tx("لحد <b class=\"z\">")}${mx}${tx("</b> ملغ قبل التمرين")}${dm||med?tx(" إذا وافق دكتورك"):''}`}</p><p>${no?tx("الكافيين بيرفع الضغط والنبض، ورفع الأوزان كمان. لا تاخد بري وورك أوت، واسأل دكتورك كم قهوة بتناسبك."):dm?tx("ممكن يغيّر قراءة سكرك، ورجفته بتشبه رجفة هبوط السكر. إذا جربته، قيس سكرك وما تخمّن."):med?tx("بيتعارض مع بعض الأدوية. اسأل الصيدلي قبل ما تبدأ."):tx("بعطيك طاقة وتركيز بالتمرين، بس ما ببني عضل لحاله. فنجانين قهوة قبل التمرين بيعملوا نفس الشغل.")}</p>`+lst([!no&&`${tx("ابدأ بـ ")}${Math.round(mx/20)*10}${tx(" ملغ، قبل التمرين بنص ساعة لساعة.")}`,tx("آخر كافيين قبل نومك بـ 8 ساعات على الأقل. النوم أهم لعضلك من أي مكمل."),!no&&tx("لازم كمية الكافيين تكون مكتوبة على العلبة. ابعد عن خلطة مكتوب عليها <bdi>Proprietary Blend</bdi>، وعن DMAA وDMHA وYohimbine."),tx("لا تشتري بودرة كافيين صافي. غلطة صغيرة بالقياس خطر على الحياة."),!no&&tx("وقّفه إذا حسيت بخفقان أو رجفة قوية أو قلق. مع ألم بالصدر اطلب الإسعاف.")]);
+ $('sum').hidden=sp!='t';$('sum').innerHTML=[['k',no?0:dm||med?1:`${mx}${tx(" ملغ")}`,no||dm||med?tx("بري وورك أوت"):tx("حد الكافيين قبل التمرين")],['c',ck?1:`${crDose()}${tx(" غ")}`,ck?tx("كرياتين"):tx("كرياتين باليوم")],['p',!id?1:n==2?tx("سكوبين"):n?tx("سكوب"):tx("0 سكوب"),id?tx("بروتين شيك باليوم"):tx("بروتين شيك")]][EL?'reverse':'slice']().map(([k,v,t])=>`<button data-go="sx-${k}"><b class="z${typeof v=='number'?' wd':''}">${v===0?tx("ابعد عنه"):v===1?tx("اسأل أول"):v}</b>${t}</button>`).join('');
+ const pw=Math.max(0,+S.pill.pw||0),tt=Math.round(pw+CF.reduce((a,c)=>a+Math.max(0,+S.pill[c[0]]||0)*c[2],0)),bad=tt>400||pw>mx||no&&pw>0;
+ $('cfb').hidden=!tt;$('cfb').innerHTML=`<div class="gau" aria-hidden="true"><i style="width:${Math.min(100,tt/4)}%;background:${bad?'var(--red)':'#d3a878'}${tx("\"></i></div><div class=\"gl\"><span>مجموعك ")}${tt}${tx(" ملغ</span><span>حد البالغ السليم 400</span></div>")}`;
+ $('cfr').className='po'+(bad?' o':'');$('cfr').textContent=!tt?tx("اكتب كم بتشرب باليوم، وبنحسبلك المجموع."):no&&pw?tx("مع حالتك لا تاخد بري وورك أوت. اسأل دكتورك كم كافيين بيناسبك باليوم."):pw>mx?`${tx("السكوب فيه ")}${pw}${tx(" ملغ، وهاد أكثر من المناسب لوزنك (")}${mx}${tx("). ابدأ بنص سكوب أو أقل.")}`:tt>400?`${tx("المجموع ")}${tt}${tx(" ملغ، فوق الحد. خفف القهوة بيوم التمرين أو اترك السكوب.")}`:no||dm||med?tx("الـ 400 للبالغ السليم. اسأل دكتورك كم حدك إنت."):tx("تمام، تحت الحد.")
+}
+function vits(){
+ const v=S.v,a=+v.age,m=v.sex=='m',b=v.w/(v.h/100)**2,L=[],add=(k,n,need,max,u,y,why,src,care)=>L.push({k,n,need,max,u,y,why,src:src.filter(x=>!F[x[0]]||ok(x[0])),care});
+ const j=(...x)=>x.filter(Boolean).join(tx("، "));
+ let y=j(lfs('sun')&&tx("تعرّضك للشمس قليل"),b>=30&&tx("وزنك عالي بالنسبة لطولك"),a>=71&&tx("عمرك فوق 70"));
+ add('D',tx("فيتامين D"),a>=71?800:600,4000,tx("وحدة"),y&&tx("افحص أول"),y?`${tx("احتمال النقص عندك أعلى: ")}${y}${tx(". اطلب فحص <bdi dir=\"ltr\">25-OH</bdi>، والدكتور بحدد الجرعة.")}`:tx("إذا بتتعرض للشمس وبتاكل منيح، افحص قبل ما تاخد حبوب."),[['fish',tx("سمك دهني")],['egg',tx("بيض")],['yogurt',tx("حليب مدعّم")]],tx("الزيادة بترفع الكالسيوم وممكن تأذي الكلى."));
+ y=j(has('dm')&&tx("أدوية الميتفورمين (مثل جلوكوفاج) ممكن تقلل امتصاصه"),lfs('veg')&&tx("مصادره حيوانية وإنت نباتي"),a>50&&tx("الامتصاص بخف بعد الخمسين"));
+ add('B12',tx("فيتامين B12"),2.4,0,tx("ميكروغرام"),y&&tx("افحص أول"),y?up(y)+tx(". اسأل دكتورك عن فحص B12."):tx("الأكل العادي بكفي غالباً."),[['beef',tx("لحمة")],['fish',tx("سمك")],['egg',tx("بيض")],['yogurt',tx("ألبان")]],tx("ما إله حد أعلى محدد."));
+ add('Zn',tx("الزنك"),m?11:8,40,tx("ملغ"),lfs('veg')&&tx("انتبه لأكلك"),lfs('veg')?tx("امتصاص الزنك من البقول والحبوب أقل، فممكن تحتاج مكمل بسيط."):tx("إذا بتاكل لحمة ودجاج، غالباً مكفّي وما بتحتاج حبوب."),[['beef',tx("لحمة")],['chicken',tx("دجاج")],['lentil',tx("بقوليات")],['almond',tx("مكسرات")]],tx("كثير حبوب الزنك 50 ملغ، يعني فوق الحد. الزيادة لفترة طويلة بتنزّل النحاس والمناعة. ابعده عن المضاد الحيوي."));
+ add('C',tx("فيتامين C"),(m?90:75)+(lfs('smoke')?35:0),2000,tx("ملغ"),lfs('smoke')&&tx("حاجتك أعلى"),lfs('smoke')?tx("المدخن بحتاج 35 ملغ زيادة باليوم. زيد الفواكه والخضار."):tx("حبة فلفل حلو أو برتقالتين تقريباً بكفوا."),[['pepper',tx("فلفل حلو")],['orange',tx("برتقال")],['guava',tx("جوافة")],['kiwi',tx("كيوي")]],has('dm')?tx("الجرعات العالية (500 ملغ وفوق) ممكن تعطي قراءة سكر غلط على بعض الحساسات والأجهزة. شيّك دليل جهازك."):tx("الجرعات العالية ممكن تعمل إسهال ومغص."));
+ add('Mg',tx("المغنيسيوم"),m?(a>30?420:400):(a>30?320:310),0,tx("ملغ"),'',tx("ركّز على الأكل أول."),[['almond',tx("مكسرات")],['lentil',tx("بقوليات")],['oats',tx("حبوب كاملة")],['spin',tx("سبانخ")]],tx("من الحبوب لحالها لا تتعدى 350 ملغ باليوم. ابعده عن المضاد الحيوي."));
+ const w=!m&&a<51;y=j(w&&tx("الدورة بتزيد الحاجة"),lfs('veg')&&tx("الحديد النباتي امتصاصه أقل"));
+ add('Fe',tx("الحديد"),Math.round((w?18:8)*(lfs('veg')?1.8:1)),45,tx("ملغ"),y&&tx("افحص أول"),y?up(y)+tx(". افحص الفيريتين قبل أي حبوب."):tx("لا تاخد حبوب حديد بدون فحص، لأن الزيادة بتتراكم بالجسم."),[['beef',tx("لحمة حمرا")],['lentil',tx("عدس")],['spin',tx("سبانخ مع ليمون")]],lfs('med')?tx("بأثر على دوا الغدة وأدوية ثانية، اسأل الصيدلي."):'');
+ return L.sort((p,q)=>!!q.y-!!p.y)
+}
+const PL={D:[tx("وحدة"),4000],Zn:[tx("ملغ"),40],C:[tx("ملغ"),2000],Mg:[tx("ملغ"),350],Fe:[tx("ملغ"),45]};
+function pill({k,need}){
+ const d=+S.pill[k];if(!(d>0)||!PL[k])return[0,''];
+ const[u,mx]=PL[k];let o=0,t;
+ if(d>mx){o=1;t=`${d} ${u}${tx(" فوق الحد الأعلى (")}${mx}${tx("). إذا مش وصفة دكتور، لا تكمّل على هاي الجرعة واحكي مع الصيدلي.")}`}
+ else if(k!='Mg'&&d+need>mx){o=1;t=`${d} ${u}${tx(" مع اللي بتاخده من الأكل ممكن يوصّلك للحد (")}${mx}${tx("). اسأل الصيدلي عن جرعة أقل.")}`}
+ else t=`${d} ${u}${tx(" تحت الحد الأعلى (")}${mx}${tx("). هاد ما بعني إنك محتاجه.")}`;
+ if(k=='Fe')t+=tx(" الحديد بس إذا الفحص بيّن نقص.");
+ if(k=='C'&&d>=500&&has('dm')){o=1;t+=tx(" وممكن يعطي قراءة سكر غلط على بعض الأجهزة، شيّك دليل جهازك.")}
+ return[o,t]
+}
+const iso=()=>{const d=new Date;return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')},tday=()=>(new Date().getDay()+1)%7,dm=s=>{const[,m,d]=String(s).split('-');return+d+'/'+ +m};
+const today=()=>{const k=iso();if(S.done.k!=k)S.done={k,l:[]};return S.done.l},tog=x=>{const l=today();S.done.l=l.includes(x)?l.filter(y=>y!=x):[...l,x]};
+
+/* ---------- screens ---------- */
+const VS=['home','food','gym','vit','me','legal'];
+let T=calc(),tab='home',pm=null,lastP='',ask=null,busy=false;
+/* what stands in for a tab: a stop, a guide, or a held part such as weights with a heart condition */
+const held=t=>t=='me'||t=='legal'||t=='chat'&&T.guide?null:T.guide?{...GUIDE[T.guide],stop:GUIDE[T.guide].lead}:T.stop?T:T.hold?.[t];
+const dHalt=()=>{const x=held(tab);if(!x)return;$('halth').textContent=x.h||tx("قبل ما نكمّل");$('haltm').textContent=x.stop;$('hrx').hidden=!x.rx;$('hrx').textContent=x.rx||'';$('hme').className=x.rx?'gh':'y';$('hgb').hidden=!x.s;$('hg').innerHTML=(x.s||[]).map(([h,l])=>`<h2>${h}</h2><ul>${l.map(i=>`<li>${i}</li>`).join('')}</ul>`).join('')};
+const show=()=>{const h=!!held(tab);VS.forEach(v=>$(v).hidden=h||v!=tab);$('halt').hidden=!h;qa('nav button').forEach(b=>b.dataset.t==tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+const warn=t=>T.note.map(n=>{const l=n.l.filter(x=>x[1].includes(t));return l.length?`<div><h3>${n.h}</h3><ul>${l.map(x=>`<li>${x[0]}</li>`).join('')}</ul></div>`:''}).join('');
+const strip=(on,lab)=>{const n=new Date,t=tday();return DAY.map((d,i)=>`<button data-d="${i}" class="${on(i)?'':'off'}" aria-pressed="${i==S.day}" aria-label="${d}${i==t?tx("، اليوم"):''}${lab?on(i)?tx("، تمرين"):tx("، راحة"):''}"><b class="z">${DL[i]}</b>${new Date(n.getFullYear(),n.getMonth(),n.getDate()-t+i).getDate()}${i==t?'<i></i>':''}</button>`).join('')};
+const tick=(c,l,on)=>`<label class="tl"><input class="tk" type="checkbox" data-c="${c}" aria-label="${l}"${on?' checked':''}></label>`;
+
+function dHome(dn,td){
+ const demo=['h','w','age'].every(k=>S.v[k]==DF[k]),ms=dayMeals(td,T),t=sum(ms.flatMap(m=>m.items)),e=sum(ms.flatMap((m,i)=>dn.includes('m'+i)?m.items:[]));
+ const c=pm??[0,1,2,3].find(i=>!dn.includes('m'+i)),m=ms[c],did=dn.includes('m'+c),q=e[0]/t[0]*100;
+ const al=S.cond.length>0&&S.ack!=S.cond.join();
+ $('need').hidden=!al&&(STORE||!demo&&(S.cond.length>0||!!S.hc));$('need').dataset.al=al?1:'';
+ $('need').textContent=al?tx("اقرأ تنبيهات حالتك الصحية قبل ما تبدأ"):demo?tx("هاي أرقام مثال. عبّي بياناتك وأسئلة الصحة قبل ما تطبّق."):tx("ضل سؤال الصحة. جاوب عليه قبل ما تطبّق الجدول.");
+ if(!al&&S.v.h==EX.h&&S.v.age==EX.age){$('need').hidden=false;$('need').textContent=`${tx("هاي بيانات مثال (")}${S.v.age}${tx(" سنة، ")}${S.v.h}${tx(" سم، ")}${S.v.w}${tx(" كغم)، مش بياناتك. اكبس هون لتحط بياناتك.")}`}
+ $('mt').textContent=m?MT[c]:tx("خلصت أكل اليوم");$('mn').textContent=m?mname(m)+(did?tx("، أكلتها"):''):tx("صحتين وعافية");
+ const k=c+(did?'x':'')+JSON.stringify(m?.items||0);if(k!=lastP){lastP=k;$('onp').innerHTML=m&&!did?plate(m.items):EMPTY}
+ $('pl').setAttribute('aria-label',m&&!did?tx("صحن فيه ")+m.items.map(x=>F[x[0]][0]).join(tx("، ")):tx("صحن فاضي"));
+ $('ring').style.strokeDashoffset=(1068.1*(1-q/100)).toFixed(1);$('ring').style.opacity=q?1:0;$('ate').textContent=Math.round(e[0]);$('lef').textContent=Math.max(0,Math.round(t[0])-Math.round(e[0]));
+ $('mseg').innerHTML=MN.map((n,i)=>`<button data-m="${i}" aria-pressed="${i==c}"${dn.includes('m'+i)?` aria-label="${n}${tx("، أكلتها\"")}`:''}>${dn.includes('m'+i)?ic('ok'):''}${n}</button>`).join('');
+ $('eat').hidden=!m;$('eat').dataset.e=c;$('eat').textContent=did?tx("رجّعها"):tx("أكلتها");$('swp').hidden=!m||did;$('swp').dataset.w=c;
+ $('ing').innerHTML=m?m.items.map(([id,g])=>`<li>${fi(id)}<span>${F[id][0]}<b>${amt(id,g)}</b></span></li>`).join(''):'';
+ $('mac').innerHTML=[[tx("بروتين"),1],[tx("كارب"),2],[tx("دهون"),3]].map(([n,i])=>`<div>${n}<b class="z">${Math.round(e[i])}${tx("</b><span class=\"s m\">من ")}${Math.round(t[i])}${tx(" غ</span><i><i style=\"width:")}${Math.min(100,e[i]/t[i]*100)}%;background:var(--red)"></i></i></div>`).join('');
+ const W=wk(),sl=slots(W),x=W[sl.indexOf(td)],nd=[1,2,3,4,5,6,7].map(i=>(td+i)%7).find(i=>sl.includes(i)),mu=mset(x);
+ $('gc').innerHTML=T.hold?.gym?`${tx("<div><h2>حركة اليوم</h2><p>مشي خفيف</p><p>بعد موافقة الدكتور</p><button class=\"y\" data-t=\"gym\">شوف التفاصيل</button></div>")}${bodyMap([new Set(['calf','quad']),new Set(['glute','ham'])])}`:`<div><h2>${x?tx("تمرين اليوم"):tx("اليوم راحة")}</h2>${x?`<p>${esc(tx(x.title))}</p><p>${x.ex.length} ${x.ex.length>10?tx("تمرين"):tx("تمارين")}</p>`:`${tx("<p>تمرينك الجاي ")}${DAY[nd]}</p><p>${esc(tx(W[sl.indexOf(nd)].title))}</p>`}<button class="y" data-t="gym" data-y="${x?td:nd}">${x?tx("ابدأ التمرين"):tx("شوف التمرين")}</button></div>${bodyMap(mu)}`;
+ const wl=S.wl,df=wl.length>1?+(wl.at(-1).w-wl[0].w).toFixed(1):0;
+ $('wd').textContent=wl.length>1?(df?`${df>0?tx("زدت"):tx("نزلت")} ${Math.abs(df)}${tx(" كغم من أول تسجيل.")}`:tx("وزنك ثابت من أول تسجيل.")):tx("سجّله مرة بالأسبوع، الصبح قبل الأكل. الجدول بتحدّث لحاله.");
+ $('wch').innerHTML=wl.length>1?chart(wl):'';$('wlb').hidden=!wl.length;
+ $('wl').innerHTML=wl.map((x,i)=>`<div class="row"><b>${esc(x.w)}${tx(" كغم</b><span class=\"m\">")}${esc(dm(x.d))}</span><button class="q" data-x="${i}${tx("\" aria-label=\"احذف تسجيل ")}${esc(dm(x.d))}${tx("\">احذف</button></div>")}`).slice(-12).reverse().join('')
+}
+function chart(l){
+ const p=l.slice(-12),v=p.map(x=>+x.w),a=Math.min(...v)-.6,b=Math.max(...v)+.6,q=v.map((w,i)=>[(EL?10+i*300/(v.length-1):310-i*300/(v.length-1)).toFixed(1),(84-(w-a)/(b-a)*70).toFixed(1)]);
+ return`${tx("<svg class=\"wc\" viewBox=\"0 0 320 96\" role=\"img\" aria-label=\"وزنك من ")}${v[0]}${tx(" إلى ")}${v.at(-1)}${tx(" كغم\"><path d=\"M")}${q.map(x=>x.join(' ')).join('L')}V92H${q[0][0]}Z" fill="var(--line)" opacity=".7"/><path d="M${q.map(x=>x.join(' ')).join('L')}" fill="none" stroke="var(--act)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${q.map((x,i)=>`<circle cx="${x[0]}" cy="${x[1]}" r="${i==q.length-1?6.5:3.5}" fill="var(--act)"/>`).join('')}</svg><div class="wcl"><span><b class="z">${v[0]}</b>${esc(dm(p[0].d))}</span><span><b class="z">${v.at(-1)}</b>${esc(dm(p.at(-1).d))}</span></div>`
+}
+function dFood(dn,td){
+ $('fw').innerHTML=strip(()=>1);
+ const ms=dayMeals(S.day,T),t=sum(ms.flatMap(m=>m.items)).map(Math.round),isT=S.day==td;
+ $('tot').innerHTML=[tx("سعرة"),tx("غ بروتين"),tx("غ كارب"),tx("غ دهون")].map((n,i)=>`<div><b class="z">${t[i]}</b>${n}</div>`).join('');
+ $('meals').innerHTML=ms.map((m,i)=>{const d=isT&&dn.includes('m'+i);return`<article class="meal${d?' did':''}"><svg viewBox="-160 -160 320 320" aria-hidden="true">${DISH}${plate(m.items)}${d?BADGE:''}</svg><div><header><h3>${MN[i]}</h3><span>${Math.round(sum(m.items)[0])}${tx(" سعرة</span>")}${isT?tick('m'+i,tx("أكلت ")+MN[i],d):''}</header><p>${esc(mname(m))}</p><ul>${m.items.map(([id,g])=>`<li><span>${F[id][0]}</span><span>${amt(id,g)}</span></li>`).join('')}</ul><button class="q" data-s="${i}${tx("\" aria-label=\"بدّل ")}${MN[i]}">${ic('swap')}${tx("بدّل</button></div></article>")}`}).join('')
+}
+function dGym(dn){
+ const W=wk(),sl=slots(W),i=sl.indexOf(S.day),x=W[i],mu=mset(x);
+ $('gw').innerHTML=strip(d=>sl.includes(d),1);$('gt').textContent=x?tx(x.title):tx("يوم راحة");$('gm').textContent=x?[...mu[0]].map(k=>MU[k]).join(tx("، ")):tx("ارتاح، أو امشي مشي خفيف.");$('bmap').innerHTML=bodyMap(mu);$('exb').hidden=!x;
+ $('exl').innerHTML=x?x.ex.map((e,j)=>{const c=`g${i}-${j}`,d=dn.includes(c);return`<li class="${d?'did':''}">${tick(c,tx("خلصت ")+esc(tx(e[0])),d)}<div><b>${esc(tx(e[0]))}</b><small>${mus(e).slice(0,2).map(k=>MU[k]).join(tx("، "))}</small></div><span class="z">${esc(tx(e[1]))}</span>${HOW[e[0]]?`<button class="q" data-h="${esc(e[0])}" aria-expanded="${openHow==e[0]}${tx("\" aria-label=\"كيف أعمل ")}${esc(tx(e[0]))}${tx("\">كيف؟</button>")}${openHow==e[0]?`<p class="hw">${HOW[e[0]][0]}${tx(" <b>انتبه:</b> ")}${HOW[e[0]][1]}</p>`:''}`:ask?`<button class="q" data-how="${esc(e[0])}${tx("\" aria-label=\"كيف أعمل ")}${esc(tx(e[0]))}${tx("\">كيف؟</button>")}`:''}</li>`}).join(''):''
+}
+let sp='t';
+function dVit(){
+ const L=vits();
+ qa('#spg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp==sp));$('sxp').hidden=sp!='t';$('vsp').hidden=sp!='v';if($('caps').dataset.k!=sp){$('caps').dataset.k=sp;$('caps').innerHTML=sp=='v'?CAPS:GEAR}
+ dSup();
+ $('vn').innerHTML=(['dm','bp','fl','hr'].some(has)||lfs('med')?tx("<p><b>لأنه عندك حالة صحية أو بتاخد أدوية: ورّي أي مكمل للصيدلي أو الدكتور قبل ما تبدأ فيه.</b></p>"):'')+(sp=='v'?tx("<p>اللي بحتاج انتباهك طالع بالأول. المكمل بفيد إذا عندك نقص، مش كل ما زاد أحسن. إذا بتاخد حبوب، اكتب مجموعها باليوم من ملصق العلبة وبنحكيلك إذا فوق الحد.</p>"):tx("<p>المكمل بيكمّل الأكل والنوم والتمرين، مش بدلهم. الكميات هون محسوبة على وزنك وهدفك وحالتك.</p>"));
+ L.forEach(x=>{const d=+S.pill[x.k]||0,[o,t]=pill(x);
+  $('vd-'+x.k).innerHTML=`<header>${cs(x.k)}<h3>${x.n}</h3><span class="tag${x.y?' y':''}">${x.y||tx("الأكل بكفي غالباً")}</span></header><p class="nd"><b class="z">${x.need}</b> ${x.u}${tx(" باليوم</p>")}${x.max?`<div class="gau" aria-hidden="true"><i style="width:${x.need/x.max*100}%;background:${VC[x.k]}"></i>${d>0?`<b style="inset-inline-start:${Math.min(100,d/x.max*100)}%"></b>`:''}${tx("</div><div class=\"gl\"><span>حاجتك ")}${x.need}${tx("</span><span>الحد الأعلى ")}${x.max}</span></div>`:''}<p>${x.why}</p>${x.src.length?`<ul class="src">${x.src.map(s=>`<li>${fi(s[0])}${s[1]}</li>`).join('')}</ul>`:tx("<p>مصادره قليلة بأكلك. اسأل الدكتور أو أخصائي التغذية.</p>")}${x.care?`<p class="m">${x.care}</p>`:''}`;
+  const p=$('po-'+x.k);if(p){p.textContent=t;p.className='po'+(o?' o':'')}});
+ if(!$('vs').contains(document.activeElement))L.forEach(x=>$('vs').append($('v-'+x.k)));
+ const y=L.filter(x=>x.y);$('hv').hidden=!y.length||!!T.hold?.vit;$('hvl').innerHTML=y.map(x=>`<button class="q" data-t="vit" data-sp="v">${cs(x.k)}<span><b>${x.n}</b>${x.y}</span></button>`).join('')
+}
+const dLog=()=>{};
+function draw(){
+ T=calc();const dn=today(),td=tday();save();
+ $('rxm').textContent=rxMsg();$('cond-none').checked=!S.cond.length&&!!S.hc;
+ $('hi').hidden=!fresh;$('mb').classList.toggle('fr',!!fresh);
+ $('mk').innerHTML=T.stop?esc(T.stop):`<b class="z">${T.k}${tx("</b>سعرة باليوم<span>بروتين ")}${T.p}${tx(" غ، كارب ")}${T.c}${tx(" غ، دهون ")}${T.f}${tx(" غ. ")}${T.rx?tx("محسوبة على أرقام دكتورك."):`${tx("احتياجك للتثبيت تقريباً ")}${T.tdee}${tx(" سعرة، والهدف ")}${G[T.g]}.`}</span>`;
+ dHalt();show();if(T.stop){if(T.guide)dLog();return}
+ qa('.warn').forEach(e=>{const h=warn(e.dataset.w);e.hidden=!h;e.firstElementChild.innerHTML=h});
+ dHome(dn,td);dFood(dn,td);dGym(dn);dVit();dLog()
+}
+const go=t=>{tab=t;pm=null;fresh=isNew();draw();const a=$('app');a.scrollTop=t=='chat'&&S.log.length?a.scrollHeight:0;[...(held(t)?$('halt'):$(t)).querySelectorAll('h1')].find(e=>e.offsetParent)?.focus({preventScroll:true})};
+const back=s=>document.querySelector(s)?.focus({preventScroll:true});
+
+/* ---------- controls ---------- */
+const SEG={sex:[['m',tx("ذكر")],['f',tx("أنثى")]],goal:[['cut',tx("تنشيف"),tx("نزول دهون")],['keep',tx("تثبيت"),tx("نفس الوزن")],['bulk',tx("تضخيم"),tx("زيادة عضل")]],act:[['1.2',tx("قليلة"),tx("شغل مكتبي")],['1.375',tx("خفيفة"),tx("تمرين 1 إلى 3 أيام")],['1.55',tx("متوسطة"),tx("تمرين 3 إلى 5 أيام")],['1.725',tx("عالية"),tx("تمرين 6 أو 7 أيام")]],days:['2','3','4','5','6'].map(x=>[x,x]),place:[['gym',tx("جيم")],['home',tx("بيت")]],lvl:[['0',tx("مبتدئ")],['1',tx("متوسط")],['2',tx("متقدم")]],focus:[['',tx("كل الجسم")],...Object.entries(FC)]};
+qa('[data-seg]').forEach(e=>{const k=e.dataset.seg;e.setAttribute('role','radiogroup');e.innerHTML=SEG[k].map(([v,n,s])=>`<label><input type="radio" name="${k}" id="${k}-${v||'all'}" data-g="1" value="${v}"><span>${n}${s?`<small>${s}</small>`:''}</span></label>`).join('')});
+const box=(o,k)=>Object.entries(o).map(([i,n])=>`<label><input type="checkbox" id="${k}-${i}" data-k="${k}" value="${i}"><span>${n}</span></label>`).join('');
+$('cond').innerHTML=box(C,'cond')+tx("<label><input type=\"checkbox\" id=\"cond-none\"><span>ولا وحدة من هدول</span></label>");$('alg').innerHTML=box(A,'alg');$('life').innerHTML=box(LF,'life');$('dis').innerHTML=box(Object.fromEntries(Object.entries(F).filter(([k])=>!PW.includes(k)).map(([k,f])=>[k,f[0]])),'dis');
+$('sx').innerHTML=`${tx("<article><div id=\"sx-p\"></div><label class=\"tg\" id=\"wht\"><input class=\"tk\" type=\"checkbox\" id=\"whey\"><span>حط سكوب بجدول أكلي بدل لبن السناك</span></label></article><article><div id=\"sx-c\"></div></article><article><div id=\"sx-k\"></div><details open><summary>احسب كافيينك باليوم</summary><div class=\"cf\">")}${CF.map(([k,n,g])=>`<label><span>${n}${tx("<small>تقريباً ")}${g}${tx(" ملغ</small></span><input data-p=\"")}${k}" id="p-${k}" type="number" inputmode="numeric" min="0" max="20" placeholder="0"></label>`).join('')}${tx("<label><span>سكوب البري وورك أوت<small>اكتب ملغ الكافيين من ملصق العلبة</small></span><input data-p=\"pw\" id=\"p-pw\" type=\"number\" inputmode=\"numeric\" min=\"0\" max=\"1000\" placeholder=\"0\"></label></div><div id=\"cfb\" style=\"display:grid;gap:10px;margin-bottom:10px\"></div><p class=\"po\" id=\"cfr\" role=\"status\"></p></details></article><article><div><h3>وفّر مصاريك</h3>")}${lst([tx("BCAA والـ Glutamine: إذا بروتينك مكفّي، ما بتزيدك إشي."),tx("حوارق الدهون ومعززات الهرمون: ابعد عنها. بعضها طلع فيه أدوية مش مكتوبة على العلبة."),tx("قبل ما تشتري أي علبة، دوّر على ختم فحص مستقل مثل Informed Sport أو NSF Certified for Sport.")])}</div></article>`;
+$('vs').innerHTML=Object.keys(VC).map(k=>`<article id="v-${k}"><div id="vd-${k}"></div>${PL[k]?`${tx("<label class=\"dose\"><span>كم بتاخد منه حبوب باليوم؟</span><input id=\"p-")}${k}" data-p="${k}" type="number" inputmode="decimal" min="0"><span>${PL[k][0]}</span></label><p class="po" id="po-${k}" role="status"></p>`:''}</article>`).join('');
+
+if(STORE)$('nav').style.setProperty('--t',4);
+$('nav').innerHTML=[['home','day',tx("اليوم")],['food','food',tx("الأكل")],['gym','gym',tx("التمرين")],['vit','vit',tx("مكملات")]].map(([t,i,n])=>`<button data-t="${t}"><span>${ic(i)}</span>${n}</button>`).join('');
+const fill=()=>{['h','w','age','no','gq','rk','rp'].forEach(i=>{if($(i))$(i).value=S.v[i]});$('rxb').open=!!(S.v.rk||S.v.rp);$('whey').checked=!!S.whey;qa('[data-g]').forEach(e=>e.checked=e.value==S.v[e.name]);qa('[data-p]').forEach(e=>e.value=S.pill[e.dataset.p]??'');qa('[data-k]').forEach(e=>e.checked=S[e.dataset.k].includes(e.value))};
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.p){S.pill[d.p]=t.value;dVit();save();return}
+ if(t.id=='whey'){S.whey=t.checked?1:0;draw();return}
+ if(d.c){tog(d.c);draw();back(`[data-c="${d.c}"]`);return}
+ if(t.id=='cond-none'){S.hc=t.checked?1:0;if(t.checked){S.cond=[];qa('[data-k=cond]').forEach(x=>x.checked=false)}S.ai=S.gym=null}
+ else if(d.k){const l=S[d.k].filter(x=>x!=t.value);S[d.k]=t.checked?[...l,t.value]:l;S.ai=null;if(d.k=='cond'){S.hc=S.cond.length?1:0;S.gym=null}}
+ else if(d.g){S.v[t.name]=t.value;if(['days','place','lvl','focus'].includes(t.name))S.gym=null}
+ else if(t.id in S.v)S.v[t.id]=t.value;
+ else return;draw()},sig);
+const swap=(d,m)=>{const k=d+'-'+m;S.sw[k]=(S.sw[k]||0)+1;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.sp)sp=d.sp;
+ if(d.lg){const l=EL?'ar':'en';kv.set('coach1-lang',l);boot(l,{...S,tab});[...root.querySelectorAll('#'+live.tab()+' [data-lg]')].find(e=>e.offsetParent)?.focus()}
+ else if(d.al){S.ack=S.cond.join();draw();document.querySelector('.warn[data-w=a]').scrollIntoView({block:'start'})}
+ else if(b.id=='hrx'){go('me');$('rxb').open=true;$('rxb').scrollIntoView({block:'center'});$('rk').focus({preventScroll:true})}
+ else if(d.t){if(d.y!=null)S.day=+d.y;go(d.t)}
+ else if(d.d!=null){const p=b.parentNode.id;S.day=+d.d;draw();back(`#${p} [data-d="${d.d}"]`)}
+ else if(d.m!=null){pm=+d.m;draw();back(`[data-m="${d.m}"]`)}
+ else if(d.e!=null){tog('m'+d.e);pm=null;draw()}
+ else if(d.w!=null)swap(tday(),d.w);
+ else if(d.s!=null){swap(S.day,d.s);back(`[data-s="${d.s}"]`)}
+ else if(d.st){const i=$(d.st);i.value=S.v[d.st]=+Math.min(+i.max,Math.max(+i.min,(+i.value||DF[d.st])+ +d.by)).toFixed(1);draw()}
+ else if(d.go)$(d.go).scrollIntoView({block:'start',behavior:'smooth'});
+ else if(d.sp){dVit();back(`#spg [data-sp="${d.sp}"]`)}
+ else if(d.x!=null){S.wl=S.wl.filter((_,i)=>i!=d.x);draw()}
+ else if(d.h){openHow=openHow==d.h?'':d.h;draw();back(`[data-h="${d.h}"]`)}
+ },sig);
+$('mf').onsubmit=e=>{e.preventDefault();go('home')};
+$('wf').onsubmit=e=>{e.preventDefault();const w=+$('nw').value;if(!(w>=35&&w<=250))return;const d=iso();S.wl=[...S.wl.filter(x=>x.d!=d),{d,w}];S.v.w=w;$('w').value=w;$('nw').value='';draw()};
+
+
+/* ---------- start ---------- */
+const start=d=>{load(d);if(VS.includes(d?.tab))tab=d.tab;else S.day=tday();fresh=isNew();fill();draw()};
+live={tab:()=>tab,snap:()=>({...S,tab,lang}),start};start(d0);
+$('ex').onclick=()=>{S=JSON.parse(S0);Object.assign(S.v,EX);S.hc=1;S.life=['sun'];S.day=tday();const n=new Date;S.wl=[87.6,87.1,86.2,85.9,85.1,84.6,84].map((w,i)=>{const d=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(6-i)*7);return{d:[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-'),w}});fill();go('home')};
+let seen=iso();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!=seen){seen=iso();S.day=tday();pm=null;draw()}},sig);
+
+
+$('hip').innerHTML=DISH+plate([['bread',90],['molokhia',200],['salad',150],['chicken',180],['oil',5]]);
+if(T.stop&&!d0){tab='me';draw()}
+let sure=0;$('wipe').onclick=()=>{const b=$('wipe');if(!sure){b.textContent=tx("أكيد؟ اكبس مرة ثانية للمسح");sure=setTimeout(()=>{sure=0;b.textContent=tx("امسح كل بياناتي")},5000);return}clearTimeout(sure);try{localStorage.clear()}catch{}kv.set('coach1-lang',lang);boot(lang)};
+{const A=window.Capacitor?.Plugins?.App;A?.removeAllListeners?.();A?.addListener?.('backButton',()=>{if(tab=='legal')go('me');else if(T.stop)tab=='me'?A.exitApp():go('me');else tab=='home'?A.exitApp():go('home')})}
+
+
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+{const ios=/iPhone|iPad/.test(navigator.userAgent),upd=()=>{const on=matchMedia('(display-mode:standalone)').matches||navigator.standalone;$('inst').hidden=on||!(insP||ios);$('insb').hidden=!insP;$('insm').textContent=insP?tx("بصير أيقونة على شاشتك، وبشتغل بدون إنترنت."):tx("من سفاري: اكبس زر المشاركة، بعدين «إضافة إلى الشاشة الرئيسية».")};
+upd();addEventListener('beforeinstallprompt',e=>{e.preventDefault();insP=e;upd()},sig);addEventListener('appinstalled',()=>{insP=null;upd()},sig);
+$('insb').onclick=async()=>{const p=insP;if(!p)return;insP=null;p.prompt();await p.userChoice;upd()}}
+
+}
+boot(pick())
+}</script></body></html>
