@@ -164,7 +164,7 @@ const HAND = (() => {
     const all = await family(src, await Promise.all(out.map(async n => (n.cf && await trace(src, n)) || { ...n, polished: !!n.cf })));
     /* finger length against nail width, from fingers that lie straight */
     const slim = md(L.flatMap((p, hi) => [[5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16], [17, 18, 19, 20]].flatMap((k, i) => { const n = all.find(n => n.hi == hi && n.f == i + 1 && n.cf), d = (a, b) => Math.hypot(p[a][0] - p[b][0], p[a][1] - p[b][1]), s = d(k[0], k[1]) + d(k[1], k[2]) + d(k[2], k[3]), t = d(k[0], k[3]); return n && t > s * .95 ? [t / n.W] : [] })));
-    return { slim, nails: all.map(({ hi, j, jx, jy, D, n: _, sol, edge, ...n }) => n), hands: L.length }
+    return { slim, nails: all.map(({ hi, j, jx, jy, D, n: _, sol, edge, ...n }) => ({ ...n, h: hi })), hands: L.length }
   }
   /* live video: the same hand is followed from frame to frame instead of searched for each time */
   const video = async on => { H.setOptions({ staticImageMode: !on, maxNumHands: on ? 1 : 2, minDetectionConfidence: on ? .5 : .4, minTrackingConfidence: .5 }); H.reset(); await H.initialize() };
