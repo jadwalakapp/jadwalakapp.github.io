@@ -79,7 +79,11 @@ const DESIGNS = (() => {
   /* the same shade has another name once it is metal */
   const metal = h => ({ 'deep nude': 'rose gold', nude: 'rose gold', 'pinkish nude': 'rose gold', 'dusty rose': 'rose gold', peach: 'rose gold', caramel: 'bronze', tan: 'bronze', terracotta: 'copper', gray: 'silver', 'light gray': 'silver', yellow: 'gold', mustard: 'gold' })[h] || h, up = s => s[0].toUpperCase() + s.slice(1);
   function title(d) {
-    if (d.n) return d.n; const h = hue(d.c[0]), base = LOOK[d.finish](h), a = ARTS[d.art][0], k = hue(d.c[1]);
+    if (d.n) return d.n; const t = plain(d), m = d.metal && ({ '#e8bd62': '', '#d3d5da': 'Silver', '#d9a08f': 'Rose gold' }[d.metal] ?? 'Copper');
+    return !m ? t : t.startsWith('Gold ') ? m + t.slice(4) : ['stars', 'moon', 'halfmoon', 'arabesque'].includes(d.art) ? `${m} ${t[0].toLowerCase()}${t.slice(1)}` : t
+  }
+  function plain(d) {
+    const h = hue(d.c[0]), base = LOOK[d.finish](h), a = ARTS[d.art][0], k = hue(d.c[1]);
     if (d.art == 'none') return up(d.pat == 'tones' ? 'shades of ' + k : d.finish != 'gloss' ? base : (d.sheer ? 'sheer ' : 'glossy ') + h);
     if (d.art == 'pic' || d.art == 'tortoise') return a; if (d.art == 'ombre') return up((k == h ? h : `${h} to ${k}`) + ' ombre'); if (d.art == 'aura') return up(k + ' aura'); if (d.art == 'marble') return up(base + ' marble');
     return up(INK[d.art] && k != h && !(USUAL.includes(d.art) && k.endsWith('white')) ? INK[d.art].replace('%', k) : a) + ' on ' + base

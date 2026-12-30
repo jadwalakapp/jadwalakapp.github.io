@@ -67,7 +67,6 @@ const WORDS = (() => {
       } else if (q.ink) { const a = shade(q.ink, r); d.c[1] = a; d.c[2] = mixc(a, W, .5); d.swap = 0; if (near(d.c[0], a) < .2) d.c[0] = lum(a) > .55 ? pick([K, '#5b0f22', '#142349']) : pick([W, '#f7f0ea', '#f1ddd3']) }
       else if (!solo && (q.dark || q.light)) d.c[0] = tint(d.c[0], r());
       if (q.txt && d.art == 'letter') { d.txt = q.txt; if (q.txt.length > 1) d.pat = 'all' }
-      if (d.metal && GOLDY.includes(d.art)) { const n = DESIGNS.title(d), m = { [SILVER]: 'Silver', [ROSE]: 'Rose gold' }[d.metal] || 'Copper'; d.n = /^Gold/.test(n) ? n.replace('Gold', m) : d.art == 'letter' ? n : `${m} ${n[0].toLowerCase()}${n.slice(1)}` }
       /* keep the set varied: no more than a few of the same drawing and finish */
       const twin = [d.shape, Math.round(d.len * 12), d.art, d.finish, DESIGNS.hue(d.c[0])].join(); if (used[twin] && k < 6000) continue; used[twin] = 1; const kind = d.art + d.finish, lim = arts || q.fin || q.none || solo ? 9 : 2; used[kind] = (used[kind] || 0) + 1; if (used[kind] > lim) continue; out.push(d)
     }
