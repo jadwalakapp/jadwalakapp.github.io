@@ -1,7 +1,9 @@
-// Keeps the site working offline. The page itself is always fetched fresh when there is a connection.
-const V='jadwalak-99d61a620f',F=["./", "fonts/fonts.css", "fonts/lalezar-arabic-400-normal.woff2", "fonts/lalezar-latin-400-normal.woff2", "fonts/readex-pro-arabic-400-normal.woff2", "fonts/readex-pro-arabic-500-normal.woff2", "fonts/readex-pro-arabic-600-normal.woff2", "fonts/readex-pro-arabic-700-normal.woff2", "fonts/readex-pro-latin-400-normal.woff2", "fonts/readex-pro-latin-500-normal.woff2", "fonts/readex-pro-latin-600-normal.woff2", "fonts/readex-pro-latin-700-normal.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "privacy.html"];
-addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F)).then(()=>skipWaiting())));
-addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;
- if(e.request.mode=='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match(u.pathname.endsWith('privacy.html')?'privacy.html':'./')));
- else e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request)))});
+// Keeps the site working offline. The page itself is fetched fresh when there is a connection; after 4 seconds without an answer the kept copy opens.
+// The models that read a test photo (10 MB) are not fetched here: scan/worker.js keeps them in its own cache the first time a photo is read.
+// Only this site's own files are handled: other folders on the same address go straight to the network, and their caches are left alone.
+const V='jadwalak-706dcb59ab',F=["./", "fonts/faces.css", "fonts/kufam-arabic-wght-normal.woff2", "fonts/kufam-latin-wght-normal.woff2", "fonts/readex-pro-arabic-400-normal.woff2", "fonts/readex-pro-arabic-500-normal.woff2", "fonts/readex-pro-arabic-600-normal.woff2", "fonts/readex-pro-arabic-700-normal.woff2", "fonts/readex-pro-latin-400-normal.woff2", "fonts/readex-pro-latin-500-normal.woff2", "fonts/readex-pro-latin-600-normal.woff2", "fonts/readex-pro-latin-700-normal.woff2", "icon-180.png", "icon-192.png", "icon-512.png", "manifest.webmanifest", "privacy.html", "scan/ort.js", "scan/scan.js", "scan/worker.js"],O=new Set(F.map(f=>new URL(f,location).pathname));
+addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('jadwalak-')&&x!=V&&!x.startsWith('jadwalak-scan')).map(x=>caches.delete(x)))).then(()=>clients.claim())));
+const kept=p=>caches.open(V).then(c=>c.match(p)),net=p=>new Promise((ok,no)=>{const t=setTimeout(no,4000);fetch(p,{cache:'no-cache'}).then(r=>{clearTimeout(t);r.ok?ok(r):no()},no)});
+addEventListener('fetch',e=>{const u=new URL(e.request.url),p=u.pathname.replace(/index\.html$/,'');if(e.request.method!='GET'||u.origin!=location.origin||!O.has(p))return;
+ e.respondWith(e.request.mode=='navigate'?net(p).catch(()=>kept(p)):kept(p).then(r=>r||fetch(e.request)))});
